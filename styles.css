@@ -698,3 +698,56 @@ img { max-width: 100%; display: block; }
     transition-duration: 0.001ms !important;
   }
 }
+
+/* ---------- Team page ---------- */
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 32px;
+  margin-top: 40px;
+}
+.team-card {
+  background: var(--white);
+  border: 1px solid #e3e5ea;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.team-photo {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  display: block;
+  background: var(--charcoal);
+}
+.team-card-body { padding: 24px 26px 28px; }
+.team-card-body h3 {
+  font-family: "Poppins", sans-serif;
+  font-size: 1.25rem;
+  margin: 0 0 2px;
+}
+.team-role {
+  color: var(--accent-dark);
+  font-weight: 600;
+  font-size: 0.92rem;
+  margin: 0 0 14px;
+}
+.team-bio {
+  color: var(--slate-700);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin: 0 0 18px;
+}
+.team-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+}
+.team-links a {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--accent-dark);
+  text-decoration: none;
+}
+.team-links a:hover { text-decoration: underline; }
