@@ -1,4 +1,4 @@
-// Shared motion/interactivity script — identical across all dark-agency
+// Shared motion/interactivity script, identical across all dark-agency
 // color variants (d1 teal-navy, d2 amber-charcoal, d3 electric-blue,
 // d4 deep-purple). No dependencies, no animation libraries.
 // Respects prefers-reduced-motion throughout.
@@ -89,7 +89,7 @@
   }
 
   /* ---------------------------------------------------------------
-     4. Animated stat counters — count up from 0 to data-count target
+     4. Animated stat counters, count up from 0 to data-count target
      when scrolled into view.
   ----------------------------------------------------------------*/
   function animateCount(el, target, duration) {
@@ -174,12 +174,45 @@
     });
   }
 
+  /* ---------------------------------------------------------------
+     6. FAQ accordion: click a question to expand/collapse its answer.
+     Only one open at a time within the same .faq-list.
+  ----------------------------------------------------------------*/
+  function initFaqAccordion() {
+    var lists = document.querySelectorAll('.faq-list');
+
+    lists.forEach(function (list) {
+      var items = list.querySelectorAll('.faq-item');
+
+      items.forEach(function (item) {
+        var button = item.querySelector('.faq-question');
+        if (!button) return;
+
+        button.addEventListener('click', function () {
+          var isOpen = item.classList.contains('is-open');
+
+          items.forEach(function (other) {
+            other.classList.remove('is-open');
+            var otherButton = other.querySelector('.faq-question');
+            if (otherButton) otherButton.setAttribute('aria-expanded', 'false');
+          });
+
+          if (!isOpen) {
+            item.classList.add('is-open');
+            button.setAttribute('aria-expanded', 'true');
+          }
+        });
+      });
+    });
+  }
+
   function init() {
     initNavToggle();
     initNavScroll();
     initScrollReveal();
     initCounters();
     initChartDraw();
+    initFaqAccordion();
   }
 
   if (document.readyState === 'loading') {
