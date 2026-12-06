@@ -76,9 +76,12 @@ img { max-width: 100%; display: block; }
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 16px 0;
+  padding: 16px 20px;
 }
 .logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   font-family: "Poppins", sans-serif;
   font-weight: 700;
   font-size: 1.2rem;
@@ -86,6 +89,7 @@ img { max-width: 100%; display: block; }
   text-decoration: none;
   letter-spacing: -0.01em;
 }
+.logo-mark { flex: none; display: block; }
 .main-nav {
   display: flex;
   align-items: center;
