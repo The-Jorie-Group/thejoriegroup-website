@@ -702,17 +702,22 @@ img { max-width: 100%; display: block; }
 /* ---------- Team page ---------- */
 .team-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: 32px;
   margin-top: 40px;
 }
 .team-card {
   background: var(--white);
   border: 1px solid #e3e5ea;
-  border-radius: var(--radius-md);
+  border-radius: 28px;
   overflow: hidden;
   display: flex;
   flex-direction: column;
+  transition: transform .3s cubic-bezier(.22,1,.36,1), box-shadow .3s cubic-bezier(.22,1,.36,1);
+}
+.team-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px -24px rgba(18,22,31,0.25);
 }
 .team-photo {
   width: 100%;
