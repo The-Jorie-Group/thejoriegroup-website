@@ -69,9 +69,13 @@ img { max-width: 100%; display: block; }
   position: sticky;
   top: 0;
   background: rgba(18, 22, 31, 0.92);
+  -webkit-backdrop-filter: blur(10px) saturate(140%);
   backdrop-filter: blur(10px) saturate(140%);
   border-bottom: 1px solid rgba(255,255,255,0.08);
   z-index: 100;
+  -webkit-transform: translateZ(0);
+  transform: translateZ(0);
+  will-change: transform;
 }
 .header-inner {
   display: flex;
@@ -230,6 +234,7 @@ img { max-width: 100%; display: block; }
   border: 1px solid rgba(255,255,255,0.12);
   border-radius: var(--radius-md);
   padding: 20px 22px;
+  -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);
 }
 .stat-card svg { display: block; margin-bottom: 8px; }
