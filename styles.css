@@ -762,8 +762,8 @@ img { max-width: 100%; display: block; }
 /* ---------- Footer: 3-column with logo ---------- */
 .footer-grid {
   display: grid;
-  grid-template-columns: 1.4fr 1fr 1fr;
-  gap: 40px;
+  grid-template-columns: 1.3fr 0.8fr 0.8fr 1fr;
+  gap: 32px;
   padding: 56px 0 36px;
 }
 .footer-col { display: flex; flex-direction: column; gap: 10px; }
