@@ -206,6 +206,69 @@
     });
   }
 
+  /* ---------------------------------------------------------------
+     7. Contact form AJAX submission (Formspree). Progressive
+     enhancement: forms work via normal POST + redirect even if this
+     fails to run; JS intercepts submit to stay on-page and show an
+     inline success/error message instead.
+  ----------------------------------------------------------------*/
+  function initAjaxForms() {
+    var forms = document.querySelectorAll('[data-ajax-form]');
+
+    forms.forEach(function (form) {
+      var statusEl = form.querySelector('[data-form-status]');
+      var submitBtn = form.querySelector('button[type="submit"]');
+
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
+
+        if (submitBtn) submitBtn.disabled = true;
+        if (statusEl) {
+          statusEl.textContent = 'Sending...';
+          statusEl.className = 'form-status';
+        }
+
+        var data = new FormData(form);
+
+        fetch(form.action, {
+          method: 'POST',
+          body: data,
+          headers: { 'Accept': 'application/json' }
+        })
+          .then(function (response) {
+            if (response.ok) {
+              if (statusEl) {
+                statusEl.textContent =
+                  'Thanks, your message is on its way. We reply within one business day.';
+                statusEl.className = 'form-status is-success';
+              }
+              form.reset();
+            } else {
+              return response.json().then(function (data) {
+                var message =
+                  data && data.errors && data.errors.length
+                    ? data.errors.map(function (e) { return e.message; }).join(', ')
+                    : 'Something went wrong. Please try again or email us directly.';
+                throw new Error(message);
+              });
+            }
+          })
+          .catch(function (error) {
+            if (statusEl) {
+              statusEl.textContent =
+                error && error.message
+                  ? error.message
+                  : 'Something went wrong. Please try again or email us directly.';
+              statusEl.className = 'form-status is-error';
+            }
+          })
+          .finally(function () {
+            if (submitBtn) submitBtn.disabled = false;
+          });
+      });
+    });
+  }
+
   function init() {
     initNavToggle();
     initNavScroll();
@@ -213,6 +276,7 @@
     initCounters();
     initChartDraw();
     initFaqAccordion();
+    initAjaxForms();
   }
 
   if (document.readyState === 'loading') {
