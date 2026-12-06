@@ -702,9 +702,10 @@ img { max-width: 100%; display: block; }
 /* ---------- Team page ---------- */
 .team-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 260px));
-  gap: 24px;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 28px;
   margin-top: 40px;
+  max-width: 1070px;
 }
 .team-card {
   background: var(--white);
@@ -713,6 +714,7 @@ img { max-width: 100%; display: block; }
   overflow: hidden;
   display: flex;
   flex-direction: column;
+  max-width: 340px;
   transition: transform .3s cubic-bezier(.22,1,.36,1), box-shadow .3s cubic-bezier(.22,1,.36,1);
 }
 .team-card:hover {
