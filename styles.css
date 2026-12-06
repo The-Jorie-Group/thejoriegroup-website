@@ -764,7 +764,7 @@ img { max-width: 100%; display: block; }
   display: grid;
   grid-template-columns: 1.3fr 0.8fr 0.8fr 1fr;
   gap: 32px;
-  padding: 56px 0 36px;
+  padding: 56px 20px 36px;
 }
 .footer-col { display: flex; flex-direction: column; gap: 10px; }
 .footer-col a {
@@ -799,7 +799,7 @@ img { max-width: 100%; display: block; }
 }
 .footer-bottom {
   border-top: 1px solid rgba(255,255,255,0.08);
-  padding: 20px 0;
+  padding: 20px 20px;
 }
 .footer-bottom p {
   margin: 0;
