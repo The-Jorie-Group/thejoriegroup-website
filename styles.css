@@ -809,3 +809,11 @@ img { max-width: 100%; display: block; }
 @media (max-width: 760px) {
   .footer-grid { grid-template-columns: 1fr; gap: 32px; }
 }
+
+/* ---------- Stakes/problems grid: force 3 per row on desktop ---------- */
+.service-grid-dark.grid-3up {
+  grid-template-columns: repeat(3, 1fr);
+}
+@media (max-width: 880px) {
+  .service-grid-dark.grid-3up { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+}
