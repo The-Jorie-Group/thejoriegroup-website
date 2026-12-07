@@ -825,6 +825,8 @@ img { max-width: 100%; display: block; }
   text-decoration: none;
 }
 .team-links a:hover { text-decoration: underline; }
+.team-links a { display: inline-flex; align-items: center; gap: 5px; }
+.team-link-icon { flex-shrink: 0; }
 .team-skills {
   display: flex;
   flex-wrap: wrap;
