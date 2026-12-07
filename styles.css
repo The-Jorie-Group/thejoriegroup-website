@@ -549,6 +549,17 @@ img { max-width: 100%; display: block; }
 }
 .footer-inner { display: flex; flex-direction: column; gap: 6px; font-size: 0.85rem; }
 .footer-inner .fine-print { color: var(--slate-500); }
+.footer-social-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  color: var(--slate-300);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.footer-social-link:hover { color: var(--accent); }
 
 /* ---------- Contact split layout (light section, two columns) ---------- */
 .contact-split-section { padding: 96px 0; }
