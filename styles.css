@@ -827,6 +827,8 @@ img { max-width: 100%; display: block; }
 .team-links a:hover { text-decoration: underline; }
 .team-links a { display: inline-flex; align-items: center; gap: 5px; }
 .team-link-icon { flex-shrink: 0; }
+.team-name-mail { display: inline-flex; vertical-align: middle; margin-left: 8px; position: relative; top: -2px; transition: transform .2s ease; }
+.team-name-mail:hover { transform: scale(1.1); }
 .team-skills {
   display: flex;
   flex-wrap: wrap;
