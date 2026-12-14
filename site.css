@@ -127,7 +127,7 @@ input:focus,textarea:focus{outline:2px solid #f5a623;outline-offset:1px;border-c
 .in{animation:up .9s cubic-bezier(.2,.7,.3,1) both}.d1{animation-delay:.05s}.d2{animation-delay:.2s}.d3{animation-delay:.4s}.d4{animation-delay:.55s}
 .card-in{animation:rise 1.2s .3s cubic-bezier(.2,.7,.3,1) both}.float{animation:float 6s 1.6s ease-in-out infinite}
 .cnt{counter-reset:n var(--n);animation:count 2.2s .8s cubic-bezier(.2,.7,.3,1) both}.cnt::before{content:counter(n)}.n15{--n:15}.n35{--n:35}
-.track{display:flex;width:max-content;animation:marquee 45s linear infinite}
+.track{display:flex;width:max-content;animation:marquee 80s linear infinite}
 .pulse{animation:pulse 2.4s ease-in-out infinite}
 .lift{transition:translate .35s cubic-bezier(.2,.7,.3,1),box-shadow .35s}.lift:hover{translate:0 -6px;box-shadow:0 30px 60px -30px rgba(11,14,20,.45)}
 .js .reveal{opacity:0;transform:translateY(32px);transition:opacity .9s cubic-bezier(.2,.7,.3,1),transform .9s cubic-bezier(.2,.7,.3,1),translate .35s cubic-bezier(.2,.7,.3,1),box-shadow .35s}
