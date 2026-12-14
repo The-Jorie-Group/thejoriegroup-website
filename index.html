@@ -3,633 +3,454 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Jorie Group: Microsoft Cloud, Automation &amp; AI Advisory | Chicagoland</title>
-<meta name="description" content="The Jorie Group delivers fixed-fee IT consulting, covering Microsoft cloud, networking, automation, and AI advisory projects, for Chicagoland solo IT teams and small, stretched internal IT departments. A confident alternative to a new hire or an open-ended agency retainer.">
+<title>The Jorie Group | Senior IT Expertise Without the Full-Time Hire | Chicagoland</title>
+<meta name="description" content="The Jorie Group is the specialist bench for small IT teams and businesses without one. Microsoft cloud, automation, and practical AI, delivered as fixed-fee projects and advisory across Chicagoland.">
+<meta property="og:title" content="The Jorie Group | Senior IT expertise. Without the full-time hire.">
+<meta property="og:description" content="Microsoft cloud, automation, and practical AI for small IT teams. Fixed-fee projects, delivered by the engineers you talk to.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://thejoriegroup.com/">
+<meta name="theme-color" content="#0b0e14">
+<script>document.documentElement.className += ' js';</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=1796585939">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="icon" type="image/svg+xml" href="assets/favicons/favicon.svg">
 <link rel="icon" type="image/x-icon" href="favicon.ico">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/favicons/favicon-180-apple-touch.png">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicons/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="assets/favicons/favicon-16.png">
 <link rel="manifest" href="assets/favicons/site.webmanifest">
+<style>
+body{margin:0;background:#0b0e14}
+a{color:#f5a623;text-decoration:none}a:hover{color:#ffc35a}
+h1,h2,h3,p{margin:0}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+@property --n{syntax:'<integer>';inherits:false;initial-value:0}
+@keyframes up{from{opacity:0;transform:translateY(32px)}to{opacity:1;transform:none}}
+@keyframes rise{from{opacity:0;transform:translateY(70px) rotate(2deg) scale(.95)}to{opacity:1;transform:none}}
+@keyframes drift{to{background-position:64px 64px,64px 64px}}
+@keyframes count{from{--n:0}}
+@keyframes marquee{to{transform:translateX(-50%)}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(245,166,35,.55)}60%{box-shadow:0 0 0 9px rgba(245,166,35,0)}}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes float{50%{transform:translateY(-10px)}}
+.in{animation:up .9s cubic-bezier(.2,.7,.3,1) both}.d1{animation-delay:.05s}.d2{animation-delay:.2s}.d3{animation-delay:.4s}.d4{animation-delay:.55s}
+.grid-bg{animation:drift 6s linear infinite}
+.card-in{animation:rise 1.2s .3s cubic-bezier(.2,.7,.3,1) both}.float{animation:float 6s 1.6s ease-in-out infinite}
+.line{animation:up .6s cubic-bezier(.2,.7,.3,1) both}.l1{animation-delay:1s}.l2{animation-delay:1.15s}.l3{animation-delay:1.3s}.l4{animation-delay:1.45s}.l5{animation-delay:1.75s}
+.cnt{counter-reset:n var(--n);animation:count 2.2s .8s cubic-bezier(.2,.7,.3,1) both}.cnt::before{content:counter(n)}.n15{--n:15}.n35{--n:35}
+.track{display:flex;width:max-content;animation:marquee 45s linear infinite}.pulse{animation:pulse 2.4s ease-in-out infinite}
+.lift{transition:translate .35s cubic-bezier(.2,.7,.3,1),box-shadow .35s}.lift:hover{translate:0 -6px;box-shadow:0 30px 60px -30px rgba(11,14,20,.45)}
+.btn{transition:transform .25s,background-color .25s}.btn:hover{transform:translateY(-2px)}.arr{display:inline-block;transition:transform .25s}.btn:hover .arr{transform:translateX(5px)}
+.soc{transition:background-color .25s,border-color .25s}.soc:hover{background:#f5a623;border-color:#f5a623}.soc:hover path{fill:#1a1200}
+.t0{animation-delay:.35s}.t1{animation-delay:.6s}.t2{animation-delay:.85s}.t3{animation-delay:1.1s}.t4{animation-delay:1.35s}
+.prog{transform-origin:left;animation:grow 6s linear both}.spin{animation:spin 2.5s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+html{scroll-behavior:smooth}*,*::before,*::after{box-sizing:border-box}
+.js .reveal{opacity:0;transform:translateY(32px);transition:opacity .9s cubic-bezier(.2,.7,.3,1),transform .9s cubic-bezier(.2,.7,.3,1),translate .35s cubic-bezier(.2,.7,.3,1),box-shadow .35s}.js .reveal.on{opacity:1;transform:none}
+.js .bar{transform:scaleX(0);transform-origin:left;transition:transform 1.4s cubic-bezier(.2,.7,.3,1)}.js .bar.on{transform:none}
+[data-panel][hidden]{display:none!important}
+.form-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.form-status{font-size:14px;margin:0;min-height:1.2em}.form-status.is-success{color:#8a5a00;font-weight:600}.form-status.is-error{color:#c0392b;font-weight:600}
+input:focus,textarea:focus{outline:2px solid #f5a623;outline-offset:1px;border-color:#f5a623}
+a:focus-visible,button:focus-visible{outline:2px solid #f5a623;outline-offset:3px}
+.nav-toggle{display:none;background:none;border:1px solid rgba(255,255,255,.25);border-radius:10px;width:44px;height:44px;cursor:pointer;align-items:center;justify-content:center}
+@media (max-width:860px){.nav-links{display:none!important;width:100%;flex-direction:column;align-items:flex-start!important;gap:18px!important;padding:8px 0 16px}.nav-links.open{display:flex!important}.nav-toggle{display:flex}}
+@media (max-width:700px){h1{font-size:46px!important}h2{font-size:36px!important}section>div,section>figure{padding-top:72px!important;padding-bottom:72px!important}#contact h2{font-size:44px!important}}
+@media (prefers-reduced-motion:reduce){.js .reveal,.js .bar{opacity:1;transform:none;transition:none}}
+</style>
 </head>
-<body>
+<body style="margin: 0">
+<div style="font-family: Inter, system-ui, sans-serif; color: #1b222f; background: #fbfbfc; width: 100%; -webkit-font-smoothing: antialiased">
 
-<header class="site-header">
-  <div class="wrap header-inner">
-    <a href="#top" class="logo"><svg class="logo-mark" width="26" height="26" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="12" y="5" width="6" height="6" fill="currentColor"/><path d="M19 13 H24 V21 a8 8 0 0 1 -8 8 a8 8 0 0 1 -8 -8 H13 a3 3 0 0 0 6 0 Z" fill="currentColor"/></svg><span>The Jorie Group</span></a>
-    <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" id="navToggle">
-      <span></span><span></span><span></span>
-    </button>
-    <nav class="main-nav" id="mainNav">
-      <a href="#top">Home</a>
-      <a href="about.html">About</a>
-      <a href="#services">Service</a>
-      <a href="careers.html">Careers</a>
-      <a href="#faq">FAQ</a>
-      <a href="contact.html">Contact</a>
-      <a href="contact.html" class="nav-cta">Get A Quote</a>
-    </nav>
+<!-- ============ NAV + HERO (dark) ============ -->
+<header><section class="grid-bg" style="background-color: #0b0e14; background-image: linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px); background-size: 64px 64px; color: #ffffff">
+  <nav aria-label="Main" style="max-width: 1200px; margin: 0 auto; padding: 24px 32px; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap">
+    <a href="index.html" aria-label="The Jorie Group home" style="display: flex; align-items: center; gap: 10px; color: #ffffff">
+      <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect x="12" y="5" width="6" height="6" fill="#f5a623"></rect><path d="M19 13 H24 V21 a8 8 0 0 1 -8 8 a8 8 0 0 1 -8 -8 H13 a3 3 0 0 0 6 0 Z" fill="#f5a623"></path></svg>
+      <span style="font-family: 'Inter Tight', sans-serif; font-weight: 700; font-size: 19px; letter-spacing: -0.01em">The Jorie Group</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button>
+    <div class="nav-links" id="navLinks" style="display: flex; align-items: center; gap: 32px; flex-wrap: wrap; font-size: 15px; font-weight: 500">
+      <a href="#services" style="color: #c6cdd6">Services</a>
+      <a href="#why" style="color: #c6cdd6">Why us</a>
+      <a href="#how" style="color: #c6cdd6">How it works</a>
+      <a href="#faq" style="color: #c6cdd6">FAQ</a>
+      <a href="#contact" class="btn" style="background: #f5a623; color: #1a1200; padding: 12px 20px; border-radius: 999px; font-weight: 600">Book a scoping call</a>
+    </div>
+  </nav>
+
+  <div style="max-width: 1200px; margin: 0 auto; padding: 72px 32px 96px; display: flex; flex-wrap: wrap; gap: 64px; align-items: center">
+    <div style="flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 28px">
+      <span class="mono in d1" style="align-self: flex-start; font-size: 13px; color: #f5a623; border: 1px solid rgba(245,166,35,0.35); padding: 8px 14px; border-radius: 999px; letter-spacing: 0.04em">MICROSOFT CLOUD · AUTOMATION · AI — CHICAGOLAND</span>
+      <h1 class="in d2" style="font-family: 'Inter Tight', sans-serif; font-weight: 700; font-size: 64px; line-height: 1.02; letter-spacing: -0.035em; color: #ffffff">Senior IT expertise.<br><span style="color: #f5a623">Without the full&#8209;time hire.</span></h1>
+      <p class="in d3" style="font-size: 20px; line-height: 1.55; color: #c6cdd6; max-width: 560px">We're the specialist bench for small IT teams — and businesses without one. Scoped projects at a fixed price, delivered by the engineers you actually talk to.</p>
+      <div class="in d4" style="display: flex; gap: 14px; flex-wrap: wrap; padding-top: 4px">
+        <a href="#contact" class="btn" style="background: #f5a623; color: #1a1200; padding: 17px 28px; border-radius: 999px; font-weight: 600; font-size: 16px">Book a scoping call <span class="arr">→</span></a>
+        <a href="#how" class="btn" style="color: #ffffff; padding: 17px 28px; border-radius: 999px; font-weight: 600; font-size: 16px; border: 1px solid rgba(255,255,255,0.25)">How it works</a>
+      </div>
+    </div>
+
+    <!-- Engagement tracker visual (rotates Cloud / Automation / AI) -->
+    <div class="card-in" style="flex: 1 1 400px; min-width: 0; max-width: 460px; margin: 0 auto; position: relative"><div class="float" style="position: relative">
+      <div style="position: absolute; inset: 28px -18px -18px 18px; border: 1px solid rgba(245,166,35,0.35); border-radius: 20px" aria-hidden="true"></div>
+      <div class="mono" style="position: relative; background: #141a25; border: 1px solid rgba(255,255,255,0.10); border-radius: 20px; padding: 28px; font-size: 14px; color: #c6cdd6; box-shadow: 0 40px 80px -30px rgba(0,0,0,0.8); display: flex; flex-direction: column; gap: 22px">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px">
+          <span style="font-size: 12px; letter-spacing: 0.08em; color: #9aa3b2">EXAMPLE ENGAGEMENT</span>
+          <span style="display: flex; align-items: center; gap: 8px; font-size: 12px; color: #f5a623"><span class="pulse" style="width: 8px; height: 8px; border-radius: 50%; background: #f5a623"></span>LIVE</span>
+        </div>
+        <div role="tablist" aria-label="Example engagements" style="display: flex; gap: 4px; background: #0b0e14; border-radius: 12px; padding: 4px">
+          <button type="button" role="tab" aria-selected="true" data-tab="0" style="flex: 1 1 0; font: inherit; font-size: 13px; font-weight: 500; border: 0; border-radius: 9px; padding: 10px 8px; min-height: 40px; cursor: pointer; background: #f5a623; color: #1a1200; transition: background-color .3s, color .3s">Cloud</button>
+            <button type="button" role="tab" aria-selected="false" data-tab="1" style="flex: 1 1 0; font: inherit; font-size: 13px; font-weight: 500; border: 0; border-radius: 9px; padding: 10px 8px; min-height: 40px; cursor: pointer; background: transparent; color: #9aa3b2; transition: background-color .3s, color .3s">Automation</button>
+            <button type="button" role="tab" aria-selected="false" data-tab="2" style="flex: 1 1 0; font: inherit; font-size: 13px; font-weight: 500; border: 0; border-radius: 9px; padding: 10px 8px; min-height: 40px; cursor: pointer; background: transparent; color: #9aa3b2; transition: background-color .3s, color .3s">AI</button>
+        </div>
+        <div data-panel="0" role="tabpanel">
+          <div style="display: flex; flex-direction: column; gap: 22px">
+            <div class="line t0">
+              <p style="font-family: 'Inter Tight', sans-serif; font-weight: 700; font-size: 24px; color: #ffffff; letter-spacing: -0.01em">Intune + Autopilot rollout</p>
+              <p style="font-size: 13px; color: #9aa3b2; margin-top: 6px">60-person firm · one IT admin</p>
+            </div>
+            <div>
+              <div style="display: flex; justify-content: space-between; font-size: 11px; letter-spacing: 0.06em; color: #9aa3b2"><span>SCOPE</span><span>BUILD</span><span>DOCUMENT</span><span>HAND OFF</span></div>
+              <div style="height: 4px; border-radius: 4px; background: rgba(255,255,255,0.1); margin-top: 10px; overflow: hidden"><div class="prog" style="height: 100%; width: 100%; background: #f5a623; border-radius: 4px"></div></div>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 14px"><div class="line t1" style="display: flex; gap: 12px; align-items: center"><span style="width: 22px; height: 22px; border-radius: 50%; background: #f5a623; display: flex; align-items: center; justify-content: center; flex: none"><svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" stroke="#1a1200" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span style="color: #ffffff">Environment assessed</span></div><div class="line t2" style="display: flex; gap: 12px; align-items: center"><span style="width: 22px; height: 22px; border-radius: 50%; background: #f5a623; display: flex; align-items: center; justify-content: center; flex: none"><svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" stroke="#1a1200" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span style="color: #ffffff">Pilot group enrolled</span></div><div class="line t3" style="display: flex; gap: 12px; align-items: center"><span style="width: 22px; height: 22px; border-radius: 50%; background: #f5a623; display: flex; align-items: center; justify-content: center; flex: none"><svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" stroke="#1a1200" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span style="color: #ffffff">45 devices moved to Intune</span></div><div class="line t4" style="display: flex; gap: 12px; align-items: center"><span class="spin" style="width: 22px; height: 22px; border-radius: 50%; border: 2px dashed #f5a623; box-sizing: border-box; flex: none" aria-hidden="true"></span><span style="color: #ffffff">Runbook + admin training</span><span style="margin-left: auto; font-size: 11px; color: #f5a623; letter-spacing: 0.06em">IN PROGRESS</span></div></div>
+          </div>
+        </div>
+        <div data-panel="1" role="tabpanel" hidden>
+          <div style="display: flex; flex-direction: column; gap: 22px">
+            <div class="line t0">
+              <p style="font-family: 'Inter Tight', sans-serif; font-weight: 700; font-size: 24px; color: #ffffff; letter-spacing: -0.01em">New-hire onboarding automation</p>
+              <p style="font-size: 13px; color: #9aa3b2; margin-top: 6px">Professional services · two-person IT team</p>
+            </div>
+            <div>
+              <div style="display: flex; justify-content: space-between; font-size: 11px; letter-spacing: 0.06em; color: #9aa3b2"><span>SCOPE</span><span>BUILD</span><span>DOCUMENT</span><span>HAND OFF</span></div>
+              <div style="height: 4px; border-radius: 4px; background: rgba(255,255,255,0.1); margin-top: 10px; overflow: hidden"><div class="prog" style="height: 100%; width: 100%; background: #f5a623; border-radius: 4px"></div></div>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 14px"><div class="line t1" style="display: flex; gap: 12px; align-items: center"><span style="width: 22px; height: 22px; border-radius: 50%; background: #f5a623; display: flex; align-items: center; justify-content: center; flex: none"><svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" stroke="#1a1200" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span style="color: #ffffff">Manual steps mapped</span></div><div class="line t2" style="display: flex; gap: 12px; align-items: center"><span style="width: 22px; height: 22px; border-radius: 50%; background: #f5a623; display: flex; align-items: center; justify-content: center; flex: none"><svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" stroke="#1a1200" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span style="color: #ffffff">Accounts, licenses &amp; groups automated</span></div><div class="line t3" style="display: flex; gap: 12px; align-items: center"><span style="width: 22px; height: 22px; border-radius: 50%; background: #f5a623; display: flex; align-items: center; justify-content: center; flex: none"><svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" stroke="#1a1200" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span style="color: #ffffff">Manager approval step added</span></div><div class="line t4" style="display: flex; gap: 12px; align-items: center"><span class="spin" style="width: 22px; height: 22px; border-radius: 50%; border: 2px dashed #f5a623; box-sizing: border-box; flex: none" aria-hidden="true"></span><span style="color: #ffffff">Documented for your team</span><span style="margin-left: auto; font-size: 11px; color: #f5a623; letter-spacing: 0.06em">IN PROGRESS</span></div></div>
+          </div>
+        </div>
+        <div data-panel="2" role="tabpanel" hidden>
+          <div style="display: flex; flex-direction: column; gap: 22px">
+            <div class="line t0">
+              <p style="font-family: 'Inter Tight', sans-serif; font-weight: 700; font-size: 24px; color: #ffffff; letter-spacing: -0.01em">AI readiness &amp; safety review</p>
+              <p style="font-size: 13px; color: #9aa3b2; margin-top: 6px">Medical practice · no internal IT</p>
+            </div>
+            <div>
+              <div style="display: flex; justify-content: space-between; font-size: 11px; letter-spacing: 0.06em; color: #9aa3b2"><span>SCOPE</span><span>BUILD</span><span>DOCUMENT</span><span>HAND OFF</span></div>
+              <div style="height: 4px; border-radius: 4px; background: rgba(255,255,255,0.1); margin-top: 10px; overflow: hidden"><div class="prog" style="height: 100%; width: 100%; background: #f5a623; border-radius: 4px"></div></div>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 14px"><div class="line t1" style="display: flex; gap: 12px; align-items: center"><span style="width: 22px; height: 22px; border-radius: 50%; background: #f5a623; display: flex; align-items: center; justify-content: center; flex: none"><svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" stroke="#1a1200" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span style="color: #ffffff">AI tools already in use inventoried</span></div><div class="line t2" style="display: flex; gap: 12px; align-items: center"><span style="width: 22px; height: 22px; border-radius: 50%; background: #f5a623; display: flex; align-items: center; justify-content: center; flex: none"><svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" stroke="#1a1200" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span style="color: #ffffff">Data-handling risks ranked</span></div><div class="line t3" style="display: flex; gap: 12px; align-items: center"><span style="width: 22px; height: 22px; border-radius: 50%; background: #f5a623; display: flex; align-items: center; justify-content: center; flex: none"><svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" stroke="#1a1200" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span style="color: #ffffff">Three safe use cases identified</span></div><div class="line t4" style="display: flex; gap: 12px; align-items: center"><span class="spin" style="width: 22px; height: 22px; border-radius: 50%; border: 2px dashed #f5a623; box-sizing: border-box; flex: none" aria-hidden="true"></span><span style="color: #ffffff">Staff AI policy delivered</span><span style="margin-left: auto; font-size: 11px; color: #f5a623; letter-spacing: 0.06em">IN PROGRESS</span></div></div>
+          </div>
+        </div>
+        <div style="border-top: 1px dashed rgba(255,255,255,0.15); padding-top: 18px; display: flex; align-items: center; gap: 10px; font-size: 13px; color: #c6cdd6">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f5a623" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"></path></svg>
+          Every project ends documented — your team owns it.
+        </div>
+      </div>
+    </div></div>
   </div>
-</header>
 
-<main id="top">
-
-  <!-- HERO: dark navy, abstract CSS background pattern (no scraped imagery), overlay, eyebrow, stat/chart decoration -->
-  <section class="hero-dark">
-    <div class="hero-bg" aria-hidden="true"></div>
-    <div class="grid-dots" aria-hidden="true">
-      <span class="grid-dot dot-h1"></span>
-      <span class="grid-dot dot-h2"></span>
-      <span class="grid-dot dot-h3"></span>
-      <span class="grid-dot dot-v1"></span>
-      <span class="grid-dot dot-v2"></span>
-      <span class="grid-dot dot-v3"></span>
+  <!-- Proof strip -->
+  <div style="border-top: 1px solid rgba(255,255,255,0.08)">
+    <div style="max-width: 1200px; margin: 0 auto; padding: 28px 32px; display: flex; flex-wrap: wrap; gap: 16px 48px; justify-content: space-between">
+      <div style="display: flex; gap: 12px; align-items: baseline"><span style="font-family: 'Inter Tight', sans-serif; font-weight: 700; font-size: 28px; color: #ffffff"><span class="cnt n15"></span>+</span><span style="color: #9aa3b2; font-size: 15px">certifications &amp; awards</span></div>
+      <div style="display: flex; gap: 12px; align-items: baseline"><span style="font-family: 'Inter Tight', sans-serif; font-weight: 700; font-size: 28px; color: #ffffff"><span class="cnt n35"></span>+</span><span style="color: #9aa3b2; font-size: 15px">years of combined experience</span></div>
+      <div style="display: flex; gap: 12px; align-items: baseline"><span style="font-family: 'Inter Tight', sans-serif; font-weight: 700; font-size: 28px; color: #ffffff">1000s</span><span style="color: #9aa3b2; font-size: 15px">environments supported</span></div>
+      <div style="display: flex; gap: 12px; align-items: baseline"><span style="font-family: 'Inter Tight', sans-serif; font-weight: 700; font-size: 28px; color: #ffffff">$0</span><span style="color: #9aa3b2; font-size: 15px">billed by the hour. Ever.</span></div>
     </div>
-    <div class="hero-overlay" aria-hidden="true"></div>
-    <div class="wrap hero-dark-inner">
-      <div class="hero-dark-copy">
-        <p class="eyebrow-dark">Your IT Partner for Any Size Team</p>
-        <h1 class="hero-dark-h1">Small IT team, or none at all? That's exactly who we serve.</h1>
-        <p class="hero-dark-sub">
-          We handle Microsoft cloud and endpoint projects, networking
-          and broader IT infrastructure, workflow automation, and
-          responsible AI adoption, as a one-time project or an ongoing
-          advisor, always at a flat, fixed rate. No dedicated IT team,
-          no big agency retainer, no unaffordable new hire required.
-          Just scoped work from someone who knows what you're dealing
-          with.
-        </p>
-        <div class="hero-dark-actions">
-          <a href="#contact" class="btn btn-accent">Get A Quote</a>
-          <a href="#services" class="btn btn-ghost-dark">See Services</a>
+  </div>
+  <div style="border-top: 1px solid rgba(255,255,255,0.08); overflow: hidden; padding: 22px 0" aria-label="Technologies we work with">
+    <div class="track mono" style="font-size: 14px; color: #9aa3b2; letter-spacing: 0.02em"><div style="display: flex"><span style="display: flex; align-items: center; gap: 28px; padding-right: 28px; white-space: nowrap">Microsoft 365<span style="width: 6px; height: 6px; background: #f5a623" aria-hidden="true"></span></span><span style="display: flex; align-items: center; gap: 28px; padding-right: 28px; white-space: nowrap">Intune<span style="width: 6px; height: 6px; background: #f5a623" aria-hidden="true"></span></span><span style="display: flex; align-items: center; gap: 28px; padding-right: 28px; white-space: nowrap">Autopilot<span style="width: 6px; height: 6px; background: #f5a623" aria-hidden="true"></span></span><span style="display: flex; align-items: center; gap: 28px; padding-right: 28px; white-space: nowrap">Windows 365<span style="width: 6px; height: 6px; background: #f5a623" aria-hidden="true"></span></span><span style="display: flex; align-items: center; gap: 28px; padding-right: 28px; white-space: nowrap">Azure Virtual Desktop<span style="width: 6px; height: 6px; background: #f5a623" aria-hidden="true"></span></span><span style="display: flex; align-items: center; gap: 28px; padding-right: 28px; white-space: nowrap">Entra ID<span style="width: 6px; height: 6px; background: #f5a623" aria-hidden="true"></span></span><span style="display: flex; align-items: center; gap: 28px; padding-right: 28px; white-space: nowrap">Azure<span style="width: 6px; height: 6px; background: #f5a623" aria-hidden="true"></span></span><span style="display: flex; align-items: center; gap: 28px; padding-right: 28px; white-space: nowrap">PowerShell<span style="width: 6px; height: 6px; background: #f5a623" aria-hidden="true"></span></span><span style="display: flex; align-items: center; gap: 28px; padding-right: 28px; white-space: nowrap">Microsoft Graph<span style="width: 6px; height: 6px; background: #f5a623" aria-hidden="true"></span></span><span style="display: flex; align-items: center; gap: 28px; padding-right: 28px; white-space: nowrap">Azure Functions<span style="width: 6px; height: 6px; background: #f5a623" aria-hidden="true"></span></span><span style="display: flex; align-items: center; gap: 28px; padding-right: 28px; white-space: nowrap">Logic Apps<span style="width: 6px; height: 6px; background: #f5a623" aria-hidden="true"></span></span><span style="display: flex; align-items: center; gap: 28px; padding-right: 28px; white-space: nowrap">GitHub Actions<span style="width: 6px; height: 6px; background: #f5a623" aria-hidden="true"></span></span><span style="display: flex; align-items: center; gap: 28px; padding-right: 28px; white-space: nowrap">Networking<span style="width: 6px; height: 6px; background: #f5a623" aria-hidden="true"></span></span><span style="display: flex; align-items: center; gap: 28px; padding-right: 28px; white-space: nowrap">AI governance<span style="width: 6px; height: 6px; background: #f5a623" aria-hidden="true"></span></span><span style="display: flex; align-items: center; gap: 28px; padding-right: 28px; white-space: nowrap">Agentic workflows<span style="width: 6px; height: 6px; background: #f5a623" aria-hidden="true"></span></span></div><div style="display: flex" aria-hidden="true"><span style="display: flex; align-items: center; gap: 28px; padding-right: 28px; white-space: nowrap">Microsoft 365<span style="width: 6px; height: 6px; background: #f5a623" aria-hidden="true"></span></span><span style="display: flex; align-items: center; gap: 28px; padding-right: 28px; white-space: nowrap">Intune<span style="width: 6px; height: 6px; background: #f5a623" aria-hidden="true"></span></span><span style="display: flex; align-items: center; gap: 28px; padding-right: 28px; white-space: nowrap">Autopilot<span style="width: 6px; height: 6px; background: #f5a623" aria-hidden="true"></span></span><span style="display: flex; align-items: center; gap: 28px; padding-right: 28px; white-space: nowrap">Windows 365<span style="width: 6px; height: 6px; background: #f5a623" aria-hidden="true"></span></span><span style="display: flex; align-items: center; gap: 28px; padding-right: 28px; white-space: nowrap">Azure Virtual Desktop<span style="width: 6px; height: 6px; background: #f5a623" aria-hidden="true"></span></span><span style="display: flex; align-items: center; gap: 28px; padding-right: 28px; white-space: nowrap">Entra ID<span style="width: 6px; height: 6px; background: #f5a623" aria-hidden="true"></span></span><span style="display: flex; align-items: center; gap: 28px; padding-right: 28px; white-space: nowrap">Azure<span style="width: 6px; height: 6px; background: #f5a623" aria-hidden="true"></span></span><span style="display: flex; align-items: center; gap: 28px; padding-right: 28px; white-space: nowrap">PowerShell<span style="width: 6px; height: 6px; background: #f5a623" aria-hidden="true"></span></span><span style="display: flex; align-items: center; gap: 28px; padding-right: 28px; white-space: nowrap">Microsoft Graph<span style="width: 6px; height: 6px; background: #f5a623" aria-hidden="true"></span></span><span style="display: flex; align-items: center; gap: 28px; padding-right: 28px; white-space: nowrap">Azure Functions<span style="width: 6px; height: 6px; background: #f5a623" aria-hidden="true"></span></span><span style="display: flex; align-items: center; gap: 28px; padding-right: 28px; white-space: nowrap">Logic Apps<span style="width: 6px; height: 6px; background: #f5a623" aria-hidden="true"></span></span><span style="display: flex; align-items: center; gap: 28px; padding-right: 28px; white-space: nowrap">GitHub Actions<span style="width: 6px; height: 6px; background: #f5a623" aria-hidden="true"></span></span><span style="display: flex; align-items: center; gap: 28px; padding-right: 28px; white-space: nowrap">Networking<span style="width: 6px; height: 6px; background: #f5a623" aria-hidden="true"></span></span><span style="display: flex; align-items: center; gap: 28px; padding-right: 28px; white-space: nowrap">AI governance<span style="width: 6px; height: 6px; background: #f5a623" aria-hidden="true"></span></span><span style="display: flex; align-items: center; gap: 28px; padding-right: 28px; white-space: nowrap">Agentic workflows<span style="width: 6px; height: 6px; background: #f5a623" aria-hidden="true"></span></span></div></div>
+  </div>
+</section></header>
+
+<main>
+<!-- ============ THE GAP ============ -->
+<section style="max-width: 1200px; margin: 0 auto; padding: 112px 32px 96px">
+  <p class="mono" style="font-size: 13px; letter-spacing: 0.08em; color: #8a5a00">THE PROBLEM</p>
+  <h2 class="reveal" style="font-family: 'Inter Tight', sans-serif; font-weight: 700; font-size: 52px; line-height: 1.05; letter-spacing: -0.03em; color: #0b0e14; margin-top: 14px; max-width: 760px">Small IT teams get stuck between two bad options.</h2>
+  <div style="display: flex; flex-wrap: wrap; gap: 20px; margin-top: 48px; align-items: stretch">
+    <div class="reveal lift" style="flex: 1 1 300px; background: #f1f3f6; border-radius: 20px; padding: 32px; display: flex; flex-direction: column; gap: 14px">
+      <span style="width: 36px; height: 36px; border-radius: 50%; background: #e2e6ec; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="#3c4556" stroke-width="2" stroke-linecap="round"></path></svg></span>
+      <h3 style="font-family: 'Inter Tight', sans-serif; font-size: 24px; font-weight: 700; color: #0b0e14">Hire full-time</h3>
+      <p style="font-size: 16px; line-height: 1.55; color: #3c4556">Salary, benefits, and management — for project work that isn't full-time.</p>
+    </div>
+    <div class="reveal lift" style="flex: 1 1 300px; background: #f1f3f6; border-radius: 20px; padding: 32px; display: flex; flex-direction: column; gap: 14px">
+      <span style="width: 36px; height: 36px; border-radius: 50%; background: #e2e6ec; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="#3c4556" stroke-width="2" stroke-linecap="round"></path></svg></span>
+      <h3 style="font-family: 'Inter Tight', sans-serif; font-size: 24px; font-weight: 700; color: #0b0e14">Sign an MSP contract</h3>
+      <p style="font-size: 16px; line-height: 1.55; color: #3c4556">Per-seat fees every month, built around helpdesk tickets — not the project you need.</p>
+    </div>
+    <div class="reveal lift" style="flex: 1 1 300px; background: #12161f; border-radius: 20px; padding: 32px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 30px 60px -30px rgba(11,14,20,0.6)">
+      <span style="width: 36px; height: 36px; border-radius: 50%; background: #f5a623; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" stroke="#1a1200" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+      <h3 style="font-family: 'Inter Tight', sans-serif; font-size: 24px; font-weight: 700; color: #ffffff">Bring in The Jorie Group</h3>
+      <p style="font-size: 16px; line-height: 1.55; color: #c6cdd6">Senior specialists for exactly the work you need. Scoped, fixed-fee, documented — done.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHO WE SERVE ============ -->
+<section style="max-width: 1200px; margin: 0 auto; padding: 0 32px 112px">
+  <p class="mono" style="font-size: 13px; letter-spacing: 0.08em; color: #8a5a00">WHO WE SERVE</p>
+  <h2 class="reveal" style="font-family: 'Inter Tight', sans-serif; font-weight: 700; font-size: 52px; line-height: 1.05; letter-spacing: -0.03em; color: #0b0e14; margin-top: 14px">Built for two kinds of teams.</h2>
+  <div style="display: flex; flex-wrap: wrap; gap: 20px; margin-top: 48px">
+    <div class="reveal lift" style="flex: 1 1 460px; border: 1px solid #dde2e9; border-radius: 24px; padding: 40px; display: flex; flex-direction: column; gap: 16px; background: #ffffff">
+      <span class="mono" style="font-size: 13px; color: #6b7686">01 · IT PROS</span>
+      <h3 style="font-family: 'Inter Tight', sans-serif; font-size: 34px; font-weight: 700; letter-spacing: -0.02em; color: #0b0e14; line-height: 1.1">You <em style="font-style: normal; color: #c97f0a">are</em> the IT department.</h3>
+      <p style="font-size: 17px; line-height: 1.6; color: #3c4556">A senior second pair of hands for the AVD build, the Intune migration, or the automation you never have time for. We do the work beside you — then hand it over, fully documented.</p>
+    </div>
+    <div class="reveal lift" style="flex: 1 1 460px; border: 1px solid #dde2e9; border-radius: 24px; padding: 40px; display: flex; flex-direction: column; gap: 16px; background: #ffffff">
+      <span class="mono" style="font-size: 13px; color: #6b7686">02 · BUSINESS OWNERS</span>
+      <h3 style="font-family: 'Inter Tight', sans-serif; font-size: 34px; font-weight: 700; letter-spacing: -0.02em; color: #0b0e14; line-height: 1.1">You don't <em style="font-style: normal; color: #c97f0a">have</em> an IT department.</h3>
+      <p style="font-size: 17px; line-height: 1.6; color: #3c4556">Get a straight answer, a fixed price, and a finished project — explained in plain English. No retainer, no minimum headcount, no jargon.</p>
+    </div>
+  </div>
+  <p style="font-size: 15px; color: #6b7686; margin-top: 24px"><strong style="color: #1b222f">Not a fit:</strong> 24/7 helpdesk, unlimited tickets, or multi-engineer enterprise teams. That's an MSP — and we'll tell you so.</p>
+</section>
+
+<!-- ============ SERVICES ============ -->
+<section id="services" style="background: #f1f3f6">
+  <div style="max-width: 1200px; margin: 0 auto; padding: 112px 32px">
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px">
+      <div>
+        <p class="mono" style="font-size: 13px; letter-spacing: 0.08em; color: #8a5a00">WHAT WE DO</p>
+        <h2 class="reveal" style="font-family: 'Inter Tight', sans-serif; font-weight: 700; font-size: 52px; line-height: 1.05; letter-spacing: -0.03em; color: #0b0e14; margin-top: 14px; max-width: 640px">Three practices. One point of contact.</h2>
+      </div>
+      <p style="font-size: 16px; color: #3c4556; max-width: 360px; line-height: 1.55">Each available as an assessment, a scoped project, or ongoing advisory.</p>
+    </div>
+    <div style="display: flex; flex-wrap: wrap; gap: 20px; margin-top: 48px">
+      <div class="reveal lift" style="flex: 1 1 320px; background: #ffffff; border-radius: 24px; padding: 36px; display: flex; flex-direction: column; gap: 18px">
+        <span style="width: 52px; height: 52px; border-radius: 14px; background: #12161f; display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#f5a623" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"></rect><path d="M8 20h8M12 16v4"></path></svg></span>
+        <h3 style="font-family: 'Inter Tight', sans-serif; font-size: 26px; font-weight: 700; color: #0b0e14; letter-spacing: -0.01em">Modern Workplace &amp; Cloud</h3>
+        <p style="font-size: 17px; line-height: 1.55; color: #3c4556">Devices, identity, and Microsoft 365 that just work — and that your team can run.</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 8px">
+          <span style="font-size: 13px; padding: 6px 12px; border-radius: 999px; background: #f1f3f6; color: #3c4556">Microsoft 365</span>
+          <span style="font-size: 13px; padding: 6px 12px; border-radius: 999px; background: #f1f3f6; color: #3c4556">Intune</span>
+          <span style="font-size: 13px; padding: 6px 12px; border-radius: 999px; background: #f1f3f6; color: #3c4556">Autopilot</span>
+          <span style="font-size: 13px; padding: 6px 12px; border-radius: 999px; background: #f1f3f6; color: #3c4556">Windows 365</span>
+          <span style="font-size: 13px; padding: 6px 12px; border-radius: 999px; background: #f1f3f6; color: #3c4556">AVD</span>
+          <span style="font-size: 13px; padding: 6px 12px; border-radius: 999px; background: #f1f3f6; color: #3c4556">Entra ID</span>
         </div>
       </div>
-
-      <!-- Decorative hero callouts: reinforce flat-fee billing and engagement model -->
-      <div class="hero-dark-graphic" aria-hidden="true">
-        <div class="stat-card">
-          <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#ffc966" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom:10px;"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M3 11h18"/><path d="M7 7V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2"/></svg>
-          <p class="stat-card-title">Flat, Fixed Fee</p>
-          <p class="stat-card-label">Quoted before work starts. Never hourly billing.</p>
-        </div>
-        <div class="stat-card stat-card-2">
-          <span class="stat-card-num">4</span>
-          <span class="stat-card-sub">ways to work together: assessment, project, automation build, or ongoing advisor</span>
+      <div class="reveal lift" style="flex: 1 1 320px; background: #ffffff; border-radius: 24px; padding: 36px; display: flex; flex-direction: column; gap: 18px">
+        <span style="width: 52px; height: 52px; border-radius: 14px; background: #12161f; display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#f5a623" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="2.5"></circle><circle cx="18" cy="18" r="2.5"></circle><path d="M8.5 6H14a4 4 0 0 1 4 4v5.5M15.5 18H10a4 4 0 0 1-4-4V8.5"></path></svg></span>
+        <h3 style="font-family: 'Inter Tight', sans-serif; font-size: 26px; font-weight: 700; color: #0b0e14; letter-spacing: -0.01em">Automation &amp; DevOps</h3>
+        <p style="font-size: 17px; line-height: 1.55; color: #3c4556">Turn repetitive manual work into documented processes that survive a departure.</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 8px">
+          <span style="font-size: 13px; padding: 6px 12px; border-radius: 999px; background: #f1f3f6; color: #3c4556">PowerShell</span>
+          <span style="font-size: 13px; padding: 6px 12px; border-radius: 999px; background: #f1f3f6; color: #3c4556">Microsoft Graph</span>
+          <span style="font-size: 13px; padding: 6px 12px; border-radius: 999px; background: #f1f3f6; color: #3c4556">Azure Functions</span>
+          <span style="font-size: 13px; padding: 6px 12px; border-radius: 999px; background: #f1f3f6; color: #3c4556">Logic Apps</span>
+          <span style="font-size: 13px; padding: 6px 12px; border-radius: 999px; background: #f1f3f6; color: #3c4556">GitHub Actions</span>
         </div>
       </div>
-    </div>
-  </section>
-
-  <!-- TRUST / FRAMING STRIP -->
-  <section class="trust-strip">
-    <div class="wrap trust-strip-inner">
-      <p>No Hourly Billing</p>
-      <p>Direct To The Expert</p>
-      <p>Scoped, Not Open-Ended</p>
-    </div>
-  </section>
-
-  <!-- STAKES / PROBLEM (StoryBrand step 2) -->
-  <section id="stakes" class="section">
-    <div class="wrap">
-      <p class="eyebrow-light">The Reality You're Dealing With</p>
-      <h2>You already know these problems</h2>
-      <p class="section-sub">These are the pressures we hear most, whether
-        you're a solo IT person, a small internal team, or a business
-        without the budget for a dedicated IT team or an expensive MSP,
-        in their own words.</p>
-      <div class="service-grid-dark grid-3up" data-reveal-group>
-        <div class="service-card-dark">
-          <div class="service-icon-dark">
-            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 19a4.5 4.5 0 0 1-1.42-8.77A5 5 0 0 1 15 7.1 4.5 4.5 0 0 1 19 15.5a.5.5 0 0 1 0 .09c-.02 1.9-1.61 3.41-3.5 3.41H6.5z"/></svg>
-          </div>
-          <h3>"We can't justify a full-time hire for occasional projects."</h3>
-          <p>You've got real work that needs specialist hands, but it's not
-            enough to carry a salary, benefits, and management overhead
-            year-round.</p>
-        </div>
-        <div class="service-card-dark">
-          <div class="service-icon-dark">
-            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
-          </div>
-          <h3>"We don't have an IT team, and a full MSP contract feels like overkill."</h3>
-          <p>Maybe you've got no internal IT, or just one stretched generalist.
-            You need real help sometimes, not every day, and not a
-            full-time budget line or a minimum headcount to qualify for it.</p>
-        </div>
-        <div class="service-card-dark">
-          <div class="service-icon-dark">
-            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-          </div>
-          <h3>"Our team adopted AI tools before we had any safety review."</h3>
-          <p>Staff are already using AI assistants and agentic automation on
-            their own, with no one checking what data they touch, who
-            approved them, or what happens when something breaks.</p>
-        </div>
-        <div class="service-card-dark">
-          <div class="service-icon-dark">
-            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l7 3v6c0 5-3.5 9-7 10-3.5-1-7-5-7-10V5l7-3z"/></svg>
-          </div>
-          <h3>"We don't even know what AI could do for us, let alone how to do it safely."</h3>
-          <p>Most businesses haven't adopted AI tools yet and aren't sure
-            where to start. You don't need an existing AI rollout to get
-            help, understanding practical, safe use cases for your
-            business is its own starting point.</p>
-        </div>
-        <div class="service-card-dark">
-          <div class="service-icon-dark">
-            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-          </div>
-          <h3>"Our automation works, until the one person who built it leaves."</h3>
-          <p>Recurring manual work got duct-taped into a script or macro
-            nobody else understands, so every departure is a small crisis.</p>
-        </div>
-        <div class="service-card-dark">
-          <div class="service-icon-dark">
-            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 2-3 4"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-          </div>
-          <h3>"We're small and just need someone to point us in the right direction."</h3>
-          <p>You don't need a full project or a retainer, just a second
-            opinion from someone who actually knows Microsoft cloud and
-            automation, before you make a decision or a purchase on your
-            own.</p>
+      <div class="reveal lift" style="flex: 1 1 320px; background: #ffffff; border-radius: 24px; padding: 36px; display: flex; flex-direction: column; gap: 18px">
+        <span style="width: 52px; height: 52px; border-radius: 14px; background: #12161f; display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#f5a623" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"></path><path d="M9 12l2 2 4-4"></path></svg></span>
+        <h3 style="font-family: 'Inter Tight', sans-serif; font-size: 26px; font-weight: 700; color: #0b0e14; letter-spacing: -0.01em">AI Advisory &amp; Safety</h3>
+        <p style="font-size: 17px; line-height: 1.55; color: #3c4556">Find where AI actually helps your business — and put guardrails around what's already in use.</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 8px">
+          <span style="font-size: 13px; padding: 6px 12px; border-radius: 999px; background: #f1f3f6; color: #3c4556">Use-case discovery</span>
+          <span style="font-size: 13px; padding: 6px 12px; border-radius: 999px; background: #f1f3f6; color: #3c4556">AI governance</span>
+          <span style="font-size: 13px; padding: 6px 12px; border-radius: 999px; background: #f1f3f6; color: #3c4556">Agentic workflows</span>
+          <span style="font-size: 13px; padding: 6px 12px; border-radius: 999px; background: #f1f3f6; color: #3c4556">Data safeguards</span>
         </div>
       </div>
     </div>
-  </section>
+    <p style="font-size: 15px; color: #6b7686; margin-top: 24px">Plus networking and general IT infrastructure. <a href="services.html" style="color: #8a5a00; font-weight: 600">Explore all services →</a></p>
+  </div>
+</section>
 
-  <!-- VALUE PROPOSITION / SUCCESS (StoryBrand step 3) -->
-  <section class="section-darkband">
-    <div class="wrap">
-      <p class="eyebrow-dark">What You Get</p>
-      <h2 class="light-heading">A clear path forward, however you need it</h2>
-      <p style="max-width:85ch;">Whether you need one project finished right
-        or an ongoing advisor in your corner, whether you're a solo IT
-        person, a small internal team, or a business without the budget
-        for a dedicated IT team or a big MSP, here's what changes once
-        you're working with The Jorie Group:</p>
-      <div class="two-col-dark" data-reveal-group>
-        <div class="card-dark">
-          <h3>Scoped, not open-ended</h3>
-          <p>You know the price, timeline, and deliverable before work
-            starts, whether it's a single project or a standing advisory
-            relationship.</p>
-        </div>
-        <div class="card-dark">
-          <h3>Cloud and endpoints that just work</h3>
-          <p>Microsoft 365, Intune, Autopilot, and Windows 365 deployed and
-            documented, so your team runs on it with confidence, not a
-            one-time migration event.</p>
-        </div>
-        <div class="card-dark">
-          <h3>Automation someone else can maintain</h3>
-          <p>Manual, repetitive work converted into documented, repeatable
-            processes that survive a departure, not a fragile script only
-            one person understands.</p>
-        </div>
-        <div class="card-dark">
-          <h3>AI guidance, wherever you're starting</h3>
-          <p>Help understanding practical AI use cases for your business and
-            how to use them safely, plus governance and guardrails if you
-            already have AI tools or agents in use. You don't need an
-            existing rollout to start.</p>
-        </div>
-        <div class="card-dark">
-          <h3>An advisor, not just a vendor</h3>
-          <p>Ongoing access to the same specialist for planning, second
-            opinions, and the next project, instead of starting over with
-            someone new each time.</p>
-        </div>
-        <div class="card-dark">
-          <h3>Direct access, no account handlers</h3>
-          <p>You talk to the person doing the work, not a rotating support
-            queue or an account manager relaying questions back and forth.</p>
-        </div>
+<!-- ============ WHY US (dark) ============ -->
+<section id="why" style="background: #0b0e14; color: #ffffff">
+  <div style="max-width: 1200px; margin: 0 auto; padding: 112px 32px">
+    <p class="mono" style="font-size: 13px; letter-spacing: 0.08em; color: #f5a623">WHY THE JORIE GROUP</p>
+    <h2 class="reveal" style="font-family: 'Inter Tight', sans-serif; font-weight: 700; font-size: 52px; line-height: 1.05; letter-spacing: -0.03em; margin-top: 14px; max-width: 760px">Four things you can count on.</h2>
+    <div style="margin-top: 56px; height: 1px; background: rgba(255,255,255,0.12)"><div class="bar" style="height: 2px; background: #f5a623; width: 100%"></div></div>
+    <div style="display: flex; flex-wrap: wrap">
+      <div class="reveal" style="flex: 1 1 250px; padding: 36px 32px 8px 0; display: flex; flex-direction: column; gap: 14px">
+        <span style="font-family: 'Inter Tight', sans-serif; font-size: 56px; font-weight: 800; color: #f5a623; line-height: 1; letter-spacing: -0.03em">01</span>
+        <h3 style="font-family: 'Inter Tight', sans-serif; font-size: 22px; font-weight: 700">Fixed fee, in writing</h3>
+        <p style="font-size: 16px; line-height: 1.55; color: #9aa3b2">One price before work starts. Never hourly, never a surprise invoice.</p>
+      </div>
+      <div class="reveal" style="flex: 1 1 250px; padding: 36px 32px 8px 0; display: flex; flex-direction: column; gap: 14px">
+        <span style="font-family: 'Inter Tight', sans-serif; font-size: 56px; font-weight: 800; color: #f5a623; line-height: 1; letter-spacing: -0.03em">02</span>
+        <h3 style="font-family: 'Inter Tight', sans-serif; font-size: 22px; font-weight: 700">You talk to the engineer</h3>
+        <p style="font-size: 16px; line-height: 1.55; color: #9aa3b2">No account managers or ticket queues. The person on the call does the work.</p>
+      </div>
+      <div class="reveal" style="flex: 1 1 250px; padding: 36px 32px 8px 0; display: flex; flex-direction: column; gap: 14px">
+        <span style="font-family: 'Inter Tight', sans-serif; font-size: 56px; font-weight: 800; color: #f5a623; line-height: 1; letter-spacing: -0.03em">03</span>
+        <h3 style="font-family: 'Inter Tight', sans-serif; font-size: 22px; font-weight: 700">You own the result</h3>
+        <p style="font-size: 16px; line-height: 1.55; color: #9aa3b2">Every project ends with documentation and training — not dependence on us.</p>
+      </div>
+      <div class="reveal" style="flex: 1 1 250px; padding: 36px 32px 8px 0; display: flex; flex-direction: column; gap: 14px">
+        <span style="font-family: 'Inter Tight', sans-serif; font-size: 56px; font-weight: 800; color: #f5a623; line-height: 1; letter-spacing: -0.03em">04</span>
+        <h3 style="font-family: 'Inter Tight', sans-serif; font-size: 22px; font-weight: 700">Our work is public</h3>
+        <p style="font-size: 16px; line-height: 1.55; color: #9aa3b2">Read how we build before you hire us — on our blogs and open-source GitHub.</p>
       </div>
     </div>
-  </section>
+    <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 40px">
+      <a class="btn" href="https://www.thelazyadministrator.com/" target="_blank" rel="noopener" style="display: flex; align-items: center; gap: 10px; padding: 14px 20px; border: 1px solid rgba(255,255,255,0.15); border-radius: 14px; color: #ffffff; font-size: 15px; font-weight: 500"><span class="mono" style="color: #f5a623">↗</span> The Lazy Administrator</a>
+      <a class="btn" href="https://www.windowsfromanywhere.com/" target="_blank" rel="noopener" style="display: flex; align-items: center; gap: 10px; padding: 14px 20px; border: 1px solid rgba(255,255,255,0.15); border-radius: 14px; color: #ffffff; font-size: 15px; font-weight: 500"><span class="mono" style="color: #f5a623">↗</span> Windows From Anywhere</a>
+      <a class="btn" href="https://github.com/bwya77" target="_blank" rel="noopener" style="display: flex; align-items: center; gap: 10px; padding: 14px 20px; border: 1px solid rgba(255,255,255,0.15); border-radius: 14px; color: #ffffff; font-size: 15px; font-weight: 500"><span class="mono" style="color: #f5a623">↗</span> Open source on GitHub</a>
+    </div>
+  </div>
+</section>
 
-  <!-- GUIDE (StoryBrand step 4): empathy + authority, reframed as "why trust us" -->
-  <section id="about" class="section-darkband">
-    <div class="wrap">
-      <p class="eyebrow-dark">Why Businesses Trust This Approach</p>
-      <h2 class="light-heading">You don't need a bigger team. You need the
-        right specialist beside yours.</h2>
-      <p style="max-width:85ch; color: var(--slate-300);">Juggling cloud
-        projects, automation debt, and new AI tools on top of daily
-        operations is a lot for any internal IT person or owner to carry
-        alone. The Jorie Group brings hands-on Microsoft cloud, automation,
-        and AI safety experience, documented in public technical writing and
-        open-source tooling, so you get a specialist who has actually built
-        this kind of work before, not a generalist learning on your dime.</p>
-      <div class="fit-split" data-reveal-group style="margin-top: 40px;">
-        <div class="fit-main">
-          <h3>Strong fit</h3>
-          <ul class="check-list">
-            <li>A solo IT person or small internal team with a defined
-              project needing specialist hands and knowledge transfer.</li>
-            <li>A business owner with no internal IT needing a scoped
-              project, assessment, or AI safety review with a clear
-              deliverable.</li>
-            <li>A business without the budget for a dedicated IT team or an
-              expensive MSP, or one that just needs one-off help rather
-              than ongoing support.</li>
-            <li>A growing need for responsible AI adoption, whether that
-              means governing AI tools already in use or figuring out where
-              AI could help in the first place, without hiring a dedicated
-              AI specialist.</li>
-            <li>Chicagoland businesses, regardless of total headcount,
-              whose IT needs are handled by one person or a small internal
-              team rather than a large dedicated department.</li>
-          </ul>
-        </div>
-        <div class="fit-side">
-          <h3>Not a fit</h3>
-          <ul class="check-list not-fit">
-            <li>You need 24/7 helpdesk, on-call coverage, or unlimited
-              ticket support. That's an MSP relationship.</li>
-            <li>You're a large enterprise needing a multi-engineer team
-              on-site.</li>
-            <li>You want someone to fully replace internal IT
-              decision-making.</li>
-          </ul>
-          <p>Need a managed service provider (MSP) for day-to-day IT
-            support? <a href="contact.html">Contact us for our list of
-            preferred MSPs.</a></p>
-        </div>
+<!-- ============ HOW IT WORKS ============ -->
+<section id="how" style="max-width: 1200px; margin: 0 auto; padding: 112px 32px 96px">
+  <p class="mono" style="font-size: 13px; letter-spacing: 0.08em; color: #8a5a00">HOW IT WORKS</p>
+  <h2 class="reveal" style="font-family: 'Inter Tight', sans-serif; font-weight: 700; font-size: 52px; line-height: 1.05; letter-spacing: -0.03em; color: #0b0e14; margin-top: 14px">Three steps. No surprises.</h2>
+  <div style="display: flex; flex-wrap: wrap; gap: 20px; margin-top: 48px">
+    <div class="reveal" style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 14px; padding-top: 24px; border-top: 3px solid #f5a623">
+      <span class="mono" style="font-size: 13px; color: #6b7686">STEP 01</span>
+      <h3 style="font-family: 'Inter Tight', sans-serif; font-size: 28px; font-weight: 700; color: #0b0e14">Scoping call</h3>
+      <p style="font-size: 17px; line-height: 1.55; color: #3c4556">Tell us what's going on. We'll tell you honestly if we're the right fit.</p>
+    </div>
+    <div class="reveal" style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 14px; padding-top: 24px; border-top: 3px solid #12161f">
+      <span class="mono" style="font-size: 13px; color: #6b7686">STEP 02</span>
+      <h3 style="font-family: 'Inter Tight', sans-serif; font-size: 28px; font-weight: 700; color: #0b0e14">Fixed-fee proposal</h3>
+      <p style="font-size: 17px; line-height: 1.55; color: #3c4556">Scope, timeline, deliverables, and one price — in writing, before any work starts.</p>
+    </div>
+    <div class="reveal" style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 14px; padding-top: 24px; border-top: 3px solid #12161f">
+      <span class="mono" style="font-size: 13px; color: #6b7686">STEP 03</span>
+      <h3 style="font-family: 'Inter Tight', sans-serif; font-size: 28px; font-weight: 700; color: #0b0e14">Build &amp; hand off</h3>
+      <p style="font-size: 17px; line-height: 1.55; color: #3c4556">We deliver, test, document, and train your team. It's yours from day one.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIAL ============ -->
+<section style="background: #f1f3f6">
+  <figure class="reveal" style="max-width: 960px; margin: 0 auto; padding: 112px 32px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 32px">
+    <svg width="48" height="38" viewBox="0 0 40 32" aria-hidden="true"><path d="M0 32V18C0 7 6 1 16 0v6c-5 1-8 5-8 10h8v16zm24 0V18c0-11 6-17 16-18v6c-5 1-8 5-8 10h8v16z" fill="#f5a623"></path></svg>
+    <blockquote style="margin: 0; font-family: 'Inter Tight', sans-serif; font-size: 38px; line-height: 1.3; font-weight: 600; letter-spacing: -0.02em; color: #0b0e14">“As a small business, I couldn't justify a full-time IT hire or a big MSP contract. The Jorie Group gave me <span style="color: #c97f0a">exactly the help I needed, when I needed it.</span>”</blockquote>
+    <figcaption style="font-size: 16px; color: #3c4556"><strong style="color: #0b0e14; font-weight: 600">Briana</strong> · Owner, Holistic Health Physical Therapy &amp; Wellness</figcaption>
+  </figure>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section id="faq" style="max-width: 1200px; margin: 0 auto; padding: 112px 32px 96px">
+  <p class="mono" style="font-size: 13px; letter-spacing: 0.08em; color: #8a5a00">FAIR QUESTIONS</p>
+  <h2 class="reveal" style="font-family: 'Inter Tight', sans-serif; font-weight: 700; font-size: 52px; line-height: 1.05; letter-spacing: -0.03em; color: #0b0e14; margin-top: 14px">You're probably wondering…</h2>
+  <div style="display: flex; flex-wrap: wrap; gap: 40px 48px; margin-top: 48px">
+    <div class="reveal" style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 10px">
+      <h3 style="font-family: 'Inter Tight', sans-serif; font-size: 20px; font-weight: 700; color: #0b0e14">“Why not a bigger firm?”</h3>
+      <p style="font-size: 16px; line-height: 1.6; color: #3c4556">You'd be paying for their overhead. Here, the senior specialists you meet on the first call are the ones doing the work.</p>
+    </div>
+    <div class="reveal" style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 10px">
+      <h3 style="font-family: 'Inter Tight', sans-serif; font-size: 20px; font-weight: 700; color: #0b0e14">“We haven't touched AI yet.”</h3>
+      <p style="font-size: 16px; line-height: 1.6; color: #3c4556">That's the most common starting point. We'll find realistic use cases first — safely, before any tool goes live.</p>
+    </div>
+    <div class="reveal" style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 10px">
+      <h3 style="font-family: 'Inter Tight', sans-serif; font-size: 20px; font-weight: 700; color: #0b0e14">“Do you only do one-off projects?”</h3>
+      <p style="font-size: 16px; line-height: 1.6; color: #3c4556">No. Many clients keep us on as an advisor for planning, second opinions, and the next project.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section id="contact" style="background-color: #0b0e14; background-image: linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px); background-size: 64px 64px; color: #ffffff">
+  <div style="max-width: 1200px; margin: 0 auto; padding: 112px 32px; display: flex; flex-wrap: wrap; gap: 64px; align-items: center">
+    <div style="flex: 999 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 22px">
+      <h2 class="reveal" style="font-family: 'Inter Tight', sans-serif; font-weight: 700; font-size: 64px; line-height: 1.0; letter-spacing: -0.035em">Tell us what you're <span style="color: #f5a623">working on.</span></h2>
+      <p style="font-size: 19px; line-height: 1.55; color: #c6cdd6; max-width: 480px">One form, one reply, one scoping call. No sales funnel.</p>
+      <div style="display: flex; flex-direction: column; gap: 8px; font-size: 16px; color: #c6cdd6; padding-top: 8px">
+        <a href="tel:+13128700282" style="color: #ffffff">(312) 870-0282</a>
+        <a href="mailto:contact@thejoriegroup.com" style="color: #ffffff">contact@thejoriegroup.com</a>
+        <span style="color: #9aa3b2">Geneva, IL · Serving Chicagoland</span>
       </div>
     </div>
-  </section>
-
-  <!-- SERVICES (practice areas) -->
-  <section id="services" class="section">
-    <div class="wrap">
-      <p class="eyebrow-light">How This Works</p>
-      <h2>Three core practice areas, one point of contact</h2>
-      <p class="section-sub">These are the areas clients ask about most,
-        each available as a one-time assessment, a scoped project, or
-        ongoing advisory support. General IT and infrastructure work
-        outside these areas is in scope too, whichever fits what you're
-        facing.
-        <a href="services.html">Read more about our services.</a></p>
-      <div class="practice-row" data-reveal-group>
-        <div class="practice-item">
-          <div class="step-dot">
-            <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 19a4.5 4.5 0 0 1-1.42-8.77A5 5 0 0 1 15 7.1 4.5 4.5 0 0 1 19 15.5a.5.5 0 0 1 0 .09c-.02 1.9-1.61 3.41-3.5 3.41H6.5z"/></svg>
-          </div>
-          <h3>Modern Workplace &amp; Cloud</h3>
-          <p>Microsoft 365, Intune/Autopilot, AVD/Windows 365 deployed and
-            documented, so your team runs on it with confidence, not just a
-            migration event. Also available as a standalone security
-            posture, roadmap, or architecture assessment with a ranked,
-            business-readable action list.</p>
-        </div>
-        <div class="practice-item">
-          <div class="step-dot">
-            <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-          </div>
-          <h3>Automation &amp; DevOps</h3>
-          <p>Recurring manual work converted into a documented, repeatable
-            process that survives someone's absence or departure.</p>
-        </div>
-        <div class="practice-item">
-          <div class="step-dot">
-            <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l7 3v6c0 5-3.5 9-7 10-3.5-1-7-5-7-10V5l7-3z"/></svg>
-          </div>
-          <h3>AI Advisory &amp; Safety</h3>
-          <p>Help identifying practical, safe AI use cases for your business
-            if you haven't adopted AI yet, plus governance for the tools and
-            agentic automation your team already uses: data handling
-            safeguards, approval points, and a risk review scoped to a
-            business your size, not academic AI research.</p>
-        </div>
+    <form action="https://formspree.io/f/myejyonp" method="POST" data-ajax-form style="flex: 1 1 400px; min-width: 0; background: #ffffff; color: #1b222f; border-radius: 24px; padding: 36px; display: flex; flex-direction: column; gap: 18px; position: relative">
+      <div style="display: flex; gap: 14px; flex-wrap: wrap">
+        <label style="flex: 1 1 160px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Name<input type="text" name="name" required autocomplete="name" style="font: inherit; font-weight: 400; padding: 14px; border: 1px solid #c6cdd6; border-radius: 12px; min-height: 48px"></label>
+        <label style="flex: 1 1 160px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Email<input type="email" name="email" required autocomplete="email" style="font: inherit; font-weight: 400; padding: 14px; border: 1px solid #c6cdd6; border-radius: 12px; min-height: 48px"></label>
       </div>
-    </div>
-  </section>
+      <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Company <span style="font-weight: 400; color: #6b7686; font-size: 13px; margin-top: -4px">Optional</span><input type="text" name="company" autocomplete="organization" style="font: inherit; font-weight: 400; padding: 14px; border: 1px solid #c6cdd6; border-radius: 12px; min-height: 48px"></label>
+      <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">What are you planning?<textarea name="message" rows="4" required placeholder="e.g. Moving 40 laptops to Intune before Q2" style="font: inherit; font-weight: 400; padding: 14px; border: 1px solid #c6cdd6; border-radius: 12px; resize: vertical"></textarea></label>
+      <input type="text" name="_gotcha" class="form-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input type="hidden" name="_subject" value="New scoping request from thejoriegroup.com">
+      <button type="submit" class="btn" style="font: inherit; font-weight: 600; font-size: 16px; background: #f5a623; color: #1a1200; border: 0; border-radius: 999px; padding: 17px; cursor: pointer">Book my scoping call <span class="arr">→</span></button>
+      <p class="form-status" data-form-status role="status" aria-live="polite"></p>
+    </form>
+  </div>
 
-  <!-- THE PLAN (StoryBrand step 5): three entry paths, 3 steps each -->
-  <section class="section-darkband">
-    <div class="wrap">
-      <p class="eyebrow-dark">The Plan</p>
-      <h2 class="light-heading">A simple way to start, however you need help</h2>
-      <p style="max-width:85ch; color: var(--slate-300);">Three starting
-        points, one process. All three begin the same way: a short
-        conversation about what's actually going on.</p>
-      <div class="two-col-dark" data-reveal-group style="margin-top: 36px;">
-        <div class="card-dark">
-          <h3>Need a one-time assessment</h3>
-          <ul class="check-list-dark">
-            <li>Discovery call: review what you want evaluated and why,
-              whether security posture, roadmap, or architecture.</li>
-            <li>Scoped, fixed-price assessment: a written proposal with
-              scope and timeline, agreed before work starts.</li>
-            <li>Ranked, written findings: a business-readable action list
-              you can act on with or without further help.</li>
-          </ul>
-        </div>
-        <div class="card-dark">
-          <h3>Need a project done</h3>
-          <ul class="check-list-dark">
-            <li>Discovery call: review the project, environment, and
-              constraints.</li>
-            <li>Scoped, fixed-price plan: a written proposal with
-              deliverables and timeline, agreed before work starts.</li>
-            <li>Delivery and documented handoff: build, test, and knowledge
-              transfer so your team owns it going forward.</li>
-          </ul>
-        </div>
-        <div class="card-dark">
-          <h3>Need ongoing advisory</h3>
-          <ul class="check-list-dark">
-            <li>Discovery call: the same starting point, this time about
-              your standing needs.</li>
-            <li>Advisory engagement plan: a defined cadence and scope for
-              ongoing Microsoft cloud, automation, and AI safety guidance.</li>
-            <li>Standing support: planning, second opinions, and prioritized
-              projects, without starting over with someone new.</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- EXPLANATORY PARAGRAPH (StoryBrand step 6) -->
-  <section class="section">
-    <div class="wrap narrow">
-      <p class="eyebrow-light">The Short Version</p>
-      <h2>In plain terms</h2>
-      <p>Chicagoland businesses with a solo IT person or a small internal
-        team are often stuck between
-        two bad options: an open-ended agency retainer sized for a bigger
-        company, or a full-time hire for work that isn't actually full-time.
-        At the same time, AI tools and automation are getting adopted faster
-        than anyone is reviewing them for safety. The Jorie Group exists to
-        close that gap: scoped Microsoft cloud and endpoint projects,
-        networking and broader IT infrastructure work, automation and
-        DevOps work that survives a departure, and practical AI safety
-        guidance, delivered as a single project or an ongoing advisory
-        relationship. You stay in charge of your environment and
-        your decisions. You just get an experienced specialist beside your
-        team instead of guessing alone.</p>
-    </div>
-  </section>
-
-  <!-- TESTIMONIALS (StoryBrand step 7): temporarily hidden -->
-  <section id="proof" class="section-darkband" hidden>
-    <div class="wrap">
-      <p class="eyebrow-dark">What Changes For Clients</p>
-      <h2 class="light-heading">The Proof</h2>
-      <div class="proof-grid-dark" data-reveal-group>
-        <div class="proof-card-dark">
-          "As a small business, I couldn't justify a full-time IT hire or
-          a big MSP contract. The Jorie Group gave me exactly the help I
-          needed, when I needed it, without either of those."
-          <span class="quote-attr-dark">Briana, Owner, Holistic Health Physical Therapy and Wellness</span>
-        </div>
-        <div class="proof-card-dark placeholder">
-          "[Add a second real client quote here, ideally describing a
-          different outcome or practice area.]"
-          <span class="quote-attr-dark">[Name, Title, Company, placeholder]</span>
-        </div>
-        <div class="proof-card-dark placeholder">
-          "[Add a third real client quote here if available.]"
-          <span class="quote-attr-dark">[Name, Title, Company, placeholder]</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- PRICING (StoryBrand step 8): temporarily hidden -->
-  <section id="pricing" class="section" hidden>
-    <div class="wrap narrow">
-      <p class="eyebrow-light">Cost &amp; ROI</p>
-      <h2>What does this actually cost?</h2>
-      <p class="section-sub">
-        Every project is fixed fee: one agreed price in writing before work
-        starts, not hourly or time-and-materials billing. You never get a
-        surprise invoice for extra hours. The Advisory Retainer is a
-        recurring fixed monthly fee for a defined scope, also not billed by
-        the hour.
-      </p>
-      <div class="pricing-tiers-light" data-reveal-group>
-        <div class="pricing-tier-light">
-          <h3>Assessment</h3>
-          <p class="price-range-light">$2,500 – $5,000 fixed fee</p>
-          <p>A written, prioritized review. Typical payback: the cost of one
-            avoided bad purchase or incident.</p>
-        </div>
-        <div class="pricing-tier-light">
-          <h3>Focused Project</h3>
-          <p class="price-range-light">$4,000 – $12,000 fixed fee</p>
-          <p>One deployment, migration, or AI safety review, scoped by
-            users, devices, and complexity, with a single agreed price in
-            writing before work starts.</p>
-        </div>
-        <div class="pricing-tier-light">
-          <h3>Multi-Phase / Automation Build</h3>
-          <p class="price-range-light">$12,000 – $25,000 fixed fee</p>
-          <p>ROI-framed: hours saved weekly compared to the one-time fixed
-            cost, evaluated over a realistic adoption horizon.</p>
-        </div>
-        <div class="pricing-tier-light">
-          <h3>Advisory Retainer</h3>
-          <p class="price-range-light">Starting at $1,000 / month</p>
-          <p>A standing advisory relationship for ongoing Microsoft cloud,
-            automation, and AI guidance, billed as a defined flat monthly
-            fee for a defined scope, not hourly and not an unlimited
-            helpdesk.</p>
-        </div>
-      </div>
-      <p class="fine-print">
-        Final pricing is confirmed during your scoping call based on project
-        scope and current needs. Ranges reflect typical engagements for
-        businesses our size.
-      </p>
-    </div>
-  </section>
-
-  <!-- FAQ -->
-  <section id="faq" class="section">
-    <div class="wrap narrow">
-      <p class="eyebrow-light">FAQ</p>
-      <h2>The objections you're already thinking</h2>
-      <div class="faq-list" data-reveal-group>
-        <div class="faq-item">
-          <button class="faq-question" aria-expanded="false">
-            <span>"Why not a bigger firm with a full bench of specialists?"</span>
-            <svg class="faq-chevron" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
-          </button>
-          <div class="faq-answer">
-            <p>Projects are scoped to match what a focused team
-              can deliver well, generally for businesses whose IT needs
-              are handled by one person or a small internal team rather
-              than a large dedicated department. Larger, multi-team
-              builds aren't the target, an honest boundary, not a hidden
-              gap.</p>
-          </div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-question" aria-expanded="false">
-            <span>"Why not an MSP, so we get ongoing coverage too?"</span>
-            <svg class="faq-chevron" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
-          </button>
-          <div class="faq-answer">
-            <p>A managed service provider (MSP) is the right fit for
-              day-to-day IT support and ongoing operational coverage.
-              We focus on scoped projects and advisory work, not replacing
-              that support. If you're looking for an MSP,
-              <a href="contact.html">contact us for our list of preferred
-              MSPs.</a></p>
-          </div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-question" aria-expanded="false">
-            <span>"Do you only do one-time projects?"</span>
-            <svg class="faq-chevron" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
-          </button>
-          <div class="faq-answer">
-            <p>No. Project work is one engagement model. Many clients work on
-              an ongoing advisory basis for planning, second opinions, and
-              prioritized projects over time. Pick whichever model fits where
-              you are.</p>
-          </div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-question" aria-expanded="false">
-            <span>"What does AI safety actually mean for a business our size?"</span>
-            <svg class="faq-chevron" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
-          </button>
-          <div class="faq-answer">
-            <p>Not academic AI research. If your team already uses AI
-              assistants or agentic automation, it means a practical review
-              of what data they touch, who approved them, what happens when
-              something fails, and where a human needs to stay in the loop
-              before anything acts on live systems.</p>
-          </div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-question" aria-expanded="false">
-            <span>"We haven't adopted AI yet and don't even know what it could do for us."</span>
-            <svg class="faq-chevron" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
-          </button>
-          <div class="faq-answer">
-            <p>That's a normal starting point, not a gap. Many engagements
-              begin with identifying practical, realistic AI use cases for
-              your specific business and how to pursue them safely, before
-              any tool or agent goes live. You don't need existing AI tools
-              in place to start.</p>
-          </div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-question" aria-expanded="false">
-            <span>"Is this hourly billing, like an agency retainer?"</span>
-            <svg class="faq-chevron" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
-          </button>
-          <div class="faq-answer">
-            <p>No. Project work is fixed fee: one agreed price in writing
-              before work starts, regardless of how many hours it takes. The
-              Advisory Retainer is a flat recurring monthly fee for a defined
-              scope, also not billed by the hour.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CONTACT / FINAL CTA (StoryBrand step 8-9) -->
-  <section id="contact" class="hero-dark cta-dark">
-    <div class="hero-bg" aria-hidden="true"></div>
-    <div class="hero-overlay" aria-hidden="true"></div>
-    <div class="wrap narrow cta-dark-inner">
-      <p class="eyebrow-dark">Get Started</p>
-      <h2 class="light-heading">Start with a scoping call</h2>
-      <p class="hero-dark-sub">
-        Tell us what you're facing, whether it's a defined project or an
-        ongoing advisory need. One form, one reply, one scoping call, not a
-        funnel of competing offers.
-      </p>
-      <form class="contact-form-dark" action="https://formspree.io/f/myejyonp" method="POST" data-ajax-form>
-        <label>
-          Name
-          <input type="text" name="name" required>
-        </label>
-        <label>
-          Email
-          <input type="email" name="email" required>
-        </label>
-        <label>
-          Company
-          <input type="text" name="company">
-        </label>
-        <label>
-          What are you planning?
-          <textarea name="message" rows="4" required></textarea>
-        </label>
-        <input type="text" name="_gotcha" class="form-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <input type="hidden" name="_subject" value="New scoping request from thejoriegroup.com">
-        <button type="submit" class="btn btn-accent">Get A Quote</button>
-        <p class="form-status" data-form-status role="status" aria-live="polite"></p>
-      </form>
-      <p class="fine-print light">
-        Direct contact: <a href="tel:+13128700282">(312) 870-0282</a>
-        &middot; <a href="mailto:contact@thejoriegroup.com">contact@thejoriegroup.com</a>
-      </p>
-      <p class="fine-print light">
-        25 N River Ln, Geneva, IL 60134
-      </p>
-    </div>
-  </section>
-
+</section>
 </main>
 
-<footer class="site-footer-dark">
-  <div class="wrap footer-grid">
-    <div class="footer-col footer-col-brand">
-      <a href="#top" class="logo footer-logo"><svg class="logo-mark" width="24" height="24" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="12" y="5" width="6" height="6" fill="currentColor"/><path d="M19 13 H24 V21 a8 8 0 0 1 -8 8 a8 8 0 0 1 -8 -8 H13 a3 3 0 0 0 6 0 Z" fill="currentColor"/></svg><span>The Jorie Group</span></a>
-      <p class="footer-tagline">Your AI and IT partner for Microsoft cloud,
-        networking, and automation, whatever size your team is.</p>
-      <p class="footer-tagline">Scoped projects and ongoing advisory,
-        never an open-ended support contract.</p>
-      <div class="footer-social-links">
-      <a href="https://www.linkedin.com/company/the-jorie-group/" target="_blank" rel="noopener" class="footer-social-link" aria-label="The Jorie Group on LinkedIn">
-        <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#0A66C2"/><path fill="#ffffff" d="M21.93 21.93h-2.37v-3.71c0-.89-.02-2.02-1.23-2.02-1.24 0-1.43.96-1.43 1.96v3.77h-2.37V13.5h2.28v1.04h.03c.32-.6 1.09-1.23 2.25-1.23 2.4 0 2.84 1.58 2.84 3.64v4.98zM10.56 12.46a1.37 1.37 0 1 1 0-2.75 1.37 1.37 0 0 1 0 2.75zm1.19 9.47h-2.37V13.5h2.37v8.43z"/></svg>
-      </a>
-      <a href="https://github.com/organizations/The-Jorie-Group" target="_blank" rel="noopener" class="footer-social-link" aria-label="The Jorie Group on GitHub">
-        <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#ffffff"/><g transform="translate(8,8) scale(0.0625)"><path fill="#12161f" fill-rule="evenodd" d="M128 0C57.3 0 0 57.3 0 128c0 56.6 36.7 104.6 87.6 121.5 6.4 1.2 8.7-2.8 8.7-6.2 0-3-.1-13-.2-23.6-35.6 7.7-43.1-15.1-43.1-15.1-5.8-14.8-14.2-18.7-14.2-18.7-11.6-7.9.9-7.8.9-7.8 12.8.9 19.6 13.2 19.6 13.2 11.4 19.6 30 13.9 37.3 10.6 1.2-8.3 4.5-13.9 8.1-17.1-28.4-3.2-58.3-14.2-58.3-63.3 0-14 5-25.5 13.2-34.5-1.3-3.2-5.7-16.2 1.3-33.8 0 0 10.8-3.5 35.3 13.2 10.2-2.8 21.2-4.3 32.1-4.3 10.9 0 21.9 1.5 32.1 4.3 24.5-16.6 35.2-13.2 35.2-13.2 7 17.6 2.6 30.6 1.3 33.8 8.2 9 13.1 20.4 13.1 34.5 0 49.3-30 60.1-58.5 63.2 4.6 4 8.7 11.8 8.7 23.8 0 17.2-.2 31.1-.2 35.3 0 3.4 2.3 7.5 8.8 6.2C219.4 232.5 256 184.6 256 128 256 57.3 198.7 0 128 0z" clip-rule="evenodd"/></g></svg>
-      </a>
+  <footer style="border-top: 1px solid rgba(255,255,255,0.08); background: #0b0e14; color: #ffffff; font-family: Inter, system-ui, sans-serif">
+    <div style="max-width: 1200px; margin: 0 auto; padding: 72px 32px 48px; display: flex; flex-wrap: wrap; gap: 48px">
+      <div style="flex: 2 1 300px; display: flex; flex-direction: column; gap: 20px; max-width: 380px">
+        <a href="index.html" aria-label="The Jorie Group home" style="display: flex; align-items: center; gap: 10px; color: #ffffff">
+          <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect x="12" y="5" width="6" height="6" fill="#f5a623"></rect><path d="M19 13 H24 V21 a8 8 0 0 1 -8 8 a8 8 0 0 1 -8 -8 H13 a3 3 0 0 0 6 0 Z" fill="#f5a623"></path></svg>
+          <span style="font-family: 'Inter Tight', sans-serif; font-weight: 700; font-size: 19px">The Jorie Group</span>
+        </a>
+        <p style="font-size: 15px; line-height: 1.6; color: #9aa3b2">Senior IT expertise for small teams. Microsoft cloud, automation, and practical AI — scoped projects and advisory, always at a fixed fee.</p>
+        <div style="display: flex; gap: 10px">
+          <a class="soc" href="https://www.linkedin.com/company/the-jorie-group/" target="_blank" rel="noopener" aria-label="The Jorie Group on LinkedIn" style="width: 44px; height: 44px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.18); display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="#ffffff" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"></path></svg></a>
+          <a class="soc" href="https://github.com/organizations/The-Jorie-Group" target="_blank" rel="noopener" aria-label="The Jorie Group on GitHub" style="width: 44px; height: 44px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.18); display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="#ffffff" d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.4-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"></path></svg></a>
+        </div>
       </div>
+      <nav aria-label="Site" style="display: flex; flex-direction: column; gap: 12px; font-size: 15px; flex: 1 1 160px"><span class="mono" style="font-size: 12px; letter-spacing: 0.08em; color: #ffffff; margin-bottom: 4px">SITE</span><a href="#services" style="color: #9aa3b2">Services</a><a href="#why" style="color: #9aa3b2">Why us</a><a href="#how" style="color: #9aa3b2">How it works</a><a href="#faq" style="color: #9aa3b2">FAQ</a></nav>
+      <nav aria-label="Company" style="display: flex; flex-direction: column; gap: 12px; font-size: 15px; flex: 1 1 160px"><span class="mono" style="font-size: 12px; letter-spacing: 0.08em; color: #ffffff; margin-bottom: 4px">COMPANY</span><a href="about.html" style="color: #9aa3b2">About</a><a href="team.html" style="color: #9aa3b2">Team</a><a href="careers.html" style="color: #9aa3b2">Careers</a><a href="contact.html" style="color: #9aa3b2">Contact</a></nav>
+      <div style="display: flex; flex-direction: column; gap: 12px; font-size: 15px; flex: 1 1 160px"><span class="mono" style="font-size: 12px; letter-spacing: 0.08em; color: #ffffff; margin-bottom: 4px">CONTACT</span><a href="tel:+13128700282" style="color: #9aa3b2">(312) 870-0282</a><a href="mailto:contact@thejoriegroup.com" style="color: #9aa3b2">contact@thejoriegroup.com</a><span style="color: #9aa3b2; line-height: 1.5">25 N River Ln<br>Geneva, IL 60134</span></div>
     </div>
-    <div class="footer-col">
-      <p class="footer-col-title">Site</p>
-      <a href="#top">Home</a>
-      <a href="services.html">Services</a>
-      <a href="#faq">FAQ</a>
+    <div style="max-width: 1200px; margin: 0 auto; padding: 24px 32px 32px; border-top: 1px solid rgba(255,255,255,0.08); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-size: 14px; color: #9aa3b2">
+      <span>© 2026 The Jorie Group. All rights reserved.</span>
+      <div style="display: flex; gap: 24px"><a href="privacy.html" style="color: #9aa3b2">Privacy Policy</a><a href="terms.html" style="color: #9aa3b2">Terms of Use</a></div>
     </div>
-    <div class="footer-col">
-      <p class="footer-col-title">Company</p>
-      <a href="about.html">About</a>
-      <a href="team.html">Team</a>
-      <a href="careers.html">Careers</a>
-      <a href="contact.html">Contact</a>
-    </div>
-    <div class="footer-col">
-      <p class="footer-col-title">Contact</p>
-      <a href="tel:+13128700282">(312) 870-0282</a>
-      <a href="mailto:contact@thejoriegroup.com">contact@thejoriegroup.com</a>
-      <span class="footer-address">25 N River Ln, Geneva, IL 60134</span>
-      <a href="privacy.html">Privacy Policy</a>
-      <a href="terms.html">Terms of Use</a>
-    </div>
-  </div>
-  <div class="wrap footer-bottom">
-    <p>&copy; 2026 The Jorie Group.</p>
-  </div>
-</footer>
+  </footer>
 
-<script src="script.js"></script>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Mobile nav
+  var toggle = document.getElementById('navToggle'), links = document.getElementById('navLinks');
+  if (toggle && links) {
+    toggle.addEventListener('click', function(){ var o = links.classList.toggle('open'); toggle.setAttribute('aria-expanded', o ? 'true' : 'false'); });
+    links.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', function(){ links.classList.remove('open'); toggle.setAttribute('aria-expanded','false'); }); });
+  }
+
+  // Scroll reveals
+  var els = document.querySelectorAll('.reveal, .bar');
+  if ('IntersectionObserver' in window && !reduce) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -12% 0px', threshold: 0.08 });
+    els.forEach(function(el){ io.observe(el); });
+  } else { els.forEach(function(el){ el.classList.add('on'); }); }
+
+  // Hero engagement tabs (auto-rotate every 6s)
+  var tabs = document.querySelectorAll('[data-tab]'), panels = document.querySelectorAll('[data-panel]'), current = 0, timer;
+  function show(i){
+    current = i;
+    tabs.forEach(function(t, j){ var on = j === i; t.setAttribute('aria-selected', on ? 'true' : 'false'); t.style.background = on ? '#f5a623' : 'transparent'; t.style.color = on ? '#1a1200' : '#9aa3b2'; });
+    panels.forEach(function(p, j){ p.hidden = j !== i; });
+  }
+  function start(){ clearInterval(timer); if (!reduce) timer = setInterval(function(){ show((current + 1) % tabs.length); }, 6000); }
+  tabs.forEach(function(t, j){ t.addEventListener('click', function(){ show(j); start(); }); });
+  if (tabs.length) start();
+
+  // Contact form: AJAX submit to Formspree (falls back to normal POST without JS)
+  document.querySelectorAll('[data-ajax-form]').forEach(function(form){
+    var status = form.querySelector('[data-form-status]'), btn = form.querySelector('button[type="submit"]');
+    form.addEventListener('submit', function(ev){
+      if (!window.fetch || !window.FormData) return;
+      ev.preventDefault();
+      if (btn) btn.disabled = true;
+      status.className = 'form-status'; status.textContent = 'Sending…';
+      fetch(form.action, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } })
+        .then(function(r){
+          if (r.ok) { status.className = 'form-status is-success'; status.textContent = "Thanks — we'll reply within one business day to set up your scoping call."; form.reset(); }
+          else { throw new Error('bad'); }
+        })
+        .catch(function(){ status.className = 'form-status is-error'; status.textContent = 'Something went wrong. Please email contact@thejoriegroup.com or call (312) 870-0282.'; })
+        .then(function(){ if (btn) btn.disabled = false; });
+    });
+  });
+})();
+</script>
 </body>
 </html>
