@@ -3,401 +3,121 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Services: IT Consulting for Any Size Team | The Jorie Group</title>
-<meta name="description" content="The Jorie Group's fixed-fee service lines for Chicagoland solo IT teams and small internal IT departments: Microsoft 365 and Azure cloud migrations, Intune endpoint management, Exchange Online mail migration, Infrastructure as Code automation, DevOps pipelines, and AI advisory and safety review.">
+<title>Services | The Jorie Group</title>
+<meta name="description" content="Microsoft cloud, automation and DevOps, and AI advisory services for small IT teams. Every engagement is scoped and fixed-fee.">
+<meta property="og:title" content="Services | The Jorie Group">
+<meta property="og:description" content="Microsoft cloud, automation and DevOps, and AI advisory services for small IT teams. Every engagement is scoped and fixed-fee.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://thejoriegroup.com/services.html">
+<meta name="theme-color" content="#0b0e14">
+<script>document.documentElement.className += ' js';</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=1796585939">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="icon" type="image/svg+xml" href="assets/favicons/favicon.svg">
 <link rel="icon" type="image/x-icon" href="favicon.ico">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/favicons/favicon-180-apple-touch.png">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicons/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="assets/favicons/favicon-16.png">
 <link rel="manifest" href="assets/favicons/site.webmanifest">
+<link rel="stylesheet" href="site.css?v=3">
 </head>
 <body>
-
-<header class="site-header">
-  <div class="wrap header-inner">
-    <a href="index.html#top" class="logo"><svg class="logo-mark" width="26" height="26" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="12" y="5" width="6" height="6" fill="currentColor"/><path d="M19 13 H24 V21 a8 8 0 0 1 -8 8 a8 8 0 0 1 -8 -8 H13 a3 3 0 0 0 6 0 Z" fill="currentColor"/></svg><span>The Jorie Group</span></a>
-    <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" id="navToggle">
-      <span></span><span></span><span></span>
-    </button>
-    <nav class="main-nav" id="mainNav">
-      <a href="index.html#top">Home</a>
-      <a href="about.html">About</a>
-      <a href="index.html#services">Service</a>
-      <a href="careers.html">Careers</a>
-      <a href="index.html#faq">FAQ</a>
-      <a href="contact.html">Contact</a>
-      <a href="contact.html" class="nav-cta">Get A Quote</a>
-    </nav>
+<header class="page-hero grid-bg">
+  <nav class="nav" aria-label="Main">
+    <a href="index.html" class="brand" aria-label="The Jorie Group home"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect x="12" y="5" width="6" height="6" fill="#f5a623"></rect><path d="M19 13 H24 V21 a8 8 0 0 1 -8 8 a8 8 0 0 1 -8 -8 H13 a3 3 0 0 0 6 0 Z" fill="#f5a623"></path></svg><span>The Jorie Group</span></a>
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button>
+    <div class="nav-links" id="navLinks"><a href="services.html" aria-current="page">Services</a><a href="index.html#why">Why us</a><a href="index.html#how">How it works</a><a href="about.html">About</a><a href="team.html">Team</a><a href="contact.html" class="btn btn-primary btn-sm">Book a scoping call</a></div>
+  </nav>
+  <div class="page-hero-inner">
+    <p class="eyebrow eyebrow-dark in d1">SERVICES</p>
+    <h1 class="in d2">The work behind <em>each practice.</em></h1>
+    <p class="lede in d3">Every service below is available as an assessment, a scoped project, or ongoing advisory. Always at a fixed fee, agreed in writing before work starts.</p>
   </div>
 </header>
-
-<main id="top">
-
-  <!-- PAGE HERO -->
-  <section class="hero-dark">
-    <div class="hero-bg" aria-hidden="true"></div>
-    <div class="grid-dots" aria-hidden="true">
-      <span class="grid-dot dot-h1"></span>
-      <span class="grid-dot dot-h2"></span>
-      <span class="grid-dot dot-h3"></span>
-      <span class="grid-dot dot-v1"></span>
-      <span class="grid-dot dot-v2"></span>
-      <span class="grid-dot dot-v3"></span>
-    </div>
-    <div class="hero-overlay" aria-hidden="true"></div>
-    <div class="wrap hero-dark-inner">
-      <div class="hero-dark-copy">
-        <p class="eyebrow-dark">Service Lines In Detail</p>
-        <h1 class="hero-dark-h1">The specific work behind each practice area</h1>
-        <p class="hero-dark-sub">
-          The home page covers our three core practice areas at a glance.
-          This page goes deeper into the actual service lines inside each
-          one, so you can see whether a specific project you have in
-          mind, a migration, an Intune rollout, a DevOps pipeline, an AI
-          safety review, fits what The Jorie Group delivers. General IT
-          and infrastructure work outside these three areas is in scope
-          too, just ask. Every service below is available as a one-time
-          assessment, a scoped fixed-fee project, or ongoing advisory
-          support.
-        </p>
-        <div class="hero-dark-actions">
-          <a href="index.html#contact" class="btn btn-accent">Get A Quote</a>
-          <a href="index.html#top" class="btn btn-ghost-dark">Back To Home</a>
-        </div>
+<main>
+  <section class="section bg-soft" id="practice-01">
+    <div class="wrap" style="display: flex; flex-wrap: wrap; gap: 56px; align-items: flex-start">
+      <div class="reveal" style="flex: 1 1 420px; display: flex; flex-direction: column; gap: 20px">
+        <div style="display: flex; align-items: center; gap: 16px"><span class="icon-tile"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#f5a623" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"></rect><path d="M8 20h8M12 16v4"></path></svg></span><span class="mono" style="font-size: 13px; color: #6b7686">PRACTICE 01</span></div>
+        <h2 class="h2" style="margin: 0; font-size: 44px">Modern Workplace &amp; Cloud</h2>
+        <p style="font-family: 'Inter Tight', sans-serif; font-size: 22px; line-height: 1.4; font-weight: 600; color: #0b0e14">Devices, identity, and Microsoft 365 on a documented, supportable footing.</p>
+        <p class="body">Most small environments grew one fix at a time. We plan and deliver the work that gets your tenant, endpoints, and infrastructure into shape, then hand it over with a runbook your team can follow.</p>
+      </div>
+      <div class="card reveal" style="flex: 1 1 440px">
+        <p class="mono" style="font-size: 12px; letter-spacing: 0.08em; color: #6b7686">WHAT'S INCLUDED</p>
+        <ul class="checks"><li>On-prem to cloud migrations for file shares, servers, and line-of-business apps</li><li>Tenant-to-tenant Microsoft 365 migrations for mergers and ownership changes</li><li>Exchange Online migrations, including hybrid and phased cutovers</li><li>Microsoft 365 security hardening: Conditional Access, anti-phishing, retention</li><li>Intune device management: compliance, baselines, MDM and MAM</li><li>Autopilot zero-touch provisioning</li><li>Azure Virtual Desktop and Windows 365 Cloud PC</li><li>Security, roadmap, and architecture assessments with a ranked action list</li></ul>
       </div>
     </div>
   </section>
-
-  <!-- TRUST / FRAMING STRIP -->
-  <section class="trust-strip">
-    <div class="wrap trust-strip-inner">
-      <p>No Hourly Billing</p>
-      <p>Direct To The Expert</p>
-      <p>Scoped, Not Open-Ended</p>
-    </div>
-  </section>
-
-  <!-- MODERN WORKPLACE & CLOUD -->
-  <section id="modern-workplace" class="section">
-    <div class="wrap">
-      <p class="eyebrow-light">Practice Area One</p>
-      <h2>Modern Workplace &amp; Cloud</h2>
-      <p class="section-sub">
-        Most businesses in this size range are running Microsoft 365 and a
-        mix of on-premises and cloud infrastructure that grew organically
-        rather than by design. This practice area covers the planning and
-        hands-on delivery work to get your tenant, endpoints, and
-        infrastructure onto a documented, supportable footing, plus the
-        specific migrations that get you there.
-      </p>
-      <p class="section-sub">
-        Migration work is scoped by direction and complexity: on-prem to
-        cloud moves for file shares, servers, and line-of-business
-        workloads, tenant-to-tenant migrations when a business changes
-        structure or ownership, and Exchange Online mail migrations,
-        including hybrid Exchange configurations where some mailboxes stay
-        on-premises during a phased cutover. Exchange Online work also
-        covers security hardening after migration: conditional access,
-        mail flow rules, anti-phishing controls, and retention settings
-        configured for your actual risk profile, not just defaults left
-        in place. Endpoint management runs through Microsoft Intune for
-        device compliance, configuration baselines, and both MDM
-        (company-owned devices) and MAM (personal device app protection)
-        enrollment, paired with Autopilot for zero-touch provisioning so
-        a new laptop is ready for someone to use without a technician
-        sitting in front of it. For businesses that need remote or
-        flexible desktops without buying physical hardware for every
-        seat, Azure Virtual Desktop and Windows 365 Cloud PC deployments
-        are scoped and built the same way: documented, tested, and handed
-        off with a runbook your team can actually follow.
-      </p>
-      <ul class="check-list-dark cap-list">
-        <li>On-prem to cloud migrations: file shares, servers, and
-          line-of-business applications</li>
-        <li>Tenant-to-tenant Microsoft 365 migrations for mergers,
-          acquisitions, or ownership changes</li>
-        <li>Exchange Online mail migration, including hybrid Exchange
-          configurations and phased cutovers</li>
-        <li>Exchange Online and Microsoft 365 security hardening:
-          conditional access, anti-phishing, mail flow rules, retention</li>
-        <li>Microsoft Intune endpoint management: device compliance
-          policies, configuration baselines, MDM and MAM enrollment</li>
-        <li>Autopilot zero-touch device provisioning</li>
-        <li>Azure Virtual Desktop (AVD) and Windows 365 Cloud PC
-          deployment and configuration</li>
-        <li>Standalone security posture, roadmap, or architecture
-          assessments with a ranked, business-readable action list</li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- AUTOMATION & DEVOPS -->
-  <section id="automation-devops" class="section-darkband">
-    <div class="wrap">
-      <p class="eyebrow-dark">Practice Area Two</p>
-      <h2 class="light-heading">Automation &amp; DevOps</h2>
-      <p style="max-width:85ch; color: var(--slate-300);">
-        Recurring manual work, whether it is a report someone builds by
-        hand every week or infrastructure that gets configured by clicking
-        through a portal from memory, is both slow and fragile. This
-        practice area replaces that manual effort with documented,
-        repeatable automation, built so it survives the person who built
-        it moving on to something else.
-      </p>
-      <p style="max-width:85ch; color: var(--slate-300);">
-        Infrastructure as Code work covers Bicep, Terraform, and ARM
-        templates for Azure environments, so infrastructure changes are
-        reviewed, version-controlled, and repeatable instead of
-        undocumented manual configuration that only one person remembers
-        how to redo. On the process side, this includes building and
-        maintaining DevOps and CI/CD pipelines for application teams,
-        along with agentic and workflow automation for recurring business
-        processes: approvals, data handoffs between systems, scheduled
-        reporting, and similar repetitive work, built with clear approval
-        points, logging, and rollback so automation stays accountable
-        rather than running unsupervised against production systems.
-      </p>
-      <ul class="check-list-dark cap-list">
-        <li>Infrastructure as Code: Bicep, Terraform, and ARM templates for
-          Azure environments</li>
-        <li>Azure environment and resource automation, version-controlled
-          and peer-reviewable instead of manual portal configuration</li>
-        <li>DevOps and CI/CD pipeline design and build for application
-          and release workflows</li>
-        <li>Agentic and workflow automation for recurring business
-          processes, approvals, and cross-system data handoffs</li>
-        <li>Process documentation and knowledge transfer so automation
-          does not depend on one person's memory</li>
-        <li>Fixed-fee automation builds scoped by hours saved weekly
-          against the one-time build cost</li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- AI ADVISORY & SAFETY -->
-  <section id="ai-advisory" class="section">
-    <div class="wrap">
-      <p class="eyebrow-light">Practice Area Three</p>
-      <h2>AI Advisory &amp; Safety</h2>
-      <p class="section-sub">
-        Businesses in this size range are at very different starting
-        points with AI. Some have not adopted any AI tools yet and are not
-        sure where a realistic, safe use case would even be. Others
-        already have staff using AI assistants or agentic automation
-        day-to-day with no formal review of what data those tools touch
-        or what happens if one goes wrong. Both starting points are
-        handled the same way: a practical, business-sized review, not
-        academic AI research.
-      </p>
-      <p class="section-sub">
-        For businesses just getting started, this means identifying
-        concrete, realistic AI use cases for your specific operations,
-        the kind of work that is repetitive enough to benefit from
-        assistance but still has a clear owner and a clear way to check
-        the output, before any tool or agent goes live. For businesses
-        with AI tools or agentic automation already in use, the work
-        shifts to governance: reviewing what data each tool or agent can
-        access, confirming it respects existing source-system permissions
-        rather than bypassing them, defining required human approval
-        points before anything acts on live systems, and setting logging,
-        rollback, and spend limits so automation stays inside a
-        boundary your team actually chose.
-      </p>
-      <ul class="check-list-dark cap-list">
-        <li>AI use-case discovery for businesses with no existing AI
-          adoption, scoped to your actual operations</li>
-        <li>Governance review for AI assistants and agentic automation
-          already in use: data access, permissions, and provenance</li>
-        <li>Required human approval points, logging, and rollback design
-          before AI or automation touches live systems</li>
-        <li>Spend limit and operating cost review for AI tooling and
-          licensing</li>
-        <li>Data handling safeguards aligned to source-system permissions,
-          not broad or standing access</li>
-        <li>Fixed-fee AI safety assessments with a written, ranked action
-          list</li>
-      </ul>
-    </div>
-  </section>
-
-<!-- STAKES / PROBLEM (StoryBrand step 2) -->
-  <section id="stakes" class="section">
-    <div class="wrap">
-      <p class="eyebrow-light">The Reality You're Dealing With</p>
-      <h2>You already know these problems</h2>
-      <p class="section-sub">These are the pressures we hear most, whether
-        you're a solo IT person, a small internal team, or a business
-        without the budget for a dedicated IT team or an expensive MSP,
-        in their own words.</p>
-      <div class="service-grid-dark grid-3up" data-reveal-group>
-        <div class="service-card-dark">
-          <div class="service-icon-dark">
-            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 19a4.5 4.5 0 0 1-1.42-8.77A5 5 0 0 1 15 7.1 4.5 4.5 0 0 1 19 15.5a.5.5 0 0 1 0 .09c-.02 1.9-1.61 3.41-3.5 3.41H6.5z"/></svg>
-          </div>
-          <h3>"We can't justify a full-time hire for occasional projects."</h3>
-          <p>You've got real work that needs specialist hands, but it's not
-            enough to carry a salary, benefits, and management overhead
-            year-round.</p>
-        </div>
-        <div class="service-card-dark">
-          <div class="service-icon-dark">
-            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
-          </div>
-          <h3>"We don't have an IT team, and a full MSP contract feels like overkill."</h3>
-          <p>Maybe you've got no internal IT, or just one stretched generalist.
-            You need real help sometimes, not every day, and not a
-            full-time budget line or a minimum headcount to qualify for it.</p>
-        </div>
-        <div class="service-card-dark">
-          <div class="service-icon-dark">
-            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-          </div>
-          <h3>"Our team adopted AI tools before we had any safety review."</h3>
-          <p>Staff are already using AI assistants and agentic automation on
-            their own, with no one checking what data they touch, who
-            approved them, or what happens when something breaks.</p>
-        </div>
-        <div class="service-card-dark">
-          <div class="service-icon-dark">
-            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l7 3v6c0 5-3.5 9-7 10-3.5-1-7-5-7-10V5l7-3z"/></svg>
-          </div>
-          <h3>"We don't even know what AI could do for us, let alone how to do it safely."</h3>
-          <p>Most businesses haven't adopted AI tools yet and aren't sure
-            where to start. You don't need an existing AI rollout to get
-            help, understanding practical, safe use cases for your
-            business is its own starting point.</p>
-        </div>
-        <div class="service-card-dark">
-          <div class="service-icon-dark">
-            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-          </div>
-          <h3>"Our automation works, until the one person who built it leaves."</h3>
-          <p>Recurring manual work got duct-taped into a script or macro
-            nobody else understands, so every departure is a small crisis.</p>
-        </div>
-        <div class="service-card-dark">
-          <div class="service-icon-dark">
-            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 2-3 4"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-          </div>
-          <h3>"We're small and just need someone to point us in the right direction."</h3>
-          <p>You don't need a full project or a retainer, just a second
-            opinion from someone who actually knows Microsoft cloud and
-            automation, before you make a decision or a purchase on your
-            own.</p>
-        </div>
+  <section class="section" id="practice-02">
+    <div class="wrap" style="display: flex; flex-wrap: wrap; gap: 56px; align-items: flex-start">
+      <div class="reveal" style="flex: 1 1 420px; display: flex; flex-direction: column; gap: 20px">
+        <div style="display: flex; align-items: center; gap: 16px"><span class="icon-tile"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#f5a623" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="2.5"></circle><circle cx="18" cy="18" r="2.5"></circle><path d="M8.5 6H14a4 4 0 0 1 4 4v5.5M15.5 18H10a4 4 0 0 1-4-4V8.5"></path></svg></span><span class="mono" style="font-size: 13px; color: #6b7686">PRACTICE 02</span></div>
+        <h2 class="h2" style="margin: 0; font-size: 44px">Automation &amp; DevOps</h2>
+        <p style="font-family: 'Inter Tight', sans-serif; font-size: 22px; line-height: 1.4; font-weight: 600; color: #0b0e14">Manual work turned into automation that survives a departure.</p>
+        <p class="body">Weekly reports built by hand and infrastructure configured from memory are slow and fragile. We replace them with version-controlled, documented automation with clear approval points, logging, and rollback.</p>
+      </div>
+      <div class="card reveal" style="flex: 1 1 440px">
+        <p class="mono" style="font-size: 12px; letter-spacing: 0.08em; color: #6b7686">WHAT'S INCLUDED</p>
+        <ul class="checks"><li>Infrastructure as Code with Bicep, Terraform, and ARM</li><li>Azure resource automation that is reviewed and version-controlled</li><li>CI/CD pipelines for application and release workflows</li><li>Workflow and agentic automation for approvals and data handoffs</li><li>Scheduled reporting and cross-system integrations</li><li>Documentation and knowledge transfer, so nothing lives in one person's head</li></ul>
       </div>
     </div>
   </section>
-
-  <!-- ENGAGEMENT MODELS -->
-  <section class="section-darkband">
+  <section class="section bg-soft" id="practice-03">
+    <div class="wrap" style="display: flex; flex-wrap: wrap; gap: 56px; align-items: flex-start">
+      <div class="reveal" style="flex: 1 1 420px; display: flex; flex-direction: column; gap: 20px">
+        <div style="display: flex; align-items: center; gap: 16px"><span class="icon-tile"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#f5a623" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"></path><path d="M9 12l2 2 4-4"></path></svg></span><span class="mono" style="font-size: 13px; color: #6b7686">PRACTICE 03</span></div>
+        <h2 class="h2" style="margin: 0; font-size: 44px">AI Advisory &amp; Safety</h2>
+        <p style="font-family: 'Inter Tight', sans-serif; font-size: 22px; line-height: 1.4; font-weight: 600; color: #0b0e14">A practical, business-sized approach to AI, wherever you're starting.</p>
+        <p class="body">Some teams haven't touched AI yet. Others already have staff using AI tools with no review of what data they reach. We help with both: realistic use cases first, then the guardrails that keep them safe.</p>
+      </div>
+      <div class="card reveal" style="flex: 1 1 440px">
+        <p class="mono" style="font-size: 12px; letter-spacing: 0.08em; color: #6b7686">WHAT'S INCLUDED</p>
+        <ul class="checks"><li>Use-case discovery for teams new to AI</li><li>Governance review of AI assistants and agents already in use</li><li>Human approval points, logging, and rollback before AI touches live systems</li><li>Data safeguards aligned to your existing permissions</li><li>Operating cost and licensing review for AI tools</li><li>Written AI safety assessments with a ranked action list</li></ul>
+      </div>
+    </div>
+  </section>
+  <section class="section">
     <div class="wrap">
-      <p class="eyebrow-dark">How To Start</p>
-      <h2 class="light-heading">Every service above fits one of four engagement models</h2>
-      <p style="max-width:85ch; color: var(--slate-300);">
-        You do not need to know which model fits before reaching out. A
-        short discovery call sorts that out, and the next step is always
-        a written, fixed-fee proposal before any work starts.
-      </p>
-      <div class="two-col-dark" data-reveal-group style="margin-top: 36px;">
-        <div class="card-dark">
-          <h3>One-time assessment</h3>
-          <p>A written, prioritized review of a specific environment,
-            tenant, pipeline, or AI tool footprint, delivered as a
-            ranked, business-readable action list.</p>
-        </div>
-        <div class="card-dark">
-          <h3>Scoped project</h3>
-          <p>A defined migration, deployment, or review, delivered with
-            documentation and a hands-on knowledge transfer so your
-            team owns it afterward.</p>
-        </div>
-        <div class="card-dark">
-          <h3>Automation build</h3>
-          <p>A multi-phase automation or Infrastructure as Code build,
-            scoped and priced by hours saved weekly against the
-            one-time fixed cost.</p>
-        </div>
-        <div class="card-dark">
-          <h3>Ongoing advisory</h3>
-          <p>A recurring flat monthly fee for standing access to the
-            same specialist across Microsoft cloud, automation, and AI
-            safety questions as they come up.</p>
-        </div>
-      </div>
+      <p class="eyebrow reveal">HOW WE ENGAGE</p>
+      <h2 class="h2 reveal">Four ways to work together.</h2>
+      <p class="body reveal" style="margin-top: 16px; max-width: 620px">You don't need to know which one fits before reaching out. The scoping call sorts that out, and the next step is always a written, fixed-fee proposal.</p>
+      <div class="row" style="margin-top: 48px"><div class="card reveal lift" style="flex: 1 1 240px; gap: 12px"><span class="num" style="font-size: 40px">01</span><h3 style="font-size: 22px">Assessment</h3><p>A written, prioritized review of a tenant, environment, pipeline, or AI footprint. You get a ranked action list you can act on with or without us.</p></div><div class="card reveal lift" style="flex: 1 1 240px; gap: 12px"><span class="num" style="font-size: 40px">02</span><h3 style="font-size: 22px">Scoped project</h3><p>A defined migration, deployment, or review, delivered with documentation and hands-on knowledge transfer.</p></div><div class="card reveal lift" style="flex: 1 1 240px; gap: 12px"><span class="num" style="font-size: 40px">03</span><h3 style="font-size: 22px">Automation build</h3><p>A multi-phase automation or Infrastructure as Code build, scoped against the hours it saves your team every week.</p></div><div class="card reveal lift" style="flex: 1 1 240px; gap: 12px"><span class="num" style="font-size: 40px">04</span><h3 style="font-size: 22px">Ongoing advisory</h3><p>Standing access to the same specialists for planning, second opinions, and the next project.</p></div></div>
+      <p class="reveal" style="font-size: 15px; color: #6b7686; margin-top: 28px">Need networking or general IT infrastructure work? That's in scope too. <a href="contact.html" class="tlink">Ask us <span class="arr">→</span></a></p>
     </div>
   </section>
-
-  <!-- CLOSING CTA -->
-  <section id="contact" class="hero-dark cta-dark">
-    <div class="hero-bg" aria-hidden="true"></div>
-    <div class="hero-overlay" aria-hidden="true"></div>
-    <div class="wrap narrow cta-dark-inner">
-      <p class="eyebrow-dark">Get Started</p>
-      <h2 class="light-heading">Find the right starting point</h2>
-      <p class="hero-dark-sub">
-        Tell us what you need from an assessment, project, automation
-        build, or advisory engagement. We'll agree on scope and a fixed
-        fee before work starts.
-      </p>
-      <div class="hero-dark-actions" style="justify-content:center;">
-        <a href="contact.html" class="btn btn-accent">Start A Scoping Call</a>
-        <a href="index.html#faq" class="btn btn-ghost-dark">Read The FAQ</a>
+<section class="grid-bg">
+    <div class="wrap section" style="display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-end; justify-content: space-between">
+      <div class="reveal" style="display: flex; flex-direction: column; gap: 18px; max-width: 640px">
+        <h2 class="h2" style="color: #ffffff; font-size: 56px; margin: 0">Not sure where your <span style="color: #f5a623">project fits?</span></h2>
+        <p class="lede">Tell us what you're planning. We'll tell you honestly whether we're the right fit.</p>
       </div>
+      <a href="contact.html" class="btn btn-primary reveal">Book a scoping call <span class="arr">→</span></a>
     </div>
   </section>
-
 </main>
 
-<footer class="site-footer-dark">
-  <div class="wrap footer-grid">
-    <div class="footer-col footer-col-brand">
-      <a href="index.html#top" class="logo footer-logo"><svg class="logo-mark" width="24" height="24" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="12" y="5" width="6" height="6" fill="currentColor"/><path d="M19 13 H24 V21 a8 8 0 0 1 -8 8 a8 8 0 0 1 -8 -8 H13 a3 3 0 0 0 6 0 Z" fill="currentColor"/></svg><span>The Jorie Group</span></a>
-      <p class="footer-tagline">Your AI and IT partner for Microsoft cloud,
-        networking, and automation, whatever size your team is.</p>
-      <p class="footer-tagline">Scoped projects and ongoing advisory,
-        never an open-ended support contract.</p>
-      <div class="footer-social-links">
-      <a href="https://www.linkedin.com/company/the-jorie-group/" target="_blank" rel="noopener" class="footer-social-link" aria-label="The Jorie Group on LinkedIn">
-        <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#0A66C2"/><path fill="#ffffff" d="M21.93 21.93h-2.37v-3.71c0-.89-.02-2.02-1.23-2.02-1.24 0-1.43.96-1.43 1.96v3.77h-2.37V13.5h2.28v1.04h.03c.32-.6 1.09-1.23 2.25-1.23 2.4 0 2.84 1.58 2.84 3.64v4.98zM10.56 12.46a1.37 1.37 0 1 1 0-2.75 1.37 1.37 0 0 1 0 2.75zm1.19 9.47h-2.37V13.5h2.37v8.43z"/></svg>
-      </a>
-      <a href="https://github.com/organizations/The-Jorie-Group" target="_blank" rel="noopener" class="footer-social-link" aria-label="The Jorie Group on GitHub">
-        <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#ffffff"/><g transform="translate(8,8) scale(0.0625)"><path fill="#12161f" fill-rule="evenodd" d="M128 0C57.3 0 0 57.3 0 128c0 56.6 36.7 104.6 87.6 121.5 6.4 1.2 8.7-2.8 8.7-6.2 0-3-.1-13-.2-23.6-35.6 7.7-43.1-15.1-43.1-15.1-5.8-14.8-14.2-18.7-14.2-18.7-11.6-7.9.9-7.8.9-7.8 12.8.9 19.6 13.2 19.6 13.2 11.4 19.6 30 13.9 37.3 10.6 1.2-8.3 4.5-13.9 8.1-17.1-28.4-3.2-58.3-14.2-58.3-63.3 0-14 5-25.5 13.2-34.5-1.3-3.2-5.7-16.2 1.3-33.8 0 0 10.8-3.5 35.3 13.2 10.2-2.8 21.2-4.3 32.1-4.3 10.9 0 21.9 1.5 32.1 4.3 24.5-16.6 35.2-13.2 35.2-13.2 7 17.6 2.6 30.6 1.3 33.8 8.2 9 13.1 20.4 13.1 34.5 0 49.3-30 60.1-58.5 63.2 4.6 4 8.7 11.8 8.7 23.8 0 17.2-.2 31.1-.2 35.3 0 3.4 2.3 7.5 8.8 6.2C219.4 232.5 256 184.6 256 128 256 57.3 198.7 0 128 0z" clip-rule="evenodd"/></g></svg>
-      </a>
+<footer class="footer">
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="index.html" class="brand" aria-label="The Jorie Group home"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect x="12" y="5" width="6" height="6" fill="#f5a623"></rect><path d="M19 13 H24 V21 a8 8 0 0 1 -8 8 a8 8 0 0 1 -8 -8 H13 a3 3 0 0 0 6 0 Z" fill="#f5a623"></path></svg><span>The Jorie Group</span></a>
+      <p>Senior IT expertise for small teams. Microsoft cloud, automation, and practical AI, delivered as scoped projects and advisory at a fixed fee.</p>
+      <div class="socials">
+        <a class="soc" href="https://www.linkedin.com/company/the-jorie-group/" target="_blank" rel="noopener" aria-label="The Jorie Group on LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="#ffffff" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"></path></svg></a>
+        <a class="soc" href="https://github.com/organizations/The-Jorie-Group" target="_blank" rel="noopener" aria-label="The Jorie Group on GitHub"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="#ffffff" d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.4-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"></path></svg></a>
       </div>
     </div>
-    <div class="footer-col">
-      <p class="footer-col-title">Site</p>
-      <a href="index.html#top">Home</a>
-      <a href="services.html">Services</a>
-      <a href="index.html#faq">FAQ</a>
-    </div>
-    <div class="footer-col">
-      <p class="footer-col-title">Company</p>
-      <a href="about.html">About</a>
-      <a href="team.html">Team</a>
-      <a href="careers.html">Careers</a>
-      <a href="contact.html">Contact</a>
-    </div>
-    <div class="footer-col">
-      <p class="footer-col-title">Contact</p>
-      <a href="tel:+13128700282">(312) 870-0282</a>
-      <a href="mailto:contact@thejoriegroup.com">contact@thejoriegroup.com</a>
-      <span class="footer-address">25 N River Ln, Geneva, IL 60134</span>
-      <a href="privacy.html">Privacy Policy</a>
-      <a href="terms.html">Terms of Use</a>
-    </div>
+    <nav class="footer-col" aria-label="Site"><span class="mono">SITE</span><a href="services.html">Services</a><a href="index.html#why">Why us</a><a href="index.html#how">How it works</a><a href="index.html#faq">FAQ</a></nav>
+    <nav class="footer-col" aria-label="Company"><span class="mono">COMPANY</span><a href="about.html">About</a><a href="team.html">Team</a><a href="careers.html">Careers</a><a href="contact.html">Contact</a></nav>
+    <div class="footer-col"><span class="mono">CONTACT</span><a href="tel:+13128700282">(312) 870-0282</a><a href="mailto:contact@thejoriegroup.com">contact@thejoriegroup.com</a><span>25 N River Ln<br>Geneva, IL 60134</span></div>
   </div>
-  <div class="wrap footer-bottom">
-    <p>&copy; 2026 The Jorie Group.</p>
+  <div class="footer-bottom">
+    <span>© 2026 The Jorie Group. All rights reserved.</span>
+    <div style="display: flex; gap: 24px"><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a></div>
   </div>
 </footer>
 
-<script src="script.js"></script>
+<script src="site.js?v=3"></script>
 </body>
 </html>
