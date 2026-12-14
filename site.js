@@ -33,6 +33,20 @@
     els.forEach(function (el) { el.classList.add('on'); });
   }
 
+  // Marker highlights: draw each one when the word reaches the focus area
+  // (lower-middle of the screen), so the stroke happens while you watch.
+  var marks = document.querySelectorAll('.hl');
+  if ('IntersectionObserver' in window && !reduce) {
+    var mo = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('on'); mo.unobserve(e.target); }
+      });
+    }, { rootMargin: '0px 0px -30% 0px', threshold: 1 });
+    marks.forEach(function (el) { mo.observe(el); });
+  } else {
+    marks.forEach(function (el) { el.classList.add('on'); });
+  }
+
   // Hero engagement tracker: rotates examples; only the card content changes.
   var tabs = document.querySelectorAll('[data-tab]');
   var panels = document.querySelectorAll('[data-panel]');
