@@ -556,6 +556,8 @@ img { max-width: 100%; display: block; }
   transition: opacity .2s ease, transform .2s ease;
 }
 .footer-social-link:hover { opacity: 1; transform: translateY(-1px); }
+.footer-social-links { display: flex; align-items: center; gap: 14px; margin-top: 14px; }
+.footer-social-links .footer-social-link { margin-top: 0; }
 
 /* ---------- Contact split layout (light section, two columns) ---------- */
 .contact-split-section { padding: 96px 0; }
