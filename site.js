@@ -95,8 +95,20 @@
           form.reset();
         })
         .catch(function () {
+          // If the form service is down or over its monthly limit, don't lose
+          // the lead: offer the same message as a pre-filled email instead.
+          var d = new FormData(form), lines = [];
+          ['name', 'email', 'company', 'message'].forEach(function (k) {
+            var v = d.get(k); if (v) lines.push(k.charAt(0).toUpperCase() + k.slice(1) + ': ' + v);
+          });
+          var href = 'mailto:contact@thejoriegroup.com?subject=' + encodeURIComponent('Scoping request') +
+                     '&body=' + encodeURIComponent(lines.join('\n\n'));
           status.className = 'form-status is-error';
-          status.textContent = 'Something went wrong. Please email contact@thejoriegroup.com or call (312) 870-0282.';
+          status.textContent = "The form didn't go through. ";
+          var a = document.createElement('a');
+          a.href = href; a.className = 'tlink'; a.textContent = 'Send it by email instead';
+          status.appendChild(a);
+          status.appendChild(document.createTextNode(' or call (312) 870-0282.'));
         })
         .then(function () { if (btn) btn.disabled = false; });
     });
