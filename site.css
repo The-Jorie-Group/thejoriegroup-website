@@ -70,6 +70,8 @@ input:focus,textarea:focus{outline:2px solid #f5a623;outline-offset:1px;border-c
 .card{background:#fff;border:1px solid #dde2e9;border-radius:24px;padding:36px;display:flex;flex-direction:column;gap:16px}
 .card h3{font-family:"Inter Tight",sans-serif;font-size:26px;font-weight:700;color:#0b0e14;letter-spacing:-.01em}
 .card p{font-size:16px;line-height:1.6;color:#3c4556}
+.card p.eyebrow{font-size:13px;line-height:1.4;color:#0b0e14}
+.card p.eyebrow-dark{color:#f5a623}
 .icon-tile{width:52px;height:52px;border-radius:14px;background:#12161f;display:flex;align-items:center;justify-content:center;flex:none}
 .pills{display:flex;flex-wrap:wrap;gap:8px}
 .pill{font-size:13px;padding:6px 12px;border-radius:999px;background:#f1f3f6;color:#3c4556}
