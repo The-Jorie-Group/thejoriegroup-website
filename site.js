@@ -39,7 +39,12 @@
   if ('IntersectionObserver' in window && !reduce) {
     var mo = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
-        if (e.isIntersecting) { e.target.classList.add('on'); mo.unobserve(e.target); }
+        if (!e.isIntersecting) return;
+        var el = e.target, box = el.closest('.reveal');
+        mo.unobserve(el);
+        // Wait for the surrounding card to finish fading in, then draw.
+        var go = function () { el.classList.add('on'); };
+        if (box && !box.classList.contains('on')) { setTimeout(go, 700); } else { setTimeout(go, box ? 250 : 0); }
       });
     }, { rootMargin: '0px 0px -30% 0px', threshold: 1 });
     marks.forEach(function (el) { mo.observe(el); });
