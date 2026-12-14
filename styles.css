@@ -939,7 +939,6 @@ img { max-width: 100%; display: block; }
   background:repeating-linear-gradient(90deg,var(--accent) 0 10px, transparent 10px 20px);
 }
 .practice-item{position:relative;padding:0 24px;text-align:center;}
-.practice-item:nth-child(2){transform:translateY(-34px);}
 .practice-item .step-dot{
   width:92px;height:92px;border-radius:50%;background:var(--charcoal);border:3px solid var(--accent);
   display:flex;align-items:center;justify-content:center;margin:0 auto 22px;color:var(--accent);position:relative;z-index:2;
@@ -951,5 +950,4 @@ img { max-width: 100%; display: block; }
   .fit-split{grid-template-columns:1fr;}
   .practice-row{grid-template-columns:1fr;gap:40px;}
   .practice-row::before{display:none;}
-  .practice-item:nth-child(2){transform:none;}
 }
