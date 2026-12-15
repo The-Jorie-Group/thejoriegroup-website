@@ -48,7 +48,13 @@ input:focus,textarea:focus{outline:2px solid #f5a623;outline-offset:1px;border-c
 .brand span{font-family:"Inter Tight",sans-serif;font-weight:700;font-size:19px;letter-spacing:-.01em}
 .nav-links{display:flex;align-items:center;gap:32px;flex-wrap:wrap;font-size:15px;font-weight:500}
 .nav-links a{color:#c6cdd6}.nav-links a:hover{color:#fff}
-.nav-links a[aria-current="page"]{color:#fff;box-shadow:0 2px 0 #f5a623}
+/* Nav: hand-drawn swoosh under the current page; a lighter one draws in on hover */
+.nav-links a:not(.btn){position:relative}
+.nav-links a:not(.btn)::after{content:"";position:absolute;left:-6px;right:-6px;bottom:-12px;height:10px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 12' preserveAspectRatio='none'%3E%3Cpath d='M2 4.5C22 10.5 52 11.5 98 3' fill='none' stroke='%23f5a623' stroke-width='3' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") no-repeat center/100% 100%;opacity:.5;clip-path:inset(0 100% 0 0);transition:clip-path .45s cubic-bezier(.4,.05,.2,1);pointer-events:none}
+.nav-links a:not(.btn):hover::after{clip-path:inset(0 0 0 0)}
+.nav-links a[aria-current="page"]{color:#fff}
+.nav-links a[aria-current="page"]::after{opacity:1;clip-path:inset(0 0 0 0);animation:swoosh .7s .35s cubic-bezier(.4,.05,.2,1) both}
+@keyframes swoosh{from{clip-path:inset(0 100% 0 0)}}
 .nav-links .btn-primary{color:#1a1200}.nav-links .btn-primary:hover{color:#1a1200}
 .nav-toggle{display:none;background:none;border:1px solid rgba(255,255,255,.25);border-radius:10px;width:44px;height:44px;cursor:pointer;align-items:center;justify-content:center}
 
