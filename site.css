@@ -198,3 +198,8 @@ input:focus,textarea:focus{outline:2px solid #f5a623;outline-offset:1px;border-c
 .js .bar-track:has(.bar.on)+div>div:nth-child(3) .nf{transition-delay:1.05s}
 @supports not selector(:has(a)){.js .nf{background-position:0 0}}
 @media (prefers-reduced-motion:reduce){.js .nf{background-position:0 0}}
+
+/* ---------- Checklists on dark cards ---------- */
+.dark-checks li,.no-list li{color:#ffffff}
+.no-list li{color:#c6cdd6}
+.no-list li::before{background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 4.5l7 7M11.5 4.5l-7 7' stroke='%239aa3b2' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center/12px no-repeat;border:1.5px solid #3c4556}
