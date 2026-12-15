@@ -187,3 +187,14 @@ input:focus,textarea:focus{outline:2px solid #f5a623;outline-offset:1px;border-c
 /* ---------- Icon buttons (light surfaces) ---------- */
 .icon-btn{width:44px;height:44px;border-radius:12px;border:1px solid #dde2e9;display:flex;align-items:center;justify-content:center;color:#0b0e14;transition:background-color .25s,border-color .25s,transform .25s}
 .icon-btn:hover{background:#f5a623;border-color:#f5a623;color:#1a1200;transform:translateY(-2px)}
+
+/* ---------- Why-us numbers: outline, then fill left to right as the line passes ---------- */
+.nf{color:#f5a623}
+.js .nf{color:transparent;-webkit-text-stroke:1.5px #f5a623;background:linear-gradient(90deg,#f5a623 50%,transparent 50%) 100% 0/200% 100% no-repeat;-webkit-background-clip:text;background-clip:text;transition:background-position .45s ease-out}
+.js .bar-track .bar{transition:transform 1.5s linear}
+.js .bar-track:has(.bar.on)+div .nf{background-position:0 0}
+.js .bar-track:has(.bar.on)+div>div:nth-child(1) .nf{transition-delay:.05s}
+.js .bar-track:has(.bar.on)+div>div:nth-child(2) .nf{transition-delay:.55s}
+.js .bar-track:has(.bar.on)+div>div:nth-child(3) .nf{transition-delay:1.05s}
+@supports not selector(:has(a)){.js .nf{background-position:0 0}}
+@media (prefers-reduced-motion:reduce){.js .nf{background-position:0 0}}
