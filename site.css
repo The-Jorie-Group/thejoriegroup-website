@@ -227,3 +227,13 @@ input:focus,textarea:focus{outline:2px solid #249edc;outline-offset:2px}
   .case{padding:28px}
   .card.case h3{font-size:26px}
 }
+
+.crew>div{gap:6px;padding:20px 18px}
+.crew .avatar{width:52px;height:52px;border-radius:50%;background:#e8f5fc;color:#249edc;display:flex;align-items:center;justify-content:center;margin-bottom:6px}
+.crew .lead .avatar,.crew .check .avatar{background:rgba(255,255,255,.2);color:#ffffff}
+.crew .role{font-style:normal;font-family:Figtree,sans-serif;font-weight:700;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:#249edc}
+.crew .lead .role,.crew .check .role{color:#ffffff;opacity:.85}
+.crew ul{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:4px;font-size:14px;line-height:21px;color:#535862}
+.crew ul li{padding-left:14px;position:relative}
+.crew ul li:before{content:"";position:absolute;left:0;top:9px;width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.6}
+.crew .lead ul,.crew .check ul{color:#ffffff}
