@@ -77,6 +77,21 @@
   tabs.forEach(function (t, j) { t.addEventListener('click', function () { show(j); start(); }); });
   if (tabs.length) start();
 
+  // FAQ accordion
+  document.querySelectorAll('[data-faq]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var open = btn.getAttribute('aria-expanded') === 'true';
+      document.querySelectorAll('[data-faq]').forEach(function (b) {
+        b.setAttribute('aria-expanded', 'false');
+        var a = document.getElementById(b.getAttribute('aria-controls')); if (a) a.hidden = true;
+      });
+      if (!open) {
+        btn.setAttribute('aria-expanded', 'true');
+        var p = document.getElementById(btn.getAttribute('aria-controls')); if (p) p.hidden = false;
+      }
+    });
+  });
+
   // Contact forms: AJAX submit to Formspree (plain POST still works without JS)
   document.querySelectorAll('[data-ajax-form]').forEach(function (form) {
     var status = form.querySelector('[data-form-status]');
