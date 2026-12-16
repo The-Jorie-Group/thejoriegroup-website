@@ -1,14 +1,16 @@
-# The Jorie Group — Production Website
+# The Jorie Group: Production Website
 
 This repository contains the production source for **The Jorie Group's**
 public website, served via GitHub Pages.
 
-The Jorie Group is a Chicagoland-based Microsoft cloud, automation, and AI
-advisory consultancy.
+The Jorie Group is a Chicagoland-based consultancy. Its flagship service is AI
+Enablement for small businesses, followed by one-time Automation & DevOps and
+Modern Workplace & Cloud projects. All work is scoped and fixed-fee, with no
+recurring fees.
 
 ## Content ownership
 
-Content edits should go through the coordinator / consulting workflow —
+Content edits should go through the coordinator / consulting workflow,
 **not ad hoc edits to this repo**. This source was reviewed, StoryBrand
 rewritten, pricing-approved, and contact-info-verified prior to publishing.
 
