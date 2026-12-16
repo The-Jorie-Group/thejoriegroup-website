@@ -4,7 +4,7 @@ This repository contains the production source for **The Jorie Group's**
 public website, served via GitHub Pages.
 
 The Jorie Group is a Chicagoland-based consultancy. Its flagship service is AI
-Enablement for small businesses, followed by one-time Automation & DevOps and
+Enablement for small businesses, followed by Automation & DevOps and
 Modern Workplace & Cloud projects. All work is scoped and fixed-fee, with no
 recurring fees.
 
