@@ -153,3 +153,25 @@ input:focus,textarea:focus{outline:2px solid #249edc;outline-offset:2px}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .js .reveal{opacity:1;transform:none}
 }
+
+/* ---------- Animated checkmarks (advisory retainer lists) ----------
+   Each tick pops in and draws itself, one after another, when its
+   section scrolls into view.                                          */
+.ck{flex:none;width:24px;height:24px;margin-top:1px;overflow:visible}
+.ck circle{fill:#249edc;transform-origin:center;transform-box:fill-box}
+.ck path{fill:none;stroke:#ffffff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:15;stroke-dashoffset:0}
+.ck-light .ck circle{fill:#ffffff}.ck-light .ck path{stroke:#11567f}
+.ck-list.checks li::before{display:none}
+.ck-list li{display:flex;gap:12px;align-items:flex-start}
+@keyframes ckpop{0%{transform:scale(0)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+@keyframes ckdraw{from{stroke-dashoffset:15}to{stroke-dashoffset:0}}
+.js .ck circle{transform:scale(0)}
+.js .ck path{stroke-dashoffset:15}
+.js .on .ck circle{animation:ckpop .4s cubic-bezier(.2,.7,.3,1) forwards}
+.js .on .ck path{animation:ckdraw .35s ease-out forwards}
+.js .on .ck-list li:nth-child(1) .ck circle{animation-delay:.45s}.js .on .ck-list li:nth-child(1) .ck path{animation-delay:.65s}
+.js .on .ck-list li:nth-child(2) .ck circle{animation-delay:.7s}.js .on .ck-list li:nth-child(2) .ck path{animation-delay:.9s}
+.js .on .ck-list li:nth-child(3) .ck circle{animation-delay:.95s}.js .on .ck-list li:nth-child(3) .ck path{animation-delay:1.15s}
+.js .on .ck-list li:nth-child(4) .ck circle{animation-delay:1.2s}.js .on .ck-list li:nth-child(4) .ck path{animation-delay:1.4s}
+.js .on .ck-list li:nth-child(5) .ck circle{animation-delay:1.45s}.js .on .ck-list li:nth-child(5) .ck path{animation-delay:1.65s}
+@media (prefers-reduced-motion:reduce){.js .ck circle{transform:none}.js .ck path{stroke-dashoffset:0}}
