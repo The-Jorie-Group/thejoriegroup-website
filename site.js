@@ -21,7 +21,7 @@
   }
 
   // Scroll reveals
-  var els = document.querySelectorAll('.reveal, .bar');
+  var els = document.querySelectorAll('.reveal, .bar, .bounce');
   if ('IntersectionObserver' in window && !reduce) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
@@ -31,6 +31,29 @@
     els.forEach(function (el) { io.observe(el); });
   } else {
     els.forEach(function (el) { el.classList.add('on'); });
+  }
+
+  // Animated checkmarks: turn every check list into drawn SVG checks and
+  // animate them in, one after another, when the list scrolls into view.
+  var CK = '<svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12"></circle><path d="M7 12.5l3.2 3.2L17 9"></path></svg>';
+  var lists = document.querySelectorAll('ul.checks:not(.no-list)');
+  lists.forEach(function (ul) {
+    ul.classList.add('ck-list');
+    if (ul.classList.contains('dark-checks')) ul.classList.add('ck-light');
+    Array.prototype.forEach.call(ul.children, function (li, i) {
+      li.style.setProperty('--i', i);
+      if (!li.querySelector('.ck')) li.insertAdjacentHTML('afterbegin', CK);
+    });
+  });
+  if ('IntersectionObserver' in window && !reduce) {
+    var co = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('on'); co.unobserve(e.target); }
+      });
+    }, { rootMargin: '0px 0px -10% 0px', threshold: 0.2 });
+    lists.forEach(function (ul) { co.observe(ul); });
+  } else {
+    lists.forEach(function (ul) { ul.classList.add('on'); });
   }
 
   // Marker highlights: draw each one when the word reaches the focus area
