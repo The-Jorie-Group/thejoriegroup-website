@@ -5,8 +5,8 @@ public website, served via GitHub Pages.
 
 The Jorie Group is a Chicagoland-based consultancy. Its flagship service is AI
 Enablement for small businesses, followed by Automation & DevOps and
-Modern Workplace & Cloud projects. All work is scoped and fixed-fee, with no
-recurring fees.
+Modern Workplace & Cloud projects. Projects are scoped and fixed-fee. The one recurring option is
+hosting a client's AI team (or it is deployed into their Azure for a fixed fee).
 
 ## Content ownership
 
