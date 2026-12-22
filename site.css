@@ -83,6 +83,7 @@ input:focus,textarea:focus{outline:2px solid #249edc;outline-offset:2px}
 .prose h2:first-child{margin-top:0}
 .prose p{font-size:17px;line-height:1.7;color:#535862;margin:0 0 14px}
 .prose a{color:#11567f;font-weight:700;text-decoration:underline}
+.prose ul{margin:0 0 14px;padding-left:22px;font-size:17px;line-height:1.7;color:#535862}.prose li{margin-bottom:6px}
 .icon-btn{width:44px;height:44px;border-radius:9999px;border:1px solid #cccccc;display:flex;align-items:center;justify-content:center;color:#000000;transition:background-color .2s,border-color .2s,color .2s}
 .icon-btn:hover{background:#249edc;border-color:#249edc;color:#ffffff}
 
@@ -132,6 +133,10 @@ input:focus,textarea:focus{outline:2px solid #249edc;outline-offset:2px}
 .lift{transition:translate .3s,box-shadow .3s}.lift:hover{translate:0 -4px}
 .js .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s cubic-bezier(.2,.7,.3,1),transform .8s cubic-bezier(.2,.7,.3,1),translate .3s,box-shadow .3s}
 .js .reveal.on{opacity:1;transform:none}
+
+/* ---------- Accessibility ---------- */
+.skip-link{position:absolute;left:12px;top:-60px;z-index:100;padding:12px 20px;border-radius:9999px;background:#042130;color:#ffffff;font-family:Figtree,sans-serif;font-weight:800;font-size:15px;transition:top .15s}
+.skip-link:focus{top:12px;outline:3px solid #249edc;outline-offset:2px}
 
 /* ---------- Nav: full-width bar that eases into a floating pill on scroll ---------- */
 .nav{--nav-ease:cubic-bezier(.22,.8,.24,1)}
