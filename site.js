@@ -20,6 +20,25 @@
     });
   }
 
+  // Nav: add data-scrolled once the page moves (with hysteresis so it never flickers)
+  var nav = document.querySelector('.nav');
+  if (nav) {
+    var scrolled = false, ticking = false;
+    var update = function () {
+      ticking = false;
+      var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+      var next = scrolled ? y > 6 : y > 28;
+      if (next !== scrolled) {
+        scrolled = next;
+        if (scrolled) nav.setAttribute('data-scrolled', ''); else nav.removeAttribute('data-scrolled');
+      }
+    };
+    window.addEventListener('scroll', function () {
+      if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
+    }, { passive: true });
+    update();
+  }
+
   // Scroll reveals
   var els = document.querySelectorAll('.reveal, .bar, .bounce');
   if ('IntersectionObserver' in window && !reduce) {
