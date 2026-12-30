@@ -3,7 +3,7 @@
 This repository contains the production source for **The Jorie Group's**
 public website, served via GitHub Pages.
 
-The Jorie Group helps organizations of any size, anywhere in the US, turn AI strategy
+The Jorie Group helps organizations of any size turn AI strategy
 into working workflows. Three pillars: Assessments, Advisory, and Enablement &
 Transformation (workflow automation, generative AI, AI agents, integration, process
 optimization). Offers are scoped and agreed in writing. The site also has the AI X-Ray
