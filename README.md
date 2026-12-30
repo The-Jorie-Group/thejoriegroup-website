@@ -3,10 +3,11 @@
 This repository contains the production source for **The Jorie Group's**
 public website, served via GitHub Pages.
 
-The Jorie Group is a Chicagoland-based consultancy. Its flagship service is AI
-Enablement for small businesses, followed by Automation & DevOps and
-Modern Workplace & Cloud projects. Projects are scoped and fixed-fee. The one recurring option is
-hosting a client's AI team (or it is deployed into their Azure for a fixed fee).
+The Jorie Group helps organizations of any size, anywhere in the US, turn AI strategy
+into working workflows. Three pillars: Assessments, Advisory, and Enablement &
+Transformation (workflow automation, generative AI, AI agents, integration, process
+optimization). Offers are scoped and agreed in writing. The site also has the AI X-Ray
+(`/assessment`), a browser-only self-assessment built into `site.js` and `site.css`.
 
 ## Content ownership
 
