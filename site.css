@@ -663,3 +663,8 @@ html[data-theme="dark"] .rd-rtag{color:#7cc8ee}
 /* Cards too narrow for title and pill side by side: the pill drops under the title instead of squeezing it */
 .rd-focus .h{flex-wrap:wrap;row-gap:12px}
 .rd-focus .h b{flex:1 1 170px}
+
+/* Dark mode, floating nav (desktop): the bar itself stays transparent like in light mode. Only the ::before band is solid, and it fades out once you scroll, so the grid shows around the pill. */
+@media (min-width:1100px){
+  html[data-theme="dark"] .nav{background:transparent;border-bottom:0}
+}
