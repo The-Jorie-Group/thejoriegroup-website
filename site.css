@@ -611,3 +611,18 @@ html[data-theme="dark"] .rd-rtag{color:#7cc8ee}
 /* Where to focus: up to three cards in one row on desktop */
 .rd-focus>div{flex:1 1 240px;max-width:calc(50% - 18px)}
 @media (max-width:760px){.rd-focus>div{max-width:none}}
+
+/* Roadmap map: one stop for every weak area (up to seven). Stops alternate right/left, 312px apart, text sits just above its pin. */
+@media (min-width:701px){
+  .rd-road[data-route]{height:calc((var(--n,3) - 1) * 312px + 70px);margin-top:170px}
+  .rd-road[data-route]>div:nth-of-type(n){top:calc(var(--i,0) * 312px - 14px);transform:translateY(-100%);min-height:0}
+  .rd-road[data-route]>div:nth-of-type(odd){right:calc(22% - 22px);left:auto;padding:0 68px 0 0;text-align:right}
+  .rd-road[data-route]>div:nth-of-type(even){left:calc(22% - 22px);right:auto;padding:0 0 0 88px;text-align:left}
+  .rd-road[data-route]>div:nth-of-type(n) .rd-pin{top:calc(100% - 8px)}
+  .rd-road[data-route]>div:nth-of-type(odd) .rd-pin{right:0;left:auto}
+  .rd-road[data-route]>div:nth-of-type(even) .rd-pin{left:0;right:auto}
+}
+@media (max-width:700px){
+  .rd-road[data-route]>div:nth-of-type(n){min-height:170px}
+  .rd-road[data-route]>div:last-child{min-height:110px}
+}
