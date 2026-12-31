@@ -131,8 +131,11 @@ input:focus,textarea:focus{outline:2px solid #249edc;outline-offset:2px}
 @keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 .in{animation:up .9s cubic-bezier(.2,.7,.3,1) both}.d1{animation-delay:.05s}.d2{animation-delay:.15s}.d3{animation-delay:.3s}.d4{animation-delay:.45s}
 .lift{transition:translate .3s,box-shadow .3s}.lift:hover{translate:0 -4px}
-.js .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s cubic-bezier(.2,.7,.3,1),transform .8s cubic-bezier(.2,.7,.3,1),translate .3s,box-shadow .3s}
+.js .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s cubic-bezier(.2,.7,.3,1) var(--rd,0s),transform .8s cubic-bezier(.2,.7,.3,1) var(--rd,0s),translate .3s,box-shadow .3s}
 .js .reveal.on{opacity:1;transform:none}
+.js .reveal.from-l:not(.on){transform:translateX(-36px)}
+.js .reveal.from-r:not(.on){transform:translateX(36px)}
+body{overflow-x:clip}
 
 /* ---------- Accessibility ---------- */
 .skip-link{position:absolute;left:12px;top:-60px;z-index:100;padding:12px 20px;border-radius:9999px;background:#042130;color:#ffffff;font-family:Figtree,sans-serif;font-weight:800;font-size:15px;transition:top .15s}
@@ -649,3 +652,12 @@ html[data-theme="dark"] .rd-rtag{color:#7cc8ee}
 .soc:focus-visible{outline:3px solid #7cc8ee;outline-offset:3px}
 .soc svg{width:20px;height:20px}
 @media (prefers-reduced-motion:reduce){.soc{transition:none}.soc:hover{transform:none}}
+
+/* Status pills (Focus now / Build next / Strong): never squeezed or wrapped, a little more air around the text */
+.rd-sec .st,.rd-focus .st{flex:none;width:auto;min-width:112px;padding:7px 16px;line-height:1.2;white-space:nowrap;font-size:12px}
+.rd-focus .h{gap:18px;align-items:center}
+.rd-focus .h b{flex:1 1 auto;min-width:0;line-height:1.25}
+@media (max-width:640px){.rd-sec .st,.rd-focus .st{min-width:100px;padding:6px 12px;font-size:11px}.rd-focus .h{gap:12px}}
+/* Cards too narrow for title and pill side by side: the pill drops under the title instead of squeezing it */
+.rd-focus .h{flex-wrap:wrap;row-gap:12px}
+.rd-focus .h b{flex:1 1 170px}
