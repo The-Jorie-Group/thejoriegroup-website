@@ -376,9 +376,9 @@ input:focus,textarea:focus{outline:2px solid #249edc;outline-offset:2px}
 .theme-toggle{width:44px;height:44px;border-radius:9999px;border:1px solid #cccccc;background:#ffffff;color:#000000;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;transition:background-color .2s,border-color .2s,color .2s}
 .theme-toggle:hover{border-color:#249edc;color:#249edc}
 .theme-toggle svg{width:20px;height:20px;display:block}
-.theme-toggle .i-sun{display:none}
-html[data-theme="dark"] .theme-toggle .i-sun{display:block}
-html[data-theme="dark"] .theme-toggle .i-moon{display:none}
+.theme-toggle .i-moon{display:none}
+html[data-theme="dark"] .theme-toggle .i-moon{display:block}
+html[data-theme="dark"] .theme-toggle .i-sun{display:none}
 .theme-toggle--m{display:none}
 @media (max-width:1023px){
   .theme-toggle--d{display:none}
@@ -514,3 +514,9 @@ html[data-theme="dark"] .card[style*="background: #11567f"] p,html[data-theme="d
 html[data-theme="dark"] .crew .lead b,html[data-theme="dark"] .crew .lead .role,html[data-theme="dark"] .crew .lead .blurb,html[data-theme="dark"] .crew .lead .reports,html[data-theme="dark"] .crew .check b,html[data-theme="dark"] .crew .check .role{color:#ffffff}
 html[data-theme="dark"] [style*="background: #11567f"] p,html[data-theme="dark"] [style*="background: #11567f"] li{color:#e6f4fb}
 html[data-theme="dark"] .crew .lead .avatar,html[data-theme="dark"] .crew .check .avatar{background:rgba(255,255,255,.2)}
+
+/* Theme switch: circular reveal that grows from the button (View Transitions API; falls back to an instant swap). */
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+::view-transition-old(root){z-index:0}
+::view-transition-new(root){z-index:1;animation:tt-reveal .45s ease-in-out forwards}
+@keyframes tt-reveal{from{clip-path:circle(0% at var(--x,50%) var(--y,50%));opacity:.7}to{clip-path:circle(150% at var(--x,50%) var(--y,50%));opacity:1}}

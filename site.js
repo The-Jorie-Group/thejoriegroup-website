@@ -368,10 +368,9 @@
   }
 })();
 
-/* Light/dark theme toggle. The initial theme is set in <head> (saved choice, else system setting). */
+/* Light/dark theme toggle. The initial theme is set in <head> (saved choice, else light). */
 (function () {
-  var root = document.documentElement, KEY = 'tjg-theme', mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
-  function saved() { try { var v = localStorage.getItem(KEY); return v === 'light' || v === 'dark' ? v : null; } catch (e) { return null; } }
+  var root = document.documentElement, KEY = 'tjg-theme';
   function apply(t) {
     root.setAttribute('data-theme', t);
     var meta = document.querySelector('meta[name="theme-color"]'); if (meta) meta.setAttribute('content', t === 'dark' ? '#08151d' : '#042130');
@@ -383,9 +382,14 @@
     var b = e.target.closest ? e.target.closest('[data-theme-toggle]') : null; if (!b) return;
     var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
     try { localStorage.setItem(KEY, next); } catch (err) { }
-    apply(next);
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!document.startViewTransition || reduce) { apply(next); return; }
+    var x = e.clientX, y = e.clientY;
+    if (!x && !y) { var r = b.getBoundingClientRect(); x = r.left + r.width / 2; y = r.top + r.height / 2; }
+    root.style.setProperty('--x', (x / window.innerWidth * 100) + '%');
+    root.style.setProperty('--y', (y / window.innerHeight * 100) + '%');
+    document.startViewTransition(function () { apply(next); });
   });
-  if (mq && mq.addEventListener) mq.addEventListener('change', function (ev) { if (!saved()) apply(ev.matches ? 'dark' : 'light'); });
 })();
 
 /* Hero stat count-up. Final values are in the markup (and in .sr-only text), so no-JS and reduced-motion users see them at once. */
