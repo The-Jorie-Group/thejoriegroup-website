@@ -607,3 +607,7 @@ html[data-theme="dark"] .rd-rtag{color:#7cc8ee}
   .rd-road>div:nth-of-type(n){position:relative!important;left:auto!important;right:auto!important;top:auto!important;width:auto!important;text-align:left!important;padding:0 0 14px 56px!important;min-height:0!important}
   .rd-road>div:nth-of-type(n) .rd-pin{left:0!important;right:auto!important;top:0!important}
 }
+
+/* Where to focus: up to three cards in one row on desktop */
+.rd-focus>div{flex:1 1 240px;max-width:calc(50% - 18px)}
+@media (max-width:760px){.rd-focus>div{max-width:none}}

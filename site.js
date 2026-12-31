@@ -183,7 +183,7 @@
     var RD_LEVELS = ['Starting', 'Building', 'Working', 'Scaling', 'Leading'];
     var RD_LEVEL_TEXT = [
       'AI is mostly informal here. The best move is to agree on a few basics before adding more tools: who owns AI, what is allowed, and one use case worth trying.',
-      'You have started, and the basics are not all in place yet. The quickest gains come from your two lowest areas below.',
+      'You have started, and the basics are not all in place yet. The quickest gains come from your lowest areas below.',
       'Real foundations exist and a few use cases are moving. The work now is making them repeatable and measuring results.',
       'AI is working in several places. Focus on consistency, cost control, and moving what works into more teams.',
       'Your practices are mature. Keep reviewing, test your assumptions, and watch for new risks and cheaper ways to do the same work.'
@@ -286,7 +286,7 @@
       var weak = order.filter(function (x) { return x.s < 3.5; }).slice(0, 3).sort(function (a, b) { return RD_SEQ.indexOf(a.i) - RD_SEQ.indexOf(b.i); });
       var road = weak.map(function (x) { return { tag: x.name + ' \u00b7 ' + x.s.toFixed(1), t: RD_MOVES[x.i].t, d: RD_MOVES[x.i].d, area: x.name }; });
       RD_KEEP.slice(0, 3 - road.length).forEach(function (f) { road.push({ tag: 'Next level', t: f.t, d: f.d, area: 'Next level' }); });
-      return { scores: scores, avg: avg, level: rdLevel(avg), focus: order.slice(0, 2), road: road, allStrong: weak.length === 0 };
+      return { scores: scores, avg: avg, level: rdLevel(avg), focus: (weak.length ? order.filter(function (x) { return x.s < 3.5; }).slice(0, 3) : order.slice(0, 2)), road: road, allStrong: weak.length === 0 };
     }
     function rdProgress() {
       return '<div class="rd-prog" role="progressbar" aria-label="Progress through the check" aria-valuemin="0" aria-valuemax="' + RD_FLAT.length + '" aria-valuenow="' + rdState.i + '"><i style="width:' + Math.round(rdState.i / RD_FLAT.length * 100) + '%"></i></div>';
@@ -331,7 +331,7 @@
             h += '<div class="rd-row"><span class="nm">' + rdEsc(x.name) + '</span><div class="br"><div class="band"><i></i><i></i><i></i></div><span class="mkr" style="left:calc(' + ((x.s - 1) / 4 * 100).toFixed(1) + '% - 2px)"></span></div><span class="sc">' + x.s.toFixed(1) + '</span><span class="st ' + lb + '">' + RD_LABEL[lb] + '</span></div>';
           });
           h += '<div class="rd-legend"><span><i style="background:#d64545"></i>Focus now (under 2.0)</span><span><i style="background:#f0a93a"></i>Build next</span><span><i style="background:#2e9e5b"></i>Strong (3.5 and up)</span></div></section>';
-          h += '<section class="rd-sec"><p class="eyebrow">YOUR TWO LOWEST AREAS</p><h2>Start here</h2><div class="rd-focus">';
+          h += '<section class="rd-sec"><p class="eyebrow">YOUR LOWEST AREAS</p><h2>Where to focus</h2><div class="rd-focus">';
           r.focus.forEach(function (x) {
             var lb = rdLabel(x.s), g = RD_AREAS[x.i].g[lb === 'f' ? 'focus' : (lb === 'b' ? 'build' : 'strong')];
             h += '<div><div class="h"><b>' + rdEsc(x.name) + '</b><span class="st ' + lb + '">' + RD_LABEL[lb] + '</span></div><div class="bd"><h3>What it means</h3><p>' + rdEsc(g.m) + '</p><h3>First steps</h3><ul>';
