@@ -649,3 +649,12 @@ html[data-theme="dark"] .rd-rtag{color:#7cc8ee}
 .soc:focus-visible{outline:3px solid #7cc8ee;outline-offset:3px}
 .soc svg{width:20px;height:20px}
 @media (prefers-reduced-motion:reduce){.soc{transition:none}.soc:hover{transform:none}}
+
+/* Status pills (Focus now / Build next / Strong): never squeezed or wrapped, a little more air around the text */
+.rd-sec .st,.rd-focus .st{flex:none;width:auto;min-width:112px;padding:7px 16px;line-height:1.2;white-space:nowrap;font-size:12px}
+.rd-focus .h{gap:18px;align-items:center}
+.rd-focus .h b{flex:1 1 auto;min-width:0;line-height:1.25}
+@media (max-width:640px){.rd-sec .st,.rd-focus .st{min-width:100px;padding:6px 12px;font-size:11px}.rd-focus .h{gap:12px}}
+/* Cards too narrow for title and pill side by side: the pill drops under the title instead of squeezing it */
+.rd-focus .h{flex-wrap:wrap;row-gap:12px}
+.rd-focus .h b{flex:1 1 170px}
