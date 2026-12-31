@@ -552,3 +552,37 @@ html[data-theme="dark"] .rd-pin{background:#12283a;border-color:#4a6577;color:#a
 html[data-theme="dark"] .rd-pin.on{background:#249edc;border-color:#249edc;color:#ffffff}
 html[data-theme="dark"] .rd-trail-base{stroke:#3a5568}
 html[data-theme="dark"] .rd-dot{stroke:#12283a}
+/* ---------- Readiness results: more breathing room (2026-12-30, second pass) ---------- */
+.rd-tabs{margin:48px 0 48px}
+.rd-sec{margin-top:96px}
+.rd-sec .eyebrow{margin-bottom:14px}
+.rd-sec h2{margin-bottom:30px}
+.rd-row{padding:28px 0;gap:24px}
+.rd-legend{margin:32px 0 0}
+.rd-focus{margin-top:40px;gap:36px}
+.rd-focus .h{padding:24px 32px}
+.rd-focus .bd{padding:34px 32px 36px}
+.rd-focus h3{margin:32px 0 14px}
+.rd-focus li{margin-bottom:14px}
+.rd-focus p,.rd-focus li{line-height:27px}
+.rd-next{margin-top:120px;padding:56px 56px}
+.rd-next-main p{margin-top:18px}
+.rd-next-btns{gap:20px}
+.rd-next-links{margin-top:48px;padding-top:36px;gap:14px 36px}
+.rd-form{margin-top:48px;padding:52px}
+.rd-head{padding:46px 50px}
+@media (max-width:640px){
+  .rd-tabs{margin:36px 0 36px}
+  .rd-sec{margin-top:64px}
+  .rd-sec h2{margin-bottom:22px}
+  .rd-row{padding:22px 0}
+  .rd-focus{gap:24px;margin-top:30px}
+  .rd-focus .bd{padding:26px 22px 28px}
+  .rd-focus .h{padding:20px 22px}
+  .rd-focus h3{margin:26px 0 12px}
+  .rd-next{margin-top:80px;padding:34px 24px}
+  .rd-next-links{margin-top:36px;padding-top:28px}
+  .rd-form{padding:30px 22px}
+  .rd-head{padding:32px 24px}
+}
+.rd-sec:first-of-type{margin-top:0}
