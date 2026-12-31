@@ -363,4 +363,198 @@
     });
     render();
   }
+  // ---------------------------------------------------------------
+  // AI Readiness Check: seven areas, short questions with five answers
+  // each, a level, a chart by area, and pre-written guidance. Runs in
+  // the browser. Nothing is sent unless the visitor submits the form.
+  // ---------------------------------------------------------------
+  var rd = document.getElementById('readiness');
+  if (rd) {
+    var RD_LEVELS = ['Starting', 'Building', 'Working', 'Scaling', 'Leading'];
+    var RD_LEVEL_TEXT = [
+      'AI is mostly informal here. The best move is to agree on a few basics before adding more tools: who owns AI, what is allowed, and one use case worth trying.',
+      'You have started, and the basics are not all in place yet. The quickest gains come from your two lowest areas below.',
+      'Real foundations exist and a few use cases are moving. The work now is making them repeatable and measuring results.',
+      'AI is working in several places. Focus on consistency, cost control, and moving what works into more teams.',
+      'Your practices are mature. Keep reviewing, test your assumptions, and watch for new risks and cheaper ways to do the same work.'
+    ];
+    var RD_AREAS = [
+      { name: 'Strategy and investment', blurb: 'Goals, leadership backing, and budget for AI',
+        qs: [
+          { q: 'How clear is your plan for AI?', a: ['There is no plan. AI comes up in conversation but nobody owns it.', 'Leaders agree AI matters. A plan is being discussed but is not written down.', 'A written plan names a few priorities and an owner.', 'The plan is tied to business goals, reviewed regularly, and guides spending.', 'AI is part of strategy and planning, and results feed back into decisions every quarter.'] },
+          { q: 'How is money set aside for AI?', a: ['There is no budget. Costs show up as individual subscriptions.', 'Some spending is approved case by case, with no overall view.', 'A budget exists for a few approved projects, and costs are tracked.', 'The budget covers tools, data, training, and support, and is reviewed against results.', 'Spend is managed by cost per task and value delivered, and moves to what works.'] }
+        ],
+        g: { focus: { m: 'Nobody owns AI and money is spent piecemeal, so effort is scattered.', s: ['Name one executive owner for AI', 'Write a one-page plan with three priorities', 'Set a small, tracked budget for one pilot'] },
+             build: { m: 'There is intent without a firm plan, so priorities can drift.', s: ['Tie each priority to a business goal', 'Agree how you will measure success', 'Review the plan every quarter'] },
+             strong: { m: 'Your plan and budget are working. Keep tying spend to results.', s: ['Keep reviewing cost per task and value delivered'] } } },
+      { name: 'Governance and security', blurb: 'Rules, risk, explainability, and compliance',
+        qs: [
+          { q: 'How are AI risks and rules handled today?', a: ['There are no written rules for AI. People use tools on their own.', 'Leaders know rules are needed and a draft AI policy is being written.', 'A basic AI policy exists and covers the main tools and types of data.', 'Risk tiers and human review rules are in place, and teams follow them.', 'AI risk is reviewed regularly and logged, with a named owner and steady improvement.'] },
+          { q: 'How is data protected when people use AI, and when results are shared outside the company?', a: ['There is no guidance. People may paste anything into any tool and share output freely.', 'People are told to be careful, but nothing says what is off limits, and sharing with partners is ad hoc.', 'A written list says what data must never go into AI tools, and which tools are approved. Sharing with partners needs approval.', 'Access is limited by role, tools are vetted, activity is logged, and sharing follows agreed terms.', 'Data handling and third-party sharing are monitored and tested regularly, and incidents are rehearsed and reviewed.'] },
+          { q: 'How well can people see how an AI result was produced, and what the tool can and cannot do?', a: ['Results arrive with no explanation, and nobody has said what the tool is good or bad at.', 'People know AI can be wrong, but nothing is written about what a tool is for or where it fails.', 'Key tools have short notes on purpose, limits, and how to check results.', 'Results can be traced to their inputs, and users get clear guidance and a way to give feedback.', 'Explanations and user guidance are standard, tested with users, and updated as tools change.'] },
+          { q: 'How are laws, standards, and customer rules about AI tracked and met?', a: ['We have not looked into which rules apply to us.', 'Someone knows rules exist, but nothing is tracked.', 'We know the main rules that apply and have noted what we do about each.', 'Compliance is reviewed on a schedule, with evidence kept and staff trained.', 'Rules are monitored continuously, audits are routine, and the process improves every year.'] }
+        ],
+        g: { focus: { m: 'People are using AI without shared rules, so risk and quality depend on who is doing the work.', s: ['List the AI tools in use and who owns each', 'Write a one-page responsible-use policy', 'Name what a person must always review'] },
+             build: { m: 'Basic rules exist but are not applied consistently or evidenced.', s: ['Add risk tiers (low, medium, high) and review rules for each', 'Start logging AI use and decisions', 'List the laws and customer rules that apply to you'] },
+             strong: { m: 'Your governance is a strength. Keep it current as tools and rules change.', s: ['Test the rules regularly and rehearse an incident'] } } },
+      { name: 'Data foundations', blurb: 'Quality, access, and ownership of your data',
+        qs: [
+          { q: 'How ready is the data AI would use?', a: ['We do not know what data we have or where it lives.', 'Key data is known, but it sits in several systems and quality is uneven.', 'Data for the first use cases is identified, cleaned, and has an owner.', 'Core data is organized, documented, and easy to reach in a controlled way.', 'Data is managed as an asset, with quality measures and clear ownership across the business.'] },
+          { q: 'How easily can the right data reach the right people or tools?', a: ['It is mostly manual: exports, emails, and spreadsheets.', 'Some reports and exports are automated, but access is slow and inconsistent.', 'A few systems connect to each other, with approvals for access.', 'Standard, secure connections exist for most core data.', 'Data flows are automated, monitored, and reusable for new use cases.'] }
+        ],
+        g: { focus: { m: 'It is hard for AI to be useful or safe when data is scattered and unowned.', s: ['List the data your first use case needs', 'Name an owner for it', 'Fix the biggest quality problem in that data'] },
+             build: { m: 'Data is known but not ready, so pilots will be slow to start.', s: ['Document the data and where it lives', 'Set access rules', 'Automate the one data feed a pilot needs'] },
+             strong: { m: 'Your data is a strength. Keep measuring its quality.', s: ['Track data quality as a standing measure'] } } },
+      { name: 'Use cases and workflows', blurb: 'Which work AI will do, and how it is redesigned',
+        qs: [
+          { q: 'How far along are your AI use cases?', a: ['There are no specific use cases. Ideas stay general.', 'Ideas have been collected but not ranked or checked.', 'A few use cases are ranked and approved, and one or two are being built or tested.', 'Several use cases are live, each with an owner and a measure.', 'A steady pipeline of use cases is proposed, tested, and retired based on results.'] },
+          { q: 'How are workflows changed when AI is added?', a: ['AI is added on top of how work is done today.', 'Some people use AI on their own, and the process around it has not changed.', 'Pilot workflows were redesigned, with clear steps for what AI does and what people check.', 'Redesigned workflows are documented and used by whole teams.', 'Workflows are reviewed regularly for what AI should take over next, and roles are updated.'] },
+          { q: 'How are the right AI tools or models chosen for each use case?', a: ['There is no process. Whatever tool is popular gets used.', 'Teams pick tools on their own, mostly by trying them, with no shared criteria.', 'Tools are chosen against the needs of each use case, such as data, accuracy, cost, and risk, and tested in a pilot.', 'Chosen tools are live and delivering value, and are reviewed against real results and user feedback.', 'There is a standard way to compare options, and better models are tried and adopted as they appear.'] },
+          { q: 'How repeatable is the way you build and release AI solutions?', a: ['Each project is a one-off with no defined steps.', 'People agree a standard process is needed, and a basic version is being drafted.', 'A basic process is being tested on pilot projects.', 'A documented process is used across teams, from design and testing to release and monitoring.', 'The process is measured and improved, and new projects start quickly because the steps and tools are reusable.'] }
+        ],
+        g: { focus: { m: 'Ideas have not turned into work, so AI is not yet doing anything measurable.', s: ['Run one session to list and rank ideas', 'Pick one use case with a measure', 'Map how that work is done today'] },
+             build: { m: 'A few use cases are moving without a shared method.', s: ['Score each use case on value, effort, and risk', 'Give each an owner and a measure', 'Redesign the workflow, not just add a tool'] },
+             strong: { m: 'You have a working pipeline. Keep retiring what does not pay off.', s: ['Review each use case against its measure every quarter'] } } },
+      { name: 'People and culture', blurb: 'Skills, trust, and change readiness',
+        qs: [
+          { q: 'How comfortable are people with AI at work?', a: ['Views are mixed to wary. Few people use it, and some are worried.', 'Some people experiment. Most are unsure what is allowed or expected.', 'Leaders have said what is welcome, and a group of early users shares tips.', 'Most people use approved AI tools, and questions get answered quickly.', 'People use AI with confidence, suggest new uses, and trust the review process.'] },
+          { q: 'How are people trained and supported?', a: ['There is no training or support.', 'There are occasional demos or shared links.', 'A basic training session exists for the pilot group.', 'Training is role-based, each team has a champion, and there is a place to ask for help.', 'Learning is continuous and measured, and part of onboarding and performance conversations.'] },
+          { q: 'Who has the skills and roles AI projects need?', a: ['Nobody is assigned to AI, and we have not listed the skills we would need.', 'We know skills are missing and are working out who to hire, train, or borrow.', 'A small group has relevant skills and is working on pilots, with gaps filled by partners.', 'A mixed team of business, technical, data, and risk people leads AI work across the company.', 'The team keeps learning, shares what it knows, and helps other departments adopt AI.'] }
+        ],
+        g: { focus: { m: 'People are unsure or worried, and nobody is helping them.', s: ['Say plainly what is allowed and what is not', 'Run one hands-on session with real tasks', 'Pick a champion on each team'] },
+             build: { m: 'Interest is there, but support is thin.', s: ['Offer role-based training', 'Create one place to ask questions', 'Share wins and failures openly'] },
+             strong: { m: 'Your people are ready. Keep learning built into how you work.', s: ['Add AI skills to onboarding'] } } },
+      { name: 'Technology and integration', blurb: 'Systems AI must connect to, and how',
+        qs: [
+          { q: 'How connected are the systems AI needs?', a: ['Systems are separate, and some have no way to connect.', 'Some systems can connect, but nothing is set up.', 'Core systems for the first pilot have connections planned or built.', 'Standard integrations exist for most core systems, with security reviewed.', 'New AI tools connect quickly and safely through a managed integration layer.'] },
+          { q: 'How is your technology environment prepared for AI?', a: ['It has not been considered. People use personal accounts.', 'Company accounts are used, but there is no plan for capacity, cost, or support.', 'An approved environment exists for pilots, with basic cost tracking.', 'A supported environment covers testing and production, with monitoring and cost controls.', 'The environment scales on demand, with automated monitoring and regular reviews.'] }
+        ],
+        g: { focus: { m: 'Tools run from personal accounts and systems do not connect, which limits what AI can do and how safely.', s: ['Move AI use to company accounts', 'Pick the one or two systems the first pilot needs', 'Check what connection options they offer'] },
+             build: { m: 'Connections are planned but not standard.', s: ['Agree a standard way to connect systems', 'Review the security of each connection', 'Track capacity and cost'] },
+             strong: { m: 'Your technology base is ready. Keep integrations simple and monitored.', s: ['Review integrations and costs on a schedule'] } } },
+      { name: 'Vendors and models', blurb: 'Choosing, monitoring, and switching AI tools',
+        qs: [
+          { q: 'How are AI tools chosen and monitored?', a: ['Whoever finds a tool uses it. There is no review.', 'Some tools were reviewed, but there is no shared checklist.', 'A short checklist covers security, cost, and fit before a tool is approved.', 'Tools are reviewed regularly for results, cost, and risk, with a named owner.', 'Vendors and models are compared against alternatives, with a plan to switch if needed.'] },
+          { q: 'How much do you rely on any one vendor or model?', a: ['We have not thought about it.', 'We know which tools matter most but have not looked at alternatives.', 'We know where we depend on one vendor and have noted the risk.', 'Critical workflows can move to another tool with limited effort.', 'Workflows are built so models and vendors can be swapped, and we test that regularly.'] }
+        ],
+        g: { focus: { m: 'Tools were picked one at a time with no shared checklist, so cost and lock-in are hard to see.', s: ['Inventory subscriptions and what each costs', 'Agree a short vendor checklist', 'Decide who can approve a new AI tool'] },
+             build: { m: 'A checklist exists but there is no review cycle.', s: ['Review tools twice a year for results, cost, and risk', 'Note where one vendor is critical', 'Test a switch for one workflow'] },
+             strong: { m: 'You manage vendors well. Keep comparing alternatives.', s: ['Re-test your ability to switch each year'] } } }
+    ];
+    function rdEsc(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+    var RD_FLAT = [];
+    RD_AREAS.forEach(function (ar, ai) { ar.qs.forEach(function (q, qi) { RD_FLAT.push({ area: ai, qi: qi, q: q }); }); });
+    var rdState = { screen: 'intro', i: 0, ans: [], tab: 'guidance', form: false, moved: false };
+    function rdAreaScore(ai) {
+      var sum = 0, n = 0;
+      RD_FLAT.forEach(function (f, k) { if (f.area === ai && rdState.ans[k]) { sum += rdState.ans[k]; n++; } });
+      return n ? sum / n : 0;
+    }
+    function rdLabel(s) { return s < 2 ? 'f' : (s < 3.5 ? 'b' : 's'); }
+    var RD_LABEL = { f: 'Focus now', b: 'Build next', s: 'Strong' };
+    function rdLevel(avg) { var t = [1.8, 2.6, 3.4, 4.2], lv = 0; t.forEach(function (x) { if (avg >= x) lv++; }); return lv; }
+    function rdResults() {
+      var scores = RD_AREAS.map(function (a, i) { return { i: i, name: a.name, s: rdAreaScore(i) }; });
+      var avg = scores.reduce(function (a, b) { return a + b.s; }, 0) / scores.length;
+      var order = scores.slice().sort(function (a, b) { return a.s - b.s || a.i - b.i; });
+      return { scores: scores, avg: avg, level: rdLevel(avg), focus: order.slice(0, 2) };
+    }
+    function rdProgress() {
+      return '<div class="rd-prog" role="progressbar" aria-label="Progress through the check" aria-valuemin="0" aria-valuemax="' + RD_FLAT.length + '" aria-valuenow="' + rdState.i + '"><i style="width:' + Math.round(rdState.i / RD_FLAT.length * 100) + '%"></i></div>';
+    }
+    function rdSummaryText(r) {
+      var t = 'AI Readiness Check\nOverall: ' + r.avg.toFixed(1) + ' / 5, level ' + (r.level + 1) + ' (' + RD_LEVELS[r.level] + ')\n';
+      r.scores.forEach(function (x) { t += '- ' + x.name + ': ' + x.s.toFixed(1) + ' (' + RD_LABEL[rdLabel(x.s)] + ')\n'; });
+      t += 'Focus areas: ' + r.focus.map(function (f) { return f.name; }).join(', ') + '\n';
+      return t;
+    }
+    function rdRender() {
+      var h = '', S = rdState;
+      if (S.screen === 'intro') {
+        h += '<div class="rd-card"><div class="rd-top"><span class="rd-pill">About ' + Math.round(RD_FLAT.length / 4) + ' minutes</span><span class="rd-pill">No sign-up</span></div>';
+        h += '<h2 class="rd-q" tabindex="-1">Seven areas that decide whether AI sticks.</h2><p class="rd-sub">Each question describes five real situations. Pick the one that sounds most like your organization today. There are no right answers, only a starting point.</p><div class="rd-areas">';
+        RD_AREAS.forEach(function (a, i) { h += '<div><b>' + (i + 1) + '</b><div><h3>' + rdEsc(a.name) + '</h3><p>' + rdEsc(a.blurb) + '</p></div></div>'; });
+        h += '</div><div class="rd-nav"><button type="button" class="btn btn-primary" data-rd="start">Start the check</button><a class="btn btn-ghost" href="/assessment">Try the AI X-Ray instead</a></div>';
+        h += '<p class="rd-fine">Answers are self-reported and stay in your browser unless you choose to send them. The result is a starting point for a conversation, not an audit, a benchmark, or a promise of results.</p></div>';
+      } else if (S.screen === 'q') {
+        var f = RD_FLAT[S.i], ar = RD_AREAS[f.area], sel = S.ans[S.i] || 0;
+        h += '<div class="rd-card"><div class="rd-top"><span class="rd-pill">' + rdEsc(ar.name) + '</span><span class="rd-count">Question ' + (S.i + 1) + ' of ' + RD_FLAT.length + '</span></div>' + rdProgress();
+        h += '<fieldset class="rd-fs"><legend class="rd-q" tabindex="-1">' + rdEsc(f.q.q) + '</legend><p class="rd-sub">Pick the description that sounds most like your organization right now.</p>';
+        f.q.a.forEach(function (txt, k) {
+          h += '<label class="rd-opt' + (sel === k + 1 ? ' sel' : '') + '"><input type="radio" name="rdq" value="' + (k + 1) + '"' + (sel === k + 1 ? ' checked' : '') + '><span class="dot"></span><span class="lv">' + RD_LEVELS[k] + '</span><span class="tx">' + rdEsc(txt) + '</span></label>';
+        });
+        h += '</fieldset><div class="rd-nav"><button type="button" class="btn btn-ghost" data-rd="back">Back</button><button type="button" class="btn btn-primary" data-rd="next"' + (sel ? '' : ' disabled') + '>' + (S.i === RD_FLAT.length - 1 ? 'See my results' : 'Next') + '</button></div></div>';
+      } else {
+        var r = rdResults(), lv = r.level;
+        h += '<div class="rd-head"><p class="rd-tag">AI READINESS CHECK</p><h2 class="rd-h1" tabindex="-1">Your results</h2><p class="rd-hs">' + new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }) + '</p>';
+        h += '<div class="rd-level"><div class="rd-big">' + r.avg.toFixed(1) + '<span> / 5</span></div><div><span class="rd-badge">LEVEL ' + (lv + 1) + ': ' + RD_LEVELS[lv].toUpperCase() + '</span><p>' + RD_LEVEL_TEXT[lv] + '</p></div></div>';
+        h += '<div class="rd-lvbar" aria-hidden="true"><div class="seg">';
+        for (var k = 0; k < 5; k++) h += '<i' + (k <= lv ? ' class="on"' : '') + '></i>';
+        h += '</div><span class="mk" style="left:calc(' + ((r.avg - 1) / 4 * 100).toFixed(1) + '% - 2px)"></span><div class="lb">';
+        RD_LEVELS.forEach(function (n, k) { h += '<span>' + (k + 1) + ' ' + n + '</span>'; });
+        h += '</div></div></div>';
+        h += '<div class="rd-tabs" role="tablist"><button type="button" role="tab" aria-selected="' + (S.tab === 'guidance') + '" class="' + (S.tab === 'guidance' ? 'on' : '') + '" data-rd="tab-guidance">Guidance</button><button type="button" role="tab" aria-selected="' + (S.tab === 'answers') + '" class="' + (S.tab === 'answers' ? 'on' : '') + '" data-rd="tab-answers">Answer summary</button></div>';
+        if (S.tab === 'guidance') {
+          h += '<section class="rd-sec"><p class="eyebrow">YOUR SEVEN AREAS</p><h2>Where you are strong and where to focus</h2>';
+          r.scores.forEach(function (x) {
+            var lb = rdLabel(x.s);
+            h += '<div class="rd-row"><span class="nm">' + rdEsc(x.name) + '</span><div class="br"><div class="band"><i></i><i></i><i></i></div><span class="mkr" style="left:calc(' + ((x.s - 1) / 4 * 100).toFixed(1) + '% - 2px)"></span></div><span class="sc">' + x.s.toFixed(1) + '</span><span class="st ' + lb + '">' + RD_LABEL[lb] + '</span></div>';
+          });
+          h += '<div class="rd-legend"><span><i style="background:#042130"></i>Focus now (under 2.0)</span><span><i style="background:#249edc"></i>Build next</span><span><i style="background:#bfe3f6"></i>Strong (3.5 and up)</span></div></section>';
+          h += '<section class="rd-sec"><p class="eyebrow">YOUR TWO LOWEST AREAS</p><h2>Start here</h2><div class="rd-focus">';
+          r.focus.forEach(function (x) {
+            var lb = rdLabel(x.s), g = RD_AREAS[x.i].g[lb === 'f' ? 'focus' : (lb === 'b' ? 'build' : 'strong')];
+            h += '<div><div class="h"><b>' + rdEsc(x.name) + '</b><span class="st ' + lb + '">' + RD_LABEL[lb] + '</span></div><div class="bd"><h3>What it means</h3><p>' + rdEsc(g.m) + '</p><h3>First steps</h3><ul>';
+            g.s.forEach(function (st) { h += '<li>' + rdEsc(st) + '</li>'; });
+            h += '</ul></div></div>';
+          });
+          h += '</div></section>';
+          h += '<section class="rd-sec"><p class="eyebrow">A SUGGESTED ROADMAP</p><h2>90 days, 6 months, 12 months</h2><div class="rd-road"><div><h3>First 90 days</h3><p>The first steps for your two lowest areas, plus one pilot with a measure and a person reviewing the output.</p></div><div><h3>By 6 months</h3><p>Expand the pilot, connect the data it needs, and train the wider team.</p></div><div><h3>By 12 months</h3><p>Scale what worked, review vendors, and report results against your measures.</p></div></div></section>';
+        } else {
+          h += '<section class="rd-sec"><p class="eyebrow">YOUR ANSWERS</p><h2>What you told us</h2><div class="rd-tw"><table class="rd-tbl"><thead><tr><th scope="col">Area</th><th scope="col">Question</th><th scope="col">Your answer</th></tr></thead><tbody>';
+          RD_FLAT.forEach(function (f, k) { var a = S.ans[k]; h += '<tr><th scope="row">' + rdEsc(RD_AREAS[f.area].name) + '</th><td>' + rdEsc(f.q.q) + '</td><td><span class="lvl">' + RD_LEVELS[a - 1] + '</span>' + rdEsc(f.q.a[a - 1]) + '</td></tr>'; });
+          h += '</tbody></table></div></section>';
+        }
+        h += '<div class="rd-acts"><button type="button" class="btn btn-primary" data-rd="plan">Send me this plan</button><button type="button" class="btn btn-ghost" data-rd="print">Download the summary (PDF)</button><button type="button" class="btn btn-ghost" data-rd="csv">Download answers (CSV)</button><a class="btn rd-book" href="/contact">Book a scoping call</a></div>';
+        if (S.form) {
+          h += '<form class="form rd-form" action="https://formspree.io/f/myejyonp" method="POST" data-ajax-form data-success="Thanks. We got your AI Readiness Check results and will follow up with a short written plan and next steps."><p class="eyebrow">WANT THE FULL PLAN?</p><p class="rd-sub" style="margin:0">We will follow up with a short written plan and next steps. You will hear from a person, not a mailing list.</p><div style="display:flex;gap:14px;flex-wrap:wrap"><label style="flex:1 1 200px">Name<input type="text" name="name" required autocomplete="name"></label><label style="flex:1 1 200px">Work email<input type="email" name="email" required autocomplete="email"></label></div><label>Company <span class="opt">Optional</span><input type="text" name="company" autocomplete="organization"></label><input type="text" name="_gotcha" class="form-hp" tabindex="-1" autocomplete="off" aria-hidden="true"><input type="hidden" name="_subject" value="AI Readiness Check plan request from thejoriegroup.com"><input type="hidden" name="message" value="' + rdEsc(rdSummaryText(r)) + '"><button type="submit" class="btn btn-primary" style="justify-content:center">Send</button><p class="form-status" data-form-status role="status" aria-live="polite"></p></form>';
+        }
+        h += '<div class="rd-more"><button type="button" class="btn btn-ghost" data-rd="restart">Start over</button><a class="btn btn-ghost" href="/assessment">Try the AI X-Ray</a></div>';
+        h += '<p class="rd-fine">Self-reported results, shown for discussion. This is not an audit, a benchmark against other organizations, or a prediction of outcomes. A readiness workshop turns it into measured findings for your team.</p>';
+      }
+      rd.innerHTML = h;
+      rd.className = 'rdy rd-s-' + rdState.screen;
+      var tgt = rd.querySelector('.rd-q, .rd-h1');
+      if (tgt && rdState.moved) tgt.focus();
+      if (rdState.moved) rdLive.textContent = rdState.screen === 'q' ? 'Question ' + (rdState.i + 1) + ' of ' + RD_FLAT.length : (rdState.screen === 'results' ? 'Results ready' : '');
+      var fm = rd.querySelector('[data-ajax-form]'); if (fm && window.__jgBindForm) window.__jgBindForm(fm);
+    }
+    function rdTop() { window.scrollTo({ top: rd.getBoundingClientRect().top + window.pageYOffset - 90, behavior: reduce ? 'auto' : 'smooth' }); }
+    function rdCsv() {
+      var rows = [['Area', 'Question', 'Level', 'Score', 'Answer']];
+      RD_FLAT.forEach(function (f, k) { var a = rdState.ans[k]; rows.push([RD_AREAS[f.area].name, f.q.q, RD_LEVELS[a - 1], a, f.q.a[a - 1]]); });
+      var csv = rows.map(function (r) { return r.map(function (c) { return '"' + String(c).replace(/"/g, '""') + '"'; }).join(','); }).join('\r\n');
+      var blob = new Blob([csv], { type: 'text/csv' }), a = document.createElement('a');
+      a.href = URL.createObjectURL(blob); a.download = 'ai-readiness-check-answers.csv'; document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    }
+    var rdLive = document.createElement('div'); rdLive.className = 'xr-live'; rdLive.setAttribute('aria-live', 'polite'); rdLive.setAttribute('role', 'status'); rd.parentNode.insertBefore(rdLive, rd);
+    rd.addEventListener('change', function (e) {
+      if (e.target && e.target.name === 'rdq') { rdState.ans[rdState.i] = Number(e.target.value); rdRender(); var inp = rd.querySelector('input[name="rdq"]:checked'); if (inp) inp.focus(); }
+    });
+    rd.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('button') : null;
+      if (!b || !rd.contains(b)) return;
+      var act = b.getAttribute('data-rd'); if (!act) return;
+      rdState.moved = true;
+      if (act === 'start') { rdState.screen = 'q'; rdState.i = 0; rdRender(); rdTop(); }
+      else if (act === 'next') { if (!rdState.ans[rdState.i]) return; if (rdState.i < RD_FLAT.length - 1) { rdState.i++; rdRender(); } else { rdState.screen = 'results'; rdState.tab = 'guidance'; rdRender(); } rdTop(); }
+      else if (act === 'back') { if (rdState.i > 0) { rdState.i--; rdRender(); } else { rdState.screen = 'intro'; rdRender(); } rdTop(); }
+      else if (act === 'tab-guidance' || act === 'tab-answers') { rdState.tab = act === 'tab-answers' ? 'answers' : 'guidance'; rdState.moved = false; rdRender(); }
+      else if (act === 'plan') { rdState.form = true; rdState.moved = false; rdRender(); var fm = rd.querySelector('.rd-form'); if (fm) { fm.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' }); var fi = fm.querySelector('input[name="name"]'); if (fi) fi.focus(); } }
+      else if (act === 'print') { window.print(); }
+      else if (act === 'csv') { rdCsv(); }
+      else if (act === 'restart') { rdState = { screen: 'intro', i: 0, ans: [], tab: 'guidance', form: false, moved: true }; rdRender(); rdTop(); }
+    });
+    rdRender();
+  }
 })();
