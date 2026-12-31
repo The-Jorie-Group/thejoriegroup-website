@@ -319,7 +319,7 @@
             h += '</ul></div></div>';
           });
           h += '</div></section>';
-          h += '<section class="rd-sec"><p class="eyebrow">A SUGGESTED ROADMAP</p><h2>90 days, 6 months, 12 months</h2><div class="rd-road" data-route><div style="--i:0"><span class="rd-pin" aria-hidden="true">1</span><i class="rd-seg" aria-hidden="true"></i><h3>First 90 days</h3><p>The first steps for your two lowest areas, plus one pilot with a measure and a person reviewing the output.</p></div><div style="--i:1"><span class="rd-pin" aria-hidden="true">2</span><i class="rd-seg" aria-hidden="true"></i><h3>By 6 months</h3><p>Expand the pilot, connect the data it needs, and train the wider team.</p></div><div style="--i:2"><span class="rd-pin" aria-hidden="true">3</span><h3>By 12 months</h3><p>Scale what worked, review vendors, and report results against your measures.</p></div></div></section>';
+          h += '<section class="rd-sec"><p class="eyebrow">A SUGGESTED ROADMAP</p><h2>90 days, 6 months, 12 months</h2><div class="rd-road" data-route><div style="--i:0"><span class="rd-pin" aria-hidden="true">1</span><h3>First 90 days</h3><p>The first steps for your two lowest areas, plus one pilot with a measure and a person reviewing the output.</p></div><div style="--i:1"><span class="rd-pin" aria-hidden="true">2</span><h3>By 6 months</h3><p>Expand the pilot, connect the data it needs, and train the wider team.</p></div><div style="--i:2"><span class="rd-pin" aria-hidden="true">3</span><h3>By 12 months</h3><p>Scale what worked, review vendors, and report results against your measures.</p></div></div></section>';
         } else {
           h += '<section class="rd-sec"><p class="eyebrow">YOUR ANSWERS</p><h2>What you told us</h2><div class="rd-tw"><table class="rd-tbl"><thead><tr><th scope="col">Area</th><th scope="col">Question</th><th scope="col">Your answer</th></tr></thead><tbody>';
           RD_FLAT.forEach(function (f, k) { var a = S.ans[k]; h += '<tr><th scope="row">' + rdEsc(RD_AREAS[f.area].name) + '</th><td>' + rdEsc(f.q.q) + '</td><td><span class="lvl">' + RD_LEVELS[a - 1] + '</span>' + rdEsc(f.q.a[a - 1]) + '</td></tr>'; });
@@ -415,27 +415,73 @@
 })();
 
 
-/* Roadmap route: the line draws from pin 1 to 2 to 3 as the roadmap scrolls into view. */
+/* Roadmap treasure map: pins 1-3 alternate left and right down the page. A dotted, squiggly trail is drawn through them as the
+   section scrolls: it reaches each pin as the viewport line reaches that pin. Rebuilt on resize and on each results render. */
 (function () {
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var ticking = false;
+  var NS = 'http://www.w3.org/2000/svg', ticking = false;
   function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+  function smooth(t) { t = clamp(t); return t * t * (3 - 2 * t); }
+  function el(name, attrs) { var e = document.createElementNS(NS, name); for (var k in attrs) e.setAttribute(k, attrs[k]); return e; }
+  function build(road) {
+    var old = road.querySelector('.rd-mapsvg'); if (old) old.parentNode.removeChild(old);
+    var W = road.offsetWidth, H = road.offsetHeight, wide = window.innerWidth > 700, rr = road.getBoundingClientRect();
+    var pins = road.querySelectorAll('.rd-pin'), pts = [];
+    for (var i = 0; i < pins.length; i++) { var b = pins[i].getBoundingClientRect(); pts.push({ x: b.left - rr.left + b.width / 2, y: b.top - rr.top + b.height / 2 }); }
+    if (pts.length < 2) return;
+    var xs = [], ys = [];
+    for (var s = 0; s < pts.length - 1; s++) {
+      var A = pts[s], B = pts[s + 1], dy = B.y - A.y, n = 70;
+      for (var k = (s ? 1 : 0); k <= n; k++) {
+        var t = k / n, y = A.y + dy * t + Math.sin(t * Math.PI * 2 * 3 + s) * (wide ? 8 : 5) * Math.sin(Math.PI * t);
+        var sweep = wide ? smooth((t - 0.5) / 0.42) : 0;
+        var x = A.x + (B.x - A.x) * sweep + Math.sin(t * Math.PI * 2 * 1.5 + s * 1.7) * (wide ? 17 : 12) * Math.sin(Math.PI * t);
+        xs.push(x); ys.push(y);
+      }
+    }
+    var d = 'M' + xs[0].toFixed(1) + ' ' + ys[0].toFixed(1), lens = [0], len = 0;
+    for (var j = 1; j < xs.length; j++) { d += 'L' + xs[j].toFixed(1) + ' ' + ys[j].toFixed(1); len += Math.sqrt(Math.pow(xs[j] - xs[j - 1], 2) + Math.pow(ys[j] - ys[j - 1], 2)); lens.push(len); }
+    var svg = el('svg', { 'class': 'rd-mapsvg', width: W, height: H, viewBox: '0 0 ' + W + ' ' + H, 'aria-hidden': 'true' });
+    var defs = el('defs', {}), mask = el('mask', { id: 'rdmask', maskUnits: 'userSpaceOnUse', x: 0, y: 0, width: W, height: H });
+    var reveal = el('path', { 'class': 'rd-reveal', d: d, fill: 'none', stroke: '#fff', 'stroke-width': 16, 'stroke-linecap': 'butt', 'stroke-linejoin': 'round', 'stroke-dasharray': len + ' ' + (len + 10), 'stroke-dashoffset': len });
+    mask.appendChild(reveal); defs.appendChild(mask); svg.appendChild(defs);
+    svg.appendChild(el('path', { 'class': 'rd-trail-base', d: d, fill: 'none' }));
+    var g = el('g', { mask: 'url(#rdmask)' }); g.appendChild(el('path', { 'class': 'rd-trail-on', d: d, fill: 'none' })); svg.appendChild(g);
+    var dot = el('circle', { 'class': 'rd-dot', r: 7, cx: xs[0], cy: ys[0] }); svg.appendChild(dot);
+    road.insertBefore(svg, road.firstChild);
+    road._map = { xs: xs, ys: ys, lens: lens, len: len, reveal: reveal, dot: dot, pts: pts, h: H, w: W };
+  }
+  function lenAtY(m, y) {
+    if (y <= m.ys[0]) return 0; if (y >= m.ys[m.ys.length - 1]) return m.len;
+    var lo = 0, hi = m.ys.length - 1; while (hi - lo > 1) { var mid = (lo + hi) >> 1; if (m.ys[mid] <= y) lo = mid; else hi = mid; }
+    var f = (y - m.ys[lo]) / ((m.ys[hi] - m.ys[lo]) || 1); return m.lens[lo] + (m.lens[hi] - m.lens[lo]) * f;
+  }
   function update() {
     ticking = false;
     var road = document.querySelector('.rd-road[data-route]'); if (!road) return;
-    var vh = window.innerHeight, r = road.getBoundingClientRect(), wide = window.innerWidth > 700;
+    var m = road._map;
+    if (!m || m.h !== road.offsetHeight || m.w !== road.offsetWidth || !road.querySelector('.rd-mapsvg')) { build(road); m = road._map; if (!m) return; }
+    var vh = window.innerHeight, rr = road.getBoundingClientRect();
     var atEnd = window.pageYOffset + vh >= document.documentElement.scrollHeight - 4;
-    var p = reduce || atEnd ? 1 : clamp((vh * 0.85 - r.top) / (r.height + (wide ? vh * 0.2 : 0)));
-    road.style.setProperty('--p', p.toFixed(4));
+    var lineY = vh * 0.72 - rr.top, reveal;
+    if (reduce || atEnd) reveal = m.len; else reveal = lenAtY(m, lineY);
+    m.reveal.setAttribute('stroke-dashoffset', (m.len - reveal).toFixed(1));
+    var cy = lineY, show = !reduce && reveal > 1 && reveal < m.len - 1;
+    var pos = lenAtY; // keep the leading dot on the trail
+    var lo = 0, hi = m.lens.length - 1; while (hi - lo > 1) { var mid = (lo + hi) >> 1; if (m.lens[mid] <= reveal) lo = mid; else hi = mid; }
+    var f = (reveal - m.lens[lo]) / ((m.lens[hi] - m.lens[lo]) || 1);
+    m.dot.setAttribute('cx', (m.xs[lo] + (m.xs[hi] - m.xs[lo]) * f).toFixed(1)); m.dot.setAttribute('cy', (m.ys[lo] + (m.ys[hi] - m.ys[lo]) * f).toFixed(1));
+    m.dot.style.opacity = show ? 1 : 0;
     var pins = road.querySelectorAll('.rd-pin');
     for (var i = 0; i < pins.length; i++) {
-      var on = reduce || (i === 0 ? p > 0.02 : p * 2 >= i);
-      if (pins[i].classList.contains('on') !== on) pins[i].classList.toggle('on', on);
+      var at = lenAtY(m, m.pts[i].y), on = reduce || reveal >= at - 2 && (i > 0 || lineY >= m.pts[0].y - 30);
+      if (pins[i].classList.contains('on') !== !!on) pins[i].classList.toggle('on', !!on);
     }
   }
   function req() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
   window.addEventListener('scroll', req, { passive: true });
-  window.addEventListener('resize', req);
+  window.addEventListener('resize', function () { var r = document.querySelector('.rd-road[data-route]'); if (r) r._map = null; req(); });
+  window.addEventListener('load', function () { var r = document.querySelector('.rd-road[data-route]'); if (r) r._map = null; req(); });
   var host = document.querySelector('.rdy');
   if (host && window.MutationObserver) new MutationObserver(req).observe(host, { childList: true, subtree: true });
   update();

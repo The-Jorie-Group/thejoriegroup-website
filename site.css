@@ -521,24 +521,33 @@ html[data-theme="dark"] .crew .lead .avatar,html[data-theme="dark"] .crew .check
 ::view-transition-new(root){z-index:1;animation:tt-reveal .45s ease-in-out forwards}
 @keyframes tt-reveal{from{clip-path:circle(0% at var(--x,50%) var(--y,50%));opacity:.7}to{clip-path:circle(150% at var(--x,50%) var(--y,50%));opacity:1}}
 
-/* ---------- Roadmap route (readiness results) ----------
-   Pins 1, 2, 3 sit on a route. --p (0..1, set by site.js from scroll) fills each segment in turn. */
-.rd-road{position:relative}
-.rd-road>div{position:relative;border-top:0;padding-top:64px;--seg:clamp(0, calc(var(--p, 0) * 2 - var(--i, 0)), 1)}
-.rd-pin{position:absolute;left:0;top:0;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:Figtree,sans-serif;font-weight:900;font-size:17px;color:#6b7686;background:#ffffff;border:2px solid #cfd8e0;z-index:2;transition:background-color .35s ease,border-color .35s ease,color .35s ease,transform .5s cubic-bezier(.34,1.5,.5,1),box-shadow .6s ease}
-.rd-pin.on{background:#249edc;border-color:#249edc;color:#ffffff;transform:scale(1.12);box-shadow:0 0 0 6px rgba(36,158,220,.18)}
-.rd-seg{position:absolute;left:40px;top:19px;width:calc(100% + 36px - 40px);height:3px;background:repeating-linear-gradient(90deg,#cfd8e0 0 8px,transparent 8px 14px);z-index:1}
-.rd-seg::after{content:"";position:absolute;inset:0;background:#249edc;border-radius:2px;transform-origin:left center;transform:scaleX(var(--seg,0))}
-.rd-road h3{font-size:18px}
+/* ---------- Roadmap treasure map (readiness results) ----------
+   Stops alternate left and right; site.js draws a dotted, squiggly trail through the pins as the section scrolls. */
+.rd-road{position:relative;display:block;padding:8px 0 0;margin-top:30px}
+.rd-road>div{position:relative;border-top:0;min-height:230px;padding:2px 0 0;max-width:100%;z-index:1}
+.rd-road>div:last-child{min-height:120px}
+.rd-road>div>h3,.rd-road>div>p{max-width:460px}
+.rd-road>div:nth-of-type(odd){padding-left:84px}
+.rd-road>div:nth-of-type(even){padding-right:84px;margin-left:auto;text-align:right}
+.rd-road>div:nth-of-type(even)>h3,.rd-road>div:nth-of-type(even)>p{margin-left:auto}
+.rd-mapsvg{position:absolute;left:0;top:0;pointer-events:none;z-index:0;overflow:visible}
+.rd-trail-base,.rd-trail-on{stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:0.1 12}
+.rd-trail-base{stroke:#cfd8e0}
+.rd-trail-on{stroke:#249edc}
+.rd-dot{fill:#249edc;stroke:#fff;stroke-width:3;filter:drop-shadow(0 0 6px rgba(36,158,220,.7));transition:opacity .25s ease}
+.rd-pin{position:absolute;top:0;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:Figtree,sans-serif;font-weight:900;font-size:18px;color:#6b7686;background:#ffffff;border:2px solid #cfd8e0;z-index:2;transition:background-color .35s ease,border-color .35s ease,color .35s ease,transform .5s cubic-bezier(.34,1.5,.5,1),box-shadow .6s ease}
+.rd-road>div:nth-of-type(odd) .rd-pin{left:0}
+.rd-road>div:nth-of-type(even) .rd-pin{right:0}
+.rd-pin.on{background:#249edc;border-color:#249edc;color:#ffffff;transform:scale(1.12);box-shadow:0 0 0 7px rgba(36,158,220,.18)}
+.rd-road h3{font-size:19px}
 @media (max-width:700px){
-  .rd-road{flex-direction:column;gap:0}
-  .rd-road>div{padding:0 0 40px 64px;min-height:80px}
-  .rd-road>div:last-child{padding-bottom:0}
-  .rd-seg{left:19px;top:40px;width:3px;height:calc(100% - 40px);background:repeating-linear-gradient(180deg,#cfd8e0 0 8px,transparent 8px 14px)}
-  .rd-seg::after{transform-origin:center top;transform:scaleY(var(--seg,0))}
+  .rd-road>div,.rd-road>div:nth-of-type(even),.rd-road>div:nth-of-type(odd){padding:2px 0 0 76px;margin-left:0;text-align:left;min-height:210px}
+  .rd-road>div:last-child{min-height:110px}
+  .rd-road>div:nth-of-type(even)>h3,.rd-road>div:nth-of-type(even)>p{margin-left:0}
+  .rd-road>div:nth-of-type(even) .rd-pin{right:auto;left:0}
 }
-@media (prefers-reduced-motion:reduce){.rd-pin,.rd-seg::after{transition:none}}
+@media (prefers-reduced-motion:reduce){.rd-pin,.rd-dot{transition:none}}
 html[data-theme="dark"] .rd-pin{background:#12283a;border-color:#4a6577;color:#a8b7c3}
 html[data-theme="dark"] .rd-pin.on{background:#249edc;border-color:#249edc;color:#ffffff}
-html[data-theme="dark"] .rd-seg{background:repeating-linear-gradient(90deg,#3a5568 0 8px,transparent 8px 14px)}
-@media (max-width:700px){html[data-theme="dark"] .rd-seg{background:repeating-linear-gradient(180deg,#3a5568 0 8px,transparent 8px 14px)}}
+html[data-theme="dark"] .rd-trail-base{stroke:#3a5568}
+html[data-theme="dark"] .rd-dot{stroke:#12283a}
