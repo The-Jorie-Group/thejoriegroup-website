@@ -586,3 +586,24 @@ html[data-theme="dark"] .rd-dot{stroke:#12283a}
   .rd-head{padding:32px 24px}
 }
 .rd-sec:first-of-type{margin-top:0}
+
+/* Roadmap stops now carry the area name and score (personalized moves) */
+.rd-rtag{display:block;font-family:Figtree,sans-serif;font-weight:800;font-size:12px;letter-spacing:.5px;text-transform:uppercase;color:#11567f;margin-bottom:6px}
+html[data-theme="dark"] .rd-rtag{color:#7cc8ee}
+.rd-road{height:780px;margin-top:132px}
+.rd-road>div:nth-of-type(1){top:-108px}
+.rd-road>div:nth-of-type(1) .rd-pin{top:108px}
+.rd-road>div:nth-of-type(2){top:200px}
+.rd-road>div:nth-of-type(2) .rd-pin{top:112px}
+.rd-road>div:nth-of-type(3){top:624px}
+@media (max-width:700px){
+  .rd-road{height:auto;margin-top:30px}
+  .rd-road>div:nth-of-type(n){top:auto}
+  .rd-road>div:nth-of-type(n) .rd-pin{top:0}
+}
+@media print{
+  .rd-mapsvg{display:none}
+  .rd-road{height:auto!important;margin-top:16px!important}
+  .rd-road>div:nth-of-type(n){position:relative!important;left:auto!important;right:auto!important;top:auto!important;width:auto!important;text-align:left!important;padding:0 0 14px 56px!important;min-height:0!important}
+  .rd-road>div:nth-of-type(n) .rd-pin{left:0!important;right:auto!important;top:0!important}
+}

@@ -255,6 +255,15 @@
     var RD_FLAT = [];
     RD_AREAS.forEach(function (ar, ai) { ar.qs.forEach(function (q, qi) { RD_FLAT.push({ area: ai, qi: qi, q: q }); }); });
     var rdState = { screen: 'intro', i: 0, ans: [], tab: 'guidance', form: false, moved: false };
+    var RD_MOVES = [
+      { t: 'Set the AI direction', d: 'Pick the two or three business goals AI should serve, name one owner, and set a small budget and a way to measure success.' },
+      { t: 'Put guardrails in place', d: 'Write a short AI-use policy, decide what data is off limits, and agree who reviews what AI produces.' },
+      { t: 'Get your data AI-ready', d: 'Find where your key data lives, clean up the sources a first pilot needs, and set clear access rules.' },
+      { t: 'Find where AI fits', d: 'List the software and workflows your team uses every day, then pick the few where AI can save the most time or cut errors.' },
+      { t: 'Train your people', d: 'Run hands-on sessions on real tasks, say plainly what is allowed, and name a champion on each team so AI becomes part of how you work.' },
+      { t: 'Connect your systems', d: 'Combine the tools that do not talk to each other, move AI use to company accounts, and ground AI in your own data.' },
+      { t: 'Choose your AI tools', d: 'Compare the vendors and models you use or are considering, check security and cost, and settle on a short approved list.' }
+    ];
     function rdAreaScore(ai) {
       var sum = 0, n = 0;
       RD_FLAT.forEach(function (f, k) { if (f.area === ai && rdState.ans[k]) { sum += rdState.ans[k]; n++; } });
@@ -267,7 +276,7 @@
       var scores = RD_AREAS.map(function (a, i) { return { i: i, name: a.name, s: rdAreaScore(i) }; });
       var avg = scores.reduce(function (a, b) { return a + b.s; }, 0) / scores.length;
       var order = scores.slice().sort(function (a, b) { return a.s - b.s || a.i - b.i; });
-      return { scores: scores, avg: avg, level: rdLevel(avg), focus: order.slice(0, 2) };
+      return { scores: scores, avg: avg, level: rdLevel(avg), focus: order.slice(0, 2), road: order.slice(0, 3) };
     }
     function rdProgress() {
       return '<div class="rd-prog" role="progressbar" aria-label="Progress through the check" aria-valuemin="0" aria-valuemax="' + RD_FLAT.length + '" aria-valuenow="' + rdState.i + '"><i style="width:' + Math.round(rdState.i / RD_FLAT.length * 100) + '%"></i></div>';
@@ -276,6 +285,7 @@
       var t = 'AI Readiness Check\nOverall: ' + r.avg.toFixed(1) + ' / 5, level ' + (r.level + 1) + ' (' + RD_LEVELS[r.level] + ')\n';
       r.scores.forEach(function (x) { t += '- ' + x.name + ': ' + x.s.toFixed(1) + ' (' + RD_LABEL[rdLabel(x.s)] + ')\n'; });
       t += 'Focus areas: ' + r.focus.map(function (f) { return f.name; }).join(', ') + '\n';
+      t += 'Next moves: ' + r.road.map(function (x, k) { return (k + 1) + ') ' + RD_MOVES[x.i].t + ' (' + x.name + ')'; }).join('; ') + '\n';
       return t;
     }
     function rdRender() {
@@ -319,7 +329,9 @@
             h += '</ul></div></div>';
           });
           h += '</div></section>';
-          h += '<section class="rd-sec"><p class="eyebrow">A SUGGESTED ROADMAP</p><h2>90 days, 6 months, 12 months</h2><div class="rd-road" data-route><div style="--i:0"><span class="rd-pin" aria-hidden="true">1</span><h3>First 90 days</h3><p>The first steps for your two lowest areas, plus one pilot with a measure and a person reviewing the output.</p></div><div style="--i:1"><span class="rd-pin" aria-hidden="true">2</span><h3>By 6 months</h3><p>Expand the pilot, connect the data it needs, and train the wider team.</p></div><div style="--i:2"><span class="rd-pin" aria-hidden="true">3</span><h3>By 12 months</h3><p>Scale what worked, review vendors, and report results against your measures.</p></div></div></section>';
+          h += '<section class="rd-sec"><p class="eyebrow">YOUR ROADMAP</p><h2>Three moves to make next</h2><div class="rd-road" data-route>';
+          r.road.forEach(function (x, k) { h += '<div style="--i:' + k + '"><span class="rd-pin" aria-hidden="true">' + (k + 1) + '</span><span class="rd-rtag">' + rdEsc(x.name) + ' &middot; ' + x.s.toFixed(1) + '</span><h3>' + rdEsc(RD_MOVES[x.i].t) + '</h3><p>' + rdEsc(RD_MOVES[x.i].d) + '</p></div>'; });
+          h += '</div></section>';
         } else {
           h += '<section class="rd-sec"><p class="eyebrow">YOUR ANSWERS</p><h2>What you told us</h2><div class="rd-tw"><table class="rd-tbl"><thead><tr><th scope="col">Area</th><th scope="col">Question</th><th scope="col">Your answer</th></tr></thead><tbody>';
           RD_FLAT.forEach(function (f, k) { var a = S.ans[k]; h += '<tr><th scope="row">' + rdEsc(RD_AREAS[f.area].name) + '</th><td>' + rdEsc(f.q.q) + '</td><td><span class="lvl">' + RD_LEVELS[a - 1] + '</span>' + rdEsc(f.q.a[a - 1]) + '</td></tr>'; });
