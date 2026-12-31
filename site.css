@@ -376,11 +376,17 @@ input:focus,textarea:focus{outline:2px solid #249edc;outline-offset:2px}
 .theme-toggle{width:44px;height:44px;border-radius:9999px;border:1px solid #cccccc;background:#ffffff;color:#000000;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;transition:background-color .2s,border-color .2s,color .2s}
 .theme-toggle:hover{border-color:#249edc;color:#249edc}
 .theme-toggle{position:relative;overflow:hidden}
-.theme-toggle svg{position:absolute;left:50%;top:50%;width:20px;height:20px;margin:-10px 0 0 -10px;display:block;transition:transform .55s cubic-bezier(.34,1.4,.5,1),opacity .35s ease}
-.theme-toggle .i-moon{opacity:1;transform:rotate(0) scale(1)}
-.theme-toggle .i-sun{opacity:0;transform:rotate(-120deg) scale(.3)}
-html[data-theme="dark"] .theme-toggle .i-moon{opacity:0;transform:rotate(120deg) scale(.3)}
-html[data-theme="dark"] .theme-toggle .i-sun{opacity:1;transform:rotate(0) scale(1)}
+.theme-toggle svg{position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;display:block;overflow:visible;transform:rotate(0deg);transition:transform .75s cubic-bezier(.5,0,.2,1)}
+.theme-toggle .tt-disc,.theme-toggle .tt-cut,.theme-toggle .tt-rays{transform-box:fill-box;transform-origin:center;transition:transform .75s cubic-bezier(.5,0,.2,1),opacity .45s ease}
+/* light mode shows the moon (click for dark): full disc with a cut-out circle, rays hidden */
+.theme-toggle .tt-disc{transform:scale(1)}
+.theme-toggle .tt-cut{transform:translate(5px,-4px)}
+.theme-toggle .tt-rays{opacity:0;transform:scale(.4)}
+/* dark mode shows the sun (click for light): smaller disc, cut-out slides away, rays grow in, whole icon spins */
+html[data-theme="dark"] .theme-toggle svg{transform:rotate(90deg)}
+html[data-theme="dark"] .theme-toggle .tt-disc{transform:scale(.625)}
+html[data-theme="dark"] .theme-toggle .tt-cut{transform:translate(20px,-20px)}
+html[data-theme="dark"] .theme-toggle .tt-rays{opacity:1;transform:scale(1)}
 .theme-toggle--m{display:none}
 @media (max-width:1023px){
   .theme-toggle--d{display:none}
