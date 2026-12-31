@@ -429,13 +429,13 @@
     var pins = road.querySelectorAll('.rd-pin'), pts = [];
     for (var i = 0; i < pins.length; i++) { var b = pins[i].getBoundingClientRect(); pts.push({ x: b.left - rr.left + b.width / 2, y: b.top - rr.top + b.height / 2 }); }
     if (pts.length < 2) return;
-    var xs = [], ys = [];
+    var xs = [], ys = [], amp = Math.min(150, W * 0.17);
     for (var s = 0; s < pts.length - 1; s++) {
-      var A = pts[s], B = pts[s + 1], dy = B.y - A.y, n = 70;
+      var A = pts[s], B = pts[s + 1], dy = B.y - A.y, n = 80, sgn = s % 2 ? -1 : 1;
       for (var k = (s ? 1 : 0); k <= n; k++) {
-        var t = k / n, y = A.y + dy * t + Math.sin(t * Math.PI * 2 * 3 + s) * (wide ? 8 : 5) * Math.sin(Math.PI * t);
-        var sweep = wide ? smooth((t - 0.5) / 0.42) : 0;
-        var x = A.x + (B.x - A.x) * sweep + Math.sin(t * Math.PI * 2 * 1.5 + s * 1.7) * (wide ? 17 : 12) * Math.sin(Math.PI * t);
+        var t = k / n, y = A.y + dy * t, x;
+        if (wide) x = A.x + (B.x - A.x) * t + sgn * amp * Math.sin(t * Math.PI * 2);            /* one full S per leg */
+        else { y += Math.sin(t * Math.PI * 2 * 3 + s) * 5 * Math.sin(Math.PI * t); x = A.x + (B.x - A.x) * t + Math.sin(t * Math.PI * 2 * 1.5 + s * 1.7) * 12 * Math.sin(Math.PI * t); }
         xs.push(x); ys.push(y);
       }
     }
