@@ -520,3 +520,25 @@ html[data-theme="dark"] .crew .lead .avatar,html[data-theme="dark"] .crew .check
 ::view-transition-old(root){z-index:0}
 ::view-transition-new(root){z-index:1;animation:tt-reveal .45s ease-in-out forwards}
 @keyframes tt-reveal{from{clip-path:circle(0% at var(--x,50%) var(--y,50%));opacity:.7}to{clip-path:circle(150% at var(--x,50%) var(--y,50%));opacity:1}}
+
+/* ---------- Roadmap route (readiness results) ----------
+   Pins 1, 2, 3 sit on a route. --p (0..1, set by site.js from scroll) fills each segment in turn. */
+.rd-road{position:relative}
+.rd-road>div{position:relative;border-top:0;padding-top:64px;--seg:clamp(0, calc(var(--p, 0) * 2 - var(--i, 0)), 1)}
+.rd-pin{position:absolute;left:0;top:0;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:Figtree,sans-serif;font-weight:900;font-size:17px;color:#6b7686;background:#ffffff;border:2px solid #cfd8e0;z-index:2;transition:background-color .35s ease,border-color .35s ease,color .35s ease,transform .5s cubic-bezier(.34,1.5,.5,1),box-shadow .6s ease}
+.rd-pin.on{background:#249edc;border-color:#249edc;color:#ffffff;transform:scale(1.12);box-shadow:0 0 0 6px rgba(36,158,220,.18)}
+.rd-seg{position:absolute;left:40px;top:19px;width:calc(100% + 36px - 40px);height:3px;background:repeating-linear-gradient(90deg,#cfd8e0 0 8px,transparent 8px 14px);z-index:1}
+.rd-seg::after{content:"";position:absolute;inset:0;background:#249edc;border-radius:2px;transform-origin:left center;transform:scaleX(var(--seg,0))}
+.rd-road h3{font-size:18px}
+@media (max-width:700px){
+  .rd-road{flex-direction:column;gap:0}
+  .rd-road>div{padding:0 0 40px 64px;min-height:80px}
+  .rd-road>div:last-child{padding-bottom:0}
+  .rd-seg{left:19px;top:40px;width:3px;height:calc(100% - 40px);background:repeating-linear-gradient(180deg,#cfd8e0 0 8px,transparent 8px 14px)}
+  .rd-seg::after{transform-origin:center top;transform:scaleY(var(--seg,0))}
+}
+@media (prefers-reduced-motion:reduce){.rd-pin,.rd-seg::after{transition:none}}
+html[data-theme="dark"] .rd-pin{background:#12283a;border-color:#4a6577;color:#a8b7c3}
+html[data-theme="dark"] .rd-pin.on{background:#249edc;border-color:#249edc;color:#ffffff}
+html[data-theme="dark"] .rd-seg{background:repeating-linear-gradient(90deg,#3a5568 0 8px,transparent 8px 14px)}
+@media (max-width:700px){html[data-theme="dark"] .rd-seg{background:repeating-linear-gradient(180deg,#3a5568 0 8px,transparent 8px 14px)}}

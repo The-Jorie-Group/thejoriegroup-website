@@ -319,7 +319,7 @@
             h += '</ul></div></div>';
           });
           h += '</div></section>';
-          h += '<section class="rd-sec"><p class="eyebrow">A SUGGESTED ROADMAP</p><h2>90 days, 6 months, 12 months</h2><div class="rd-road"><div><h3>First 90 days</h3><p>The first steps for your two lowest areas, plus one pilot with a measure and a person reviewing the output.</p></div><div><h3>By 6 months</h3><p>Expand the pilot, connect the data it needs, and train the wider team.</p></div><div><h3>By 12 months</h3><p>Scale what worked, review vendors, and report results against your measures.</p></div></div></section>';
+          h += '<section class="rd-sec"><p class="eyebrow">A SUGGESTED ROADMAP</p><h2>90 days, 6 months, 12 months</h2><div class="rd-road" data-route><div style="--i:0"><span class="rd-pin" aria-hidden="true">1</span><i class="rd-seg" aria-hidden="true"></i><h3>First 90 days</h3><p>The first steps for your two lowest areas, plus one pilot with a measure and a person reviewing the output.</p></div><div style="--i:1"><span class="rd-pin" aria-hidden="true">2</span><i class="rd-seg" aria-hidden="true"></i><h3>By 6 months</h3><p>Expand the pilot, connect the data it needs, and train the wider team.</p></div><div style="--i:2"><span class="rd-pin" aria-hidden="true">3</span><h3>By 12 months</h3><p>Scale what worked, review vendors, and report results against your measures.</p></div></div></section>';
         } else {
           h += '<section class="rd-sec"><p class="eyebrow">YOUR ANSWERS</p><h2>What you told us</h2><div class="rd-tw"><table class="rd-tbl"><thead><tr><th scope="col">Area</th><th scope="col">Question</th><th scope="col">Your answer</th></tr></thead><tbody>';
           RD_FLAT.forEach(function (f, k) { var a = S.ans[k]; h += '<tr><th scope="row">' + rdEsc(RD_AREAS[f.area].name) + '</th><td>' + rdEsc(f.q.q) + '</td><td><span class="lvl">' + RD_LEVELS[a - 1] + '</span>' + rdEsc(f.q.a[a - 1]) + '</td></tr>'; });
@@ -412,4 +412,31 @@
     entries.forEach(function (en) { if (en.isIntersecting) { io.unobserve(en.target); run(en.target); } });
   }, { threshold: 0.6 });
   els.forEach(function (el) { fmt(el, 0); io.observe(el); });
+})();
+
+
+/* Roadmap route: the line draws from pin 1 to 2 to 3 as the roadmap scrolls into view. */
+(function () {
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var ticking = false;
+  function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+  function update() {
+    ticking = false;
+    var road = document.querySelector('.rd-road[data-route]'); if (!road) return;
+    var vh = window.innerHeight, r = road.getBoundingClientRect(), wide = window.innerWidth > 700;
+    var atEnd = window.pageYOffset + vh >= document.documentElement.scrollHeight - 4;
+    var p = reduce || atEnd ? 1 : clamp((vh * 0.85 - r.top) / (r.height + (wide ? vh * 0.2 : 0)));
+    road.style.setProperty('--p', p.toFixed(4));
+    var pins = road.querySelectorAll('.rd-pin');
+    for (var i = 0; i < pins.length; i++) {
+      var on = reduce || (i === 0 ? p > 0.02 : p * 2 >= i);
+      if (pins[i].classList.contains('on') !== on) pins[i].classList.toggle('on', on);
+    }
+  }
+  function req() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+  window.addEventListener('scroll', req, { passive: true });
+  window.addEventListener('resize', req);
+  var host = document.querySelector('.rdy');
+  if (host && window.MutationObserver) new MutationObserver(req).observe(host, { childList: true, subtree: true });
+  update();
 })();
