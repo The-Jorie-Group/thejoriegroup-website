@@ -429,18 +429,21 @@
     var pins = road.querySelectorAll('.rd-pin'), pts = [];
     for (var i = 0; i < pins.length; i++) { var b = pins[i].getBoundingClientRect(); pts.push({ x: b.left - rr.left + b.width / 2, y: b.top - rr.top + b.height / 2 }); }
     if (pts.length < 2) return;
-    var xs = [], ys = [], amp = Math.min(150, W * 0.17);
+    var xs = [], ys = [], pinLen = [0], runLen = 0;
     for (var s = 0; s < pts.length - 1; s++) {
-      var A = pts[s], B = pts[s + 1], dy = B.y - A.y, n = 80, sgn = s % 2 ? -1 : 1;
+      var A = pts[s], B = pts[s + 1], dy = B.y - A.y, n = 90;
       for (var k = (s ? 1 : 0); k <= n; k++) {
-        var t = k / n, y = A.y + dy * t, x;
-        if (wide) x = A.x + (B.x - A.x) * t + sgn * amp * Math.sin(t * Math.PI * 2);            /* one full S per leg */
-        else { y += Math.sin(t * Math.PI * 2 * 3 + s) * 5 * Math.sin(Math.PI * t); x = A.x + (B.x - A.x) * t + Math.sin(t * Math.PI * 2 * 1.5 + s * 1.7) * 12 * Math.sin(Math.PI * t); }
+        var t = k / n, x, y;
+        if (wide) { var th = t * Math.PI / 2; x = A.x + (B.x - A.x) * Math.sin(th); y = A.y + dy * (1 - Math.cos(th)); }   /* quarter-ellipse arc: leaves sideways, arrives going down */
+        else { y = A.y + dy * t + Math.sin(t * Math.PI * 2 * 3 + s) * 5 * Math.sin(Math.PI * t); x = A.x + (B.x - A.x) * t + Math.sin(t * Math.PI * 2 * 1.5 + s * 1.7) * 12 * Math.sin(Math.PI * t); }
         xs.push(x); ys.push(y);
       }
     }
     var d = 'M' + xs[0].toFixed(1) + ' ' + ys[0].toFixed(1), lens = [0], len = 0;
     for (var j = 1; j < xs.length; j++) { d += 'L' + xs[j].toFixed(1) + ' ' + ys[j].toFixed(1); len += Math.sqrt(Math.pow(xs[j] - xs[j - 1], 2) + Math.pow(ys[j] - ys[j - 1], 2)); lens.push(len); }
+    for (var q = 0; q < pts.length; q++) pinLen.push(0); pinLen = [];
+    var per = (xs.length - 1) / (pts.length - 1);
+    for (var q2 = 0; q2 < pts.length; q2++) pinLen.push(lens[Math.round(q2 * per)]);
     var svg = el('svg', { 'class': 'rd-mapsvg', width: W, height: H, viewBox: '0 0 ' + W + ' ' + H, 'aria-hidden': 'true' });
     var defs = el('defs', {}), mask = el('mask', { id: 'rdmask', maskUnits: 'userSpaceOnUse', x: 0, y: 0, width: W, height: H });
     var reveal = el('path', { 'class': 'rd-reveal', d: d, fill: 'none', stroke: '#fff', 'stroke-width': 16, 'stroke-linecap': 'butt', 'stroke-linejoin': 'round', 'stroke-dasharray': len + ' ' + (len + 10), 'stroke-dashoffset': len });
@@ -449,7 +452,7 @@
     var g = el('g', { mask: 'url(#rdmask)' }); g.appendChild(el('path', { 'class': 'rd-trail-on', d: d, fill: 'none' })); svg.appendChild(g);
     var dot = el('circle', { 'class': 'rd-dot', r: 7, cx: xs[0], cy: ys[0] }); svg.appendChild(dot);
     road.insertBefore(svg, road.firstChild);
-    road._map = { xs: xs, ys: ys, lens: lens, len: len, reveal: reveal, dot: dot, pts: pts, h: H, w: W };
+    road._map = { xs: xs, ys: ys, lens: lens, len: len, pinLen: pinLen, reveal: reveal, dot: dot, pts: pts, h: H, w: W };
   }
   function lenAtY(m, y) {
     if (y <= m.ys[0]) return 0; if (y >= m.ys[m.ys.length - 1]) return m.len;
@@ -464,7 +467,8 @@
     var vh = window.innerHeight, rr = road.getBoundingClientRect();
     var atEnd = window.pageYOffset + vh >= document.documentElement.scrollHeight - 4;
     var lineY = vh * 0.72 - rr.top, reveal;
-    if (reduce || atEnd) reveal = m.len; else reveal = lenAtY(m, lineY);
+    var span = (m.pts[m.pts.length - 1].y - m.pts[0].y) || 1;
+    if (reduce || atEnd) reveal = m.len; else reveal = clamp((lineY - m.pts[0].y) / span) * m.len;
     m.reveal.setAttribute('stroke-dashoffset', (m.len - reveal).toFixed(1));
     var cy = lineY, show = !reduce && reveal > 1 && reveal < m.len - 1;
     var pos = lenAtY; // keep the leading dot on the trail
@@ -474,7 +478,7 @@
     m.dot.style.opacity = show ? 1 : 0;
     var pins = road.querySelectorAll('.rd-pin');
     for (var i = 0; i < pins.length; i++) {
-      var at = lenAtY(m, m.pts[i].y), on = reduce || reveal >= at - 2 && (i > 0 || lineY >= m.pts[0].y - 30);
+      var at = m.pinLen[i], on = reduce || reveal >= at - 2 && (i > 0 || lineY >= m.pts[0].y - 30);
       if (pins[i].classList.contains('on') !== !!on) pins[i].classList.toggle('on', !!on);
     }
   }
