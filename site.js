@@ -382,7 +382,13 @@
     var b = e.target.closest ? e.target.closest('[data-theme-toggle]') : null; if (!b) return;
     var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
     try { localStorage.setItem(KEY, next); } catch (err) { }
-    apply(next);
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!document.startViewTransition || reduce) { apply(next); return; }
+    var x = e.clientX, y = e.clientY;
+    if (!x && !y) { var r = b.getBoundingClientRect(); x = r.left + r.width / 2; y = r.top + r.height / 2; }
+    root.style.setProperty('--x', (x / window.innerWidth * 100) + '%');
+    root.style.setProperty('--y', (y / window.innerHeight * 100) + '%');
+    document.startViewTransition(function () { apply(next); });
   });
 })();
 

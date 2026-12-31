@@ -374,22 +374,11 @@ input:focus,textarea:focus{outline:2px solid #249edc;outline-offset:2px}
    the moon/sun button. Pages use many inline styles, so the overrides below match
    those colors by attribute and use !important.                                   */
 .theme-toggle{width:44px;height:44px;border-radius:9999px;border:1px solid #cccccc;background:#ffffff;color:#000000;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;transition:background-color .2s,border-color .2s,color .2s}
-.theme-toggle{color:#249edc}
-.theme-toggle:hover{border-color:#249edc}
-.theme-toggle{position:relative;overflow:hidden}
-.theme-toggle svg{position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;display:block;overflow:visible;transform:rotate(0deg);transition:transform .75s cubic-bezier(.5,0,.2,1)}
-.theme-toggle .tt-disc,.theme-toggle .tt-cut,.theme-toggle .tt-hole,.theme-toggle .tt-rays{transform-box:fill-box;transform-origin:center;transition:transform .75s cubic-bezier(.5,0,.2,1),opacity .45s ease}
-/* light mode shows the moon (click for dark): full disc with a cut-out circle, rays hidden */
-.theme-toggle .tt-disc{transform:scale(1)}
-.theme-toggle .tt-hole{transform:scale(0)}
-.theme-toggle .tt-cut{transform:translate(5px,-4px)}
-.theme-toggle .tt-rays{opacity:0;transform:scale(.4)}
-/* dark mode shows the sun (click for light): smaller disc, cut-out slides away, rays grow in, whole icon spins */
-html[data-theme="dark"] .theme-toggle svg{transform:rotate(90deg)}
-html[data-theme="dark"] .theme-toggle .tt-disc{transform:scale(.625)}
-html[data-theme="dark"] .theme-toggle .tt-hole{transform:scale(1)}
-html[data-theme="dark"] .theme-toggle .tt-cut{transform:translate(20px,-20px)}
-html[data-theme="dark"] .theme-toggle .tt-rays{opacity:1;transform:scale(1)}
+.theme-toggle:hover{border-color:#249edc;color:#249edc}
+.theme-toggle svg{width:20px;height:20px;display:block}
+.theme-toggle .i-moon{display:none}
+html[data-theme="dark"] .theme-toggle .i-moon{display:block}
+html[data-theme="dark"] .theme-toggle .i-sun{display:none}
 .theme-toggle--m{display:none}
 @media (max-width:1023px){
   .theme-toggle--d{display:none}
@@ -453,8 +442,8 @@ html[data-theme="dark"] .nav-links a:hover,html[data-theme="dark"] .nav-links a[
 html[data-theme="dark"] .nav-links .btn,html[data-theme="dark"] .nav-links .btn:hover,html[data-theme="dark"] .nav-links .btn[aria-current="page"]{color:#ffffff}
 html[data-theme="dark"] .nav-toggle{background:#12283a;border-color:#25404f}
 html[data-theme="dark"] .nav-toggle svg{stroke:#eef3f7}
-html[data-theme="dark"] .theme-toggle{background:#12283a;border-color:#25404f;color:#249edc}
-html[data-theme="dark"] .theme-toggle:hover{border-color:#249edc}
+html[data-theme="dark"] .theme-toggle{background:#12283a;border-color:#25404f;color:#eef3f7}
+html[data-theme="dark"] .theme-toggle:hover{border-color:#249edc;color:#249edc}
 html[data-theme="dark"] a{color:#7cc8ee}
 html[data-theme="dark"] .btn-primary,html[data-theme="dark"] .btn-primary:hover{color:#ffffff}
 html[data-theme="dark"] .btn-ghost,html[data-theme="dark"] .btn-ghost:hover{background:transparent}
@@ -525,3 +514,9 @@ html[data-theme="dark"] .card[style*="background: #11567f"] p,html[data-theme="d
 html[data-theme="dark"] .crew .lead b,html[data-theme="dark"] .crew .lead .role,html[data-theme="dark"] .crew .lead .blurb,html[data-theme="dark"] .crew .lead .reports,html[data-theme="dark"] .crew .check b,html[data-theme="dark"] .crew .check .role{color:#ffffff}
 html[data-theme="dark"] [style*="background: #11567f"] p,html[data-theme="dark"] [style*="background: #11567f"] li{color:#e6f4fb}
 html[data-theme="dark"] .crew .lead .avatar,html[data-theme="dark"] .crew .check .avatar{background:rgba(255,255,255,.2)}
+
+/* Theme switch: circular reveal that grows from the button (View Transitions API; falls back to an instant swap). */
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+::view-transition-old(root){z-index:0}
+::view-transition-new(root){z-index:1;animation:tt-reveal .45s ease-in-out forwards}
+@keyframes tt-reveal{from{clip-path:circle(0% at var(--x,50%) var(--y,50%));opacity:.7}to{clip-path:circle(150% at var(--x,50%) var(--y,50%));opacity:1}}
