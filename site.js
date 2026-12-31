@@ -271,7 +271,7 @@
       { t: 'Measure the results', d: 'Track time saved, cost and quality for each AI use, and report the numbers to leadership every quarter.' },
       { t: 'Review tools and risks', d: 'Revisit your vendors, costs and AI policy every quarter so they keep up with how fast the tools change.' }
     ];
-    /* For areas that are already strong (3.5 and up): how to keep going further. Same index order as RD_MOVES (the RD_AREAS order). */
+    /* For areas that are already strong (4.0 and up): how to keep going further. Same index order as RD_MOVES (the RD_AREAS order). */
     var RD_LEAD = [
       { t: 'Sharpen the AI direction', d: 'Review your AI goals every quarter, tie spending to measured results, and retire projects that are not paying off.' },
       { t: 'Keep your guardrails current', d: 'Review your AI policy every quarter, check how it is used in practice, and update it as tools and rules change.' },
@@ -286,22 +286,22 @@
       RD_FLAT.forEach(function (f, k) { if (f.area === ai && rdState.ans[k]) { sum += rdState.ans[k]; n++; } });
       return n ? sum / n : 0;
     }
-    function rdLabel(s) { return s < 2 ? 'f' : (s < 3.5 ? 'b' : 's'); }
+    function rdLabel(s) { return s < 2 ? 'f' : (s < 4 ? 'b' : 's'); }
     var RD_LABEL = { f: 'Focus now', b: 'Build next', s: 'Strong' };
     function rdLevel(avg) { var t = [1.8, 2.6, 3.4, 4.2], lv = 0; t.forEach(function (x) { if (avg >= x) lv++; }); return lv; }
     function rdResults() {
       var scores = RD_AREAS.map(function (a, i) { return { i: i, name: a.name, s: rdAreaScore(i) }; });
       var avg = scores.reduce(function (a, b) { return a + b.s; }, 0) / scores.length;
       var order = scores.slice().sort(function (a, b) { return a.s - b.s || a.i - b.i; });
-      var weak = order.filter(function (x) { return x.s < 3.5; });
-      /* Roadmap: every area below 5.0 gets a stop, in the order the work usually goes. Areas under 3.5 get a "fix" move; 3.5 to 4.99 get a "keep leading" move. */
+      var weak = order.filter(function (x) { return x.s < 4; });
+      /* Roadmap: every area below 5.0 gets a stop, in the order the work usually goes. Areas under 4.0 get a "fix" move; 4.0 to 4.99 get a "keep leading" move. */
       var notTop = scores.filter(function (x) { return x.s < 4.995; }).sort(function (a, b) { return RD_SEQ.indexOf(a.i) - RD_SEQ.indexOf(b.i); });
       var road = notTop.map(function (x) {
-        if (x.s < 3.5) return { tag: x.name + ' \u00b7 ' + x.s.toFixed(1), t: RD_MOVES[x.i].t, d: RD_MOVES[x.i].d, area: x.name };
+        if (x.s < 4) return { tag: x.name + ' \u00b7 ' + x.s.toFixed(1), t: RD_MOVES[x.i].t, d: RD_MOVES[x.i].d, area: x.name };
         return { tag: 'Keep leading \u00b7 ' + x.name + ' \u00b7 ' + x.s.toFixed(1), t: RD_LEAD[x.i].t, d: RD_LEAD[x.i].d, area: x.name };
       });
       RD_KEEP.slice(0, Math.max(0, 3 - road.length)).forEach(function (f) { road.push({ tag: 'Next level', t: f.t, d: f.d, area: 'Next level' }); });
-      return { scores: scores, avg: avg, level: rdLevel(avg), focus: (weak.length ? order.filter(function (x) { return x.s < 3.5; }).slice(0, 3) : order.slice(0, 2)), road: road, allStrong: notTop.length === 0, noWeak: weak.length === 0 };
+      return { scores: scores, avg: avg, level: rdLevel(avg), focus: (weak.length ? order.filter(function (x) { return x.s < 4; }).slice(0, 3) : order.slice(0, 2)), road: road, allStrong: notTop.length === 0, noWeak: weak.length === 0 };
     }
     function rdProgress() {
       return '<div class="rd-prog" role="progressbar" aria-label="Progress through the check" aria-valuemin="0" aria-valuemax="' + RD_FLAT.length + '" aria-valuenow="' + rdState.i + '"><i style="width:' + Math.round(rdState.i / RD_FLAT.length * 100) + '%"></i></div>';
@@ -345,7 +345,7 @@
             var lb = rdLabel(x.s);
             h += '<div class="rd-row"><span class="nm">' + rdEsc(x.name) + '</span><div class="br"><div class="band"><i></i><i></i><i></i></div><span class="mkr" style="left:calc(' + ((x.s - 1) / 4 * 100).toFixed(1) + '% - 2px)"></span></div><span class="sc">' + x.s.toFixed(1) + '</span><span class="st ' + lb + '">' + RD_LABEL[lb] + '</span></div>';
           });
-          h += '<div class="rd-legend"><span><i style="background:#d64545"></i>Focus now (under 2.0)</span><span><i style="background:#f0a93a"></i>Build next</span><span><i style="background:#2e9e5b"></i>Strong (3.5 and up)</span></div></section>';
+          h += '<div class="rd-legend"><span><i style="background:#d64545"></i>Focus now (under 2.0)</span><span><i style="background:#f0a93a"></i>Build next</span><span><i style="background:#2e9e5b"></i>Strong (4.0 and up)</span></div></section>';
           h += '<section class="rd-sec"><p class="eyebrow">YOUR LOWEST AREAS</p><h2>Where to focus</h2><div class="rd-focus">';
           r.focus.forEach(function (x) {
             var lb = rdLabel(x.s), g = RD_AREAS[x.i].g[lb === 'f' ? 'focus' : (lb === 'b' ? 'build' : 'strong')];
@@ -488,14 +488,13 @@
     var per = (xs.length - 1) / (pts.length - 1);
     for (var q2 = 0; q2 < pts.length; q2++) pinLen.push(lens[Math.round(q2 * per)]);
     var svg = el('svg', { 'class': 'rd-mapsvg', width: W, height: H, viewBox: '0 0 ' + W + ' ' + H, 'aria-hidden': 'true' });
-    var defs = el('defs', {}), mask = el('mask', { id: 'rdmask', maskUnits: 'userSpaceOnUse', x: 0, y: 0, width: W, height: H });
-    var reveal = el('path', { 'class': 'rd-reveal', d: d, fill: 'none', stroke: '#fff', 'stroke-width': 16, 'stroke-linecap': 'butt', 'stroke-linejoin': 'round', 'stroke-dasharray': len + ' ' + (len + 10), 'stroke-dashoffset': len });
-    mask.appendChild(reveal); defs.appendChild(mask); svg.appendChild(defs);
     svg.appendChild(el('path', { 'class': 'rd-trail-base', d: d, fill: 'none' }));
-    var g = el('g', { mask: 'url(#rdmask)' }); g.appendChild(el('path', { 'class': 'rd-trail-on', d: d, fill: 'none' })); svg.appendChild(g);
+    /* The lit trail is its own path whose points are cut off at the scroll position (no SVG mask, which some browsers ignore). */
+    var onPath = el('path', { 'class': 'rd-trail-on', d: 'M' + xs[0].toFixed(1) + ' ' + ys[0].toFixed(1), fill: 'none' }); svg.appendChild(onPath);
+    var pieces = []; for (var pj = 0; pj < xs.length; pj++) pieces.push('L' + xs[pj].toFixed(1) + ' ' + ys[pj].toFixed(1));
     var dot = el('circle', { 'class': 'rd-dot', r: 7, cx: xs[0], cy: ys[0] }); svg.appendChild(dot);
     road.insertBefore(svg, road.firstChild);
-    road._map = { xs: xs, ys: ys, lens: lens, len: len, pinLen: pinLen, reveal: reveal, dot: dot, pts: pts, h: H, w: W };
+    road._map = { xs: xs, ys: ys, lens: lens, len: len, pinLen: pinLen, onPath: onPath, pieces: pieces, dot: dot, pts: pts, h: H, w: W };
   }
   function lenAtY(m, y) {
     if (y <= m.ys[0]) return 0; if (y >= m.ys[m.ys.length - 1]) return m.len;
@@ -511,13 +510,14 @@
     var atEnd = window.pageYOffset + vh >= document.documentElement.scrollHeight - 4;
     var lineY = vh * 0.72 - rr.top, reveal;
     var span = (m.pts[m.pts.length - 1].y - m.pts[0].y) || 1;
-    if (reduce || atEnd) reveal = m.len; else reveal = clamp((lineY - m.pts[0].y) / span) * m.len;
-    m.reveal.setAttribute('stroke-dashoffset', (m.len - reveal).toFixed(1));
+    if (reduce || atEnd) reveal = m.len; else reveal = lenAtY(m, lineY);
     var cy = lineY, show = !reduce && reveal > 1 && reveal < m.len - 1;
     var pos = lenAtY; // keep the leading dot on the trail
     var lo = 0, hi = m.lens.length - 1; while (hi - lo > 1) { var mid = (lo + hi) >> 1; if (m.lens[mid] <= reveal) lo = mid; else hi = mid; }
     var f = (reveal - m.lens[lo]) / ((m.lens[hi] - m.lens[lo]) || 1);
-    m.dot.setAttribute('cx', (m.xs[lo] + (m.xs[hi] - m.xs[lo]) * f).toFixed(1)); m.dot.setAttribute('cy', (m.ys[lo] + (m.ys[hi] - m.ys[lo]) * f).toFixed(1));
+    var ex = m.xs[lo] + (m.xs[hi] - m.xs[lo]) * f, ey = m.ys[lo] + (m.ys[hi] - m.ys[lo]) * f;
+    m.dot.setAttribute('cx', ex.toFixed(1)); m.dot.setAttribute('cy', ey.toFixed(1));
+    if (m.shown !== reveal) { m.shown = reveal; m.onPath.setAttribute('d', reveal <= 0 ? 'M' + m.xs[0].toFixed(1) + ' ' + m.ys[0].toFixed(1) : 'M' + m.xs[0].toFixed(1) + ' ' + m.ys[0].toFixed(1) + m.pieces.slice(1, lo + 1).join('') + 'L' + ex.toFixed(1) + ' ' + ey.toFixed(1)); }
     m.dot.style.opacity = show ? 1 : 0;
     var pins = road.querySelectorAll('.rd-pin');
     for (var i = 0; i < pins.length; i++) {
