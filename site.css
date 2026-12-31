@@ -374,17 +374,20 @@ input:focus,textarea:focus{outline:2px solid #249edc;outline-offset:2px}
    the moon/sun button. Pages use many inline styles, so the overrides below match
    those colors by attribute and use !important.                                   */
 .theme-toggle{width:44px;height:44px;border-radius:9999px;border:1px solid #cccccc;background:#ffffff;color:#000000;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;transition:background-color .2s,border-color .2s,color .2s}
-.theme-toggle:hover{border-color:#249edc;color:#249edc}
+.theme-toggle{color:#249edc}
+.theme-toggle:hover{border-color:#249edc}
 .theme-toggle{position:relative;overflow:hidden}
 .theme-toggle svg{position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;display:block;overflow:visible;transform:rotate(0deg);transition:transform .75s cubic-bezier(.5,0,.2,1)}
-.theme-toggle .tt-disc,.theme-toggle .tt-cut,.theme-toggle .tt-rays{transform-box:fill-box;transform-origin:center;transition:transform .75s cubic-bezier(.5,0,.2,1),opacity .45s ease}
+.theme-toggle .tt-disc,.theme-toggle .tt-cut,.theme-toggle .tt-hole,.theme-toggle .tt-rays{transform-box:fill-box;transform-origin:center;transition:transform .75s cubic-bezier(.5,0,.2,1),opacity .45s ease}
 /* light mode shows the moon (click for dark): full disc with a cut-out circle, rays hidden */
 .theme-toggle .tt-disc{transform:scale(1)}
+.theme-toggle .tt-hole{transform:scale(0)}
 .theme-toggle .tt-cut{transform:translate(5px,-4px)}
 .theme-toggle .tt-rays{opacity:0;transform:scale(.4)}
 /* dark mode shows the sun (click for light): smaller disc, cut-out slides away, rays grow in, whole icon spins */
 html[data-theme="dark"] .theme-toggle svg{transform:rotate(90deg)}
 html[data-theme="dark"] .theme-toggle .tt-disc{transform:scale(.625)}
+html[data-theme="dark"] .theme-toggle .tt-hole{transform:scale(1)}
 html[data-theme="dark"] .theme-toggle .tt-cut{transform:translate(20px,-20px)}
 html[data-theme="dark"] .theme-toggle .tt-rays{opacity:1;transform:scale(1)}
 .theme-toggle--m{display:none}
@@ -450,8 +453,8 @@ html[data-theme="dark"] .nav-links a:hover,html[data-theme="dark"] .nav-links a[
 html[data-theme="dark"] .nav-links .btn,html[data-theme="dark"] .nav-links .btn:hover,html[data-theme="dark"] .nav-links .btn[aria-current="page"]{color:#ffffff}
 html[data-theme="dark"] .nav-toggle{background:#12283a;border-color:#25404f}
 html[data-theme="dark"] .nav-toggle svg{stroke:#eef3f7}
-html[data-theme="dark"] .theme-toggle{background:#12283a;border-color:#25404f;color:#eef3f7}
-html[data-theme="dark"] .theme-toggle:hover{border-color:#249edc;color:#249edc}
+html[data-theme="dark"] .theme-toggle{background:#12283a;border-color:#25404f;color:#249edc}
+html[data-theme="dark"] .theme-toggle:hover{border-color:#249edc}
 html[data-theme="dark"] a{color:#7cc8ee}
 html[data-theme="dark"] .btn-primary,html[data-theme="dark"] .btn-primary:hover{color:#ffffff}
 html[data-theme="dark"] .btn-ghost,html[data-theme="dark"] .btn-ghost:hover{background:transparent}
