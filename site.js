@@ -42,10 +42,31 @@
   // Scroll reveals
   var els = document.querySelectorAll('.reveal, .bar, .bounce');
   if ('IntersectionObserver' in window && !reduce) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); }
+    // Two blocks side by side (text and card, for example) slide in from opposite sides instead of both rising.
+    if (window.innerWidth >= 900) {
+      var parents = [];
+      Array.prototype.forEach.call(els, function (el) {
+        var p = el.parentNode; if (parents.indexOf(p) > -1) return; parents.push(p);
+        var kids = Array.prototype.filter.call(p.children, function (c) { return c.classList.contains('reveal'); });
+        if (kids.length !== 2) return;
+        var a = kids[0].getBoundingClientRect(), b = kids[1].getBoundingClientRect();
+        if (Math.abs(a.top - b.top) < 24 && b.left - a.left > 200) { kids[0].classList.add('from-l'); kids[1].classList.add('from-r'); }
       });
+    }
+    var io = new IntersectionObserver(function (entries) {
+      // Items that appear together in one row (a card grid) enter one after another, about 90ms apart.
+      var inView = entries.filter(function (e) { return e.isIntersecting; }), rows = {};
+      inView.forEach(function (e) {
+        var key = Math.round(e.boundingClientRect.top / 16);
+        (rows[key] = rows[key] || []).push(e.target);
+      });
+      Object.keys(rows).forEach(function (k) {
+        var list = rows[k];
+        if (list.length < 2) return;
+        list.sort(function (x, y) { return x.getBoundingClientRect().left - y.getBoundingClientRect().left; });
+        list.forEach(function (t, i) { t.style.setProperty('--rd', (Math.min(i, 5) * 0.09).toFixed(2) + 's'); });
+      });
+      inView.forEach(function (e) { e.target.classList.add('on'); io.unobserve(e.target); });
     }, { rootMargin: '0px 0px -12% 0px', threshold: 0.08 });
     els.forEach(function (el) { io.observe(el); });
   } else {
