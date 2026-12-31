@@ -283,7 +283,7 @@
       var scores = RD_AREAS.map(function (a, i) { return { i: i, name: a.name, s: rdAreaScore(i) }; });
       var avg = scores.reduce(function (a, b) { return a + b.s; }, 0) / scores.length;
       var order = scores.slice().sort(function (a, b) { return a.s - b.s || a.i - b.i; });
-      var weak = order.filter(function (x) { return x.s < 3.5; }).slice(0, 3).sort(function (a, b) { return RD_SEQ.indexOf(a.i) - RD_SEQ.indexOf(b.i); });
+      var weak = order.filter(function (x) { return x.s < 3.5; }).sort(function (a, b) { return RD_SEQ.indexOf(a.i) - RD_SEQ.indexOf(b.i); });
       var road = weak.map(function (x) { return { tag: x.name + ' \u00b7 ' + x.s.toFixed(1), t: RD_MOVES[x.i].t, d: RD_MOVES[x.i].d, area: x.name }; });
       RD_KEEP.slice(0, 3 - road.length).forEach(function (f) { road.push({ tag: 'Next level', t: f.t, d: f.d, area: 'Next level' }); });
       return { scores: scores, avg: avg, level: rdLevel(avg), focus: (weak.length ? order.filter(function (x) { return x.s < 3.5; }).slice(0, 3) : order.slice(0, 2)), road: road, allStrong: weak.length === 0 };
@@ -339,7 +339,7 @@
             h += '</ul></div></div>';
           });
           h += '</div></section>';
-          h += '<section class="rd-sec"><p class="eyebrow">YOUR ROADMAP</p><h2>' + (r.allStrong ? 'Strong across the board. Keep pulling ahead.' : 'Three moves to make next') + '</h2><div class="rd-road" data-route>';
+          h += '<section class="rd-sec"><p class="eyebrow">YOUR ROADMAP</p><h2>' + (r.allStrong ? 'Strong across the board. Keep pulling ahead.' : ['', 'One move', 'Two moves', 'Three moves', 'Four moves', 'Five moves', 'Six moves', 'Seven moves'][r.road.length] + ' to make next') + '</h2><div class="rd-road" data-route style="--n:' + r.road.length + '">';
           r.road.forEach(function (x, k) { h += '<div style="--i:' + k + '"><span class="rd-pin" aria-hidden="true">' + (k + 1) + '</span><span class="rd-rtag">' + rdEsc(x.tag) + '</span><h3>' + rdEsc(x.t) + '</h3><p>' + rdEsc(x.d) + '</p></div>'; });
           h += '</div></section>';
         } else {
