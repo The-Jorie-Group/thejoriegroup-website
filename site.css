@@ -162,7 +162,7 @@ input:focus,textarea:focus{outline:2px solid #249edc;outline-offset:2px}
 /* ---------- Services chapters ---------- */
 .facts{display:grid;grid-template-columns:repeat(3,1fr);margin-top:32px;border:1px solid #e5e5e5;border-radius:12px;background:#ffffff;overflow:hidden}
 .facts>div{padding:22px 26px;border-left:1px solid #e5e5e5;display:flex;flex-direction:column;gap:8px}
-.facts>div:first-child{border-left:0}
+.facts>div:nth-of-type(1){border-left:0}
 .facts p{font-size:15px;line-height:23px;color:#535862;margin:0}
 .facts .fl{font-family:Figtree,sans-serif;font-weight:800;font-size:12px;letter-spacing:.08em;color:#249edc}
 .facts.dark{background:rgba(255,255,255,.06);border-color:rgba(196,232,248,.28)}
@@ -181,7 +181,7 @@ input:focus,textarea:focus{outline:2px solid #249edc;outline-offset:2px}
 @media (max-width:820px){
   .facts{grid-template-columns:1fr}
   .facts>div{border-left:0;border-top:1px solid #e5e5e5}
-  .facts>div:first-child{border-top:0}
+  .facts>div:nth-of-type(1){border-top:0}
   .facts.dark>div{border-color:rgba(196,232,248,.28)}
 }
 
@@ -625,4 +625,20 @@ html[data-theme="dark"] .rd-rtag{color:#7cc8ee}
 @media (max-width:700px){
   .rd-road[data-route]>div:nth-of-type(n){min-height:170px}
   .rd-road[data-route]>div:last-child{min-height:110px}
+}
+
+/* Smooth S curve: the trail now passes each middle pin going straight down, so text sits beside the pin, clear of the curve.
+   First stop sits above its pin (the trail leaves sideways); last stop sits below its pin (the trail arrives sideways). */
+@media (min-width:701px){
+  .rd-road[data-route]{height:calc((var(--n,3) - 1) * 312px + 230px)}
+  .rd-road[data-route]>div:nth-of-type(n){top:calc(var(--i,0) * 312px);transform:translateY(-50%)}
+  .rd-road[data-route]>div:nth-of-type(odd){padding:0 92px 0 0}
+  .rd-road[data-route]>div:nth-of-type(even){padding:0 0 0 92px}
+  .rd-road[data-route]>div:nth-of-type(n) .rd-pin{top:calc(50% - 22px)}
+  .rd-road[data-route]>div:nth-of-type(1){top:calc(var(--i,0) * 312px - 14px);transform:translateY(-100%);padding-right:68px}
+  .rd-road[data-route]>div:nth-of-type(1) .rd-pin{top:calc(100% - 8px)}
+  .rd-road[data-route]>div:last-child:not(:nth-of-type(1)){top:calc(var(--i,0) * 312px + 40px);transform:none}
+  .rd-road[data-route]>div:last-child:not(:nth-of-type(1)) .rd-pin{top:-62px}
+  .rd-road[data-route]>div:last-child:not(:nth-of-type(1)):nth-of-type(odd){padding-right:68px}
+  .rd-road[data-route]>div:last-child:not(:nth-of-type(1)):nth-of-type(even){padding-left:68px}
 }

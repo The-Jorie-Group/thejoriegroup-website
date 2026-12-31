@@ -471,7 +471,13 @@
       var A = pts[s], B = pts[s + 1], dy = B.y - A.y, n = 90;
       for (var k = (s ? 1 : 0); k <= n; k++) {
         var t = k / n, x, y;
-        if (wide) { var th = t * Math.PI / 2; x = A.x + (B.x - A.x) * Math.sin(th); y = A.y + dy * (1 - Math.cos(th)); }   /* quarter-ellipse arc: leaves sideways, arrives going down */
+        if (wide) {   /* smooth cubic curve. First leg leaves pin 1 sideways; middle pins are passed going down so there is no corner; the last leg ends sideways. */
+          var first = s === 0, last = s === pts.length - 2, sx = B.x < A.x ? -1 : 1, adx = Math.abs(B.x - A.x), u = 1 - t, c1x, c1y, c2x, c2y;
+          if (first) { c1x = A.x + sx * adx * 0.62; c1y = A.y; } else { c1x = A.x; c1y = A.y + dy * 0.85; }
+          if (last) { c2x = B.x - sx * adx * 0.62; c2y = B.y; } else { c2x = B.x; c2y = B.y - dy * 0.85; }
+          x = u * u * u * A.x + 3 * u * u * t * c1x + 3 * u * t * t * c2x + t * t * t * B.x;
+          y = u * u * u * A.y + 3 * u * u * t * c1y + 3 * u * t * t * c2y + t * t * t * B.y;
+        }
         else { y = A.y + dy * t + Math.sin(t * Math.PI * 2 * 3 + s) * 5 * Math.sin(Math.PI * t); x = A.x + (B.x - A.x) * t + Math.sin(t * Math.PI * 2 * 1.5 + s * 1.7) * 12 * Math.sin(Math.PI * t); }
         xs.push(x); ys.push(y);
       }
