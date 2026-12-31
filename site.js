@@ -367,3 +367,45 @@
     rdRender();
   }
 })();
+
+/* Light/dark theme toggle. The initial theme is set in <head> (saved choice, else system setting). */
+(function () {
+  var root = document.documentElement, KEY = 'tjg-theme', mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  function saved() { try { var v = localStorage.getItem(KEY); return v === 'light' || v === 'dark' ? v : null; } catch (e) { return null; } }
+  function apply(t) {
+    root.setAttribute('data-theme', t);
+    var meta = document.querySelector('meta[name="theme-color"]'); if (meta) meta.setAttribute('content', t === 'dark' ? '#08151d' : '#042130');
+    var btns = document.querySelectorAll('[data-theme-toggle]');
+    for (var i = 0; i < btns.length; i++) btns[i].setAttribute('aria-label', t === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+  }
+  apply(root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('[data-theme-toggle]') : null; if (!b) return;
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem(KEY, next); } catch (err) { }
+    apply(next);
+  });
+  if (mq && mq.addEventListener) mq.addEventListener('change', function (ev) { if (!saved()) apply(ev.matches ? 'dark' : 'light'); });
+})();
+
+/* Hero stat count-up. Final values are in the markup (and in .sr-only text), so no-JS and reduced-motion users see them at once. */
+(function () {
+  var els = document.querySelectorAll('[data-count]'); if (!els.length) return;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function fmt(el, v) { el.textContent = Math.round(v).toLocaleString('en-US') + (el.getAttribute('data-suffix') || ''); }
+  function run(el) {
+    var target = Number(el.getAttribute('data-count')), dur = 1600, t0 = null;
+    function step(ts) {
+      if (t0 === null) t0 = ts;
+      var p = Math.min(1, (ts - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+      fmt(el, target * e);
+      if (p < 1) requestAnimationFrame(step); else fmt(el, target);
+    }
+    requestAnimationFrame(step);
+  }
+  if (reduce || !('IntersectionObserver' in window)) return;
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) { if (en.isIntersecting) { io.unobserve(en.target); run(en.target); } });
+  }, { threshold: 0.6 });
+  els.forEach(function (el) { fmt(el, 0); io.observe(el); });
+})();
