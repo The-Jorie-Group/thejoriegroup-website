@@ -162,7 +162,7 @@ input:focus,textarea:focus{outline:2px solid #249edc;outline-offset:2px}
 /* ---------- Services chapters ---------- */
 .facts{display:grid;grid-template-columns:repeat(3,1fr);margin-top:32px;border:1px solid #e5e5e5;border-radius:12px;background:#ffffff;overflow:hidden}
 .facts>div{padding:22px 26px;border-left:1px solid #e5e5e5;display:flex;flex-direction:column;gap:8px}
-.facts>div:first-child{border-left:0}
+.facts>div:nth-of-type(1){border-left:0}
 .facts p{font-size:15px;line-height:23px;color:#535862;margin:0}
 .facts .fl{font-family:Figtree,sans-serif;font-weight:800;font-size:12px;letter-spacing:.08em;color:#249edc}
 .facts.dark{background:rgba(255,255,255,.06);border-color:rgba(196,232,248,.28)}
@@ -181,7 +181,7 @@ input:focus,textarea:focus{outline:2px solid #249edc;outline-offset:2px}
 @media (max-width:820px){
   .facts{grid-template-columns:1fr}
   .facts>div{border-left:0;border-top:1px solid #e5e5e5}
-  .facts>div:first-child{border-top:0}
+  .facts>div:nth-of-type(1){border-top:0}
   .facts.dark>div{border-color:rgba(196,232,248,.28)}
 }
 
@@ -338,7 +338,7 @@ input:focus,textarea:focus{outline:2px solid #249edc;outline-offset:2px}
 .rd-row{display:flex;gap:18px;align-items:center;flex-wrap:wrap;padding:14px 0;border-bottom:1px solid #e5e5e5}
 .rd-row .nm{flex:1 1 230px;font-family:Figtree,sans-serif;font-weight:800;font-size:18px;color:#000}
 .rd-row .br{flex:2 1 300px;position:relative}
-.rd-row .band{display:flex;gap:3px;height:12px;border-radius:99px;overflow:hidden}.rd-row .band i{display:block}.rd-row .band i:nth-child(1){flex:1;background:#d64545}.rd-row .band i:nth-child(2){flex:1.5;background:#f0a93a}.rd-row .band i:nth-child(3){flex:1.5;background:#2e9e5b}
+.rd-row .band{display:flex;gap:3px;height:12px;border-radius:99px;overflow:hidden}.rd-row .band i{display:block}.rd-row .band i:nth-child(1){flex:1;background:#d64545}.rd-row .band i:nth-child(2){flex:2;background:#f0a93a}.rd-row .band i:nth-child(3){flex:1;background:#2e9e5b}
 .rd-row .mkr{position:absolute;top:-6px;width:4px;height:24px;background:#000;border-radius:2px;box-shadow:0 0 0 2px #fff}
 .rd-row .sc{width:56px;font-family:Figtree,sans-serif;font-weight:900;font-size:18px;text-align:right;color:#000}
 .rd-sec .st,.rd-focus .st{display:inline-block;width:110px;text-align:center;border-radius:999px;padding:4px 0;font-family:Figtree,sans-serif;font-weight:900;font-size:11px;letter-spacing:.5px;text-transform:uppercase}
@@ -625,4 +625,20 @@ html[data-theme="dark"] .rd-rtag{color:#7cc8ee}
 @media (max-width:700px){
   .rd-road[data-route]>div:nth-of-type(n){min-height:170px}
   .rd-road[data-route]>div:last-child{min-height:110px}
+}
+
+/* Smooth S curve: the trail now passes each middle pin going straight down, so text sits beside the pin, clear of the curve.
+   First stop sits above its pin (the trail leaves sideways); last stop sits below its pin (the trail arrives sideways). */
+@media (min-width:701px){
+  .rd-road[data-route]{height:calc((var(--n,3) - 1) * 312px + 230px)}
+  .rd-road[data-route]>div:nth-of-type(n){top:calc(var(--i,0) * 312px);transform:translateY(-50%)}
+  .rd-road[data-route]>div:nth-of-type(odd){padding:0 92px 0 0}
+  .rd-road[data-route]>div:nth-of-type(even){padding:0 0 0 92px}
+  .rd-road[data-route]>div:nth-of-type(n) .rd-pin{top:calc(50% - 22px)}
+  .rd-road[data-route]>div:nth-of-type(1){top:calc(var(--i,0) * 312px - 14px);transform:translateY(-100%);padding-right:68px}
+  .rd-road[data-route]>div:nth-of-type(1) .rd-pin{top:calc(100% - 8px)}
+  .rd-road[data-route]>div:last-child:not(:nth-of-type(1)){top:calc(var(--i,0) * 312px + 40px);transform:none}
+  .rd-road[data-route]>div:last-child:not(:nth-of-type(1)) .rd-pin{top:-62px}
+  .rd-road[data-route]>div:last-child:not(:nth-of-type(1)):nth-of-type(odd){padding-right:68px}
+  .rd-road[data-route]>div:last-child:not(:nth-of-type(1)):nth-of-type(even){padding-left:68px}
 }
