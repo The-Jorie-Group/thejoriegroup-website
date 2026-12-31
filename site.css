@@ -375,10 +375,12 @@ input:focus,textarea:focus{outline:2px solid #249edc;outline-offset:2px}
    those colors by attribute and use !important.                                   */
 .theme-toggle{width:44px;height:44px;border-radius:9999px;border:1px solid #cccccc;background:#ffffff;color:#000000;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;transition:background-color .2s,border-color .2s,color .2s}
 .theme-toggle:hover{border-color:#249edc;color:#249edc}
-.theme-toggle svg{width:20px;height:20px;display:block}
-.theme-toggle .i-sun{display:none}
-html[data-theme="dark"] .theme-toggle .i-sun{display:block}
-html[data-theme="dark"] .theme-toggle .i-moon{display:none}
+.theme-toggle{position:relative;overflow:hidden}
+.theme-toggle svg{position:absolute;left:50%;top:50%;width:20px;height:20px;margin:-10px 0 0 -10px;display:block;transition:transform .55s cubic-bezier(.34,1.4,.5,1),opacity .35s ease}
+.theme-toggle .i-moon{opacity:1;transform:rotate(0) scale(1)}
+.theme-toggle .i-sun{opacity:0;transform:rotate(-120deg) scale(.3)}
+html[data-theme="dark"] .theme-toggle .i-moon{opacity:0;transform:rotate(120deg) scale(.3)}
+html[data-theme="dark"] .theme-toggle .i-sun{opacity:1;transform:rotate(0) scale(1)}
 .theme-toggle--m{display:none}
 @media (max-width:1023px){
   .theme-toggle--d{display:none}
