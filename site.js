@@ -488,14 +488,13 @@
     var per = (xs.length - 1) / (pts.length - 1);
     for (var q2 = 0; q2 < pts.length; q2++) pinLen.push(lens[Math.round(q2 * per)]);
     var svg = el('svg', { 'class': 'rd-mapsvg', width: W, height: H, viewBox: '0 0 ' + W + ' ' + H, 'aria-hidden': 'true' });
-    var defs = el('defs', {}), mask = el('mask', { id: 'rdmask', maskUnits: 'userSpaceOnUse', x: 0, y: 0, width: W, height: H });
-    var reveal = el('path', { 'class': 'rd-reveal', d: d, fill: 'none', stroke: '#fff', 'stroke-width': 16, 'stroke-linecap': 'butt', 'stroke-linejoin': 'round', 'stroke-dasharray': len + ' ' + (len + 10), 'stroke-dashoffset': len });
-    mask.appendChild(reveal); defs.appendChild(mask); svg.appendChild(defs);
     svg.appendChild(el('path', { 'class': 'rd-trail-base', d: d, fill: 'none' }));
-    var g = el('g', { mask: 'url(#rdmask)' }); g.appendChild(el('path', { 'class': 'rd-trail-on', d: d, fill: 'none' })); svg.appendChild(g);
+    /* The lit trail is its own path whose points are cut off at the scroll position (no SVG mask, which some browsers ignore). */
+    var onPath = el('path', { 'class': 'rd-trail-on', d: 'M' + xs[0].toFixed(1) + ' ' + ys[0].toFixed(1), fill: 'none' }); svg.appendChild(onPath);
+    var pieces = []; for (var pj = 0; pj < xs.length; pj++) pieces.push('L' + xs[pj].toFixed(1) + ' ' + ys[pj].toFixed(1));
     var dot = el('circle', { 'class': 'rd-dot', r: 7, cx: xs[0], cy: ys[0] }); svg.appendChild(dot);
     road.insertBefore(svg, road.firstChild);
-    road._map = { xs: xs, ys: ys, lens: lens, len: len, pinLen: pinLen, reveal: reveal, dot: dot, pts: pts, h: H, w: W };
+    road._map = { xs: xs, ys: ys, lens: lens, len: len, pinLen: pinLen, onPath: onPath, pieces: pieces, dot: dot, pts: pts, h: H, w: W };
   }
   function lenAtY(m, y) {
     if (y <= m.ys[0]) return 0; if (y >= m.ys[m.ys.length - 1]) return m.len;
@@ -511,13 +510,14 @@
     var atEnd = window.pageYOffset + vh >= document.documentElement.scrollHeight - 4;
     var lineY = vh * 0.72 - rr.top, reveal;
     var span = (m.pts[m.pts.length - 1].y - m.pts[0].y) || 1;
-    if (reduce || atEnd) reveal = m.len; else reveal = clamp((lineY - m.pts[0].y) / span) * m.len;
-    m.reveal.setAttribute('stroke-dashoffset', (m.len - reveal).toFixed(1));
+    if (reduce || atEnd) reveal = m.len; else reveal = lenAtY(m, lineY);
     var cy = lineY, show = !reduce && reveal > 1 && reveal < m.len - 1;
     var pos = lenAtY; // keep the leading dot on the trail
     var lo = 0, hi = m.lens.length - 1; while (hi - lo > 1) { var mid = (lo + hi) >> 1; if (m.lens[mid] <= reveal) lo = mid; else hi = mid; }
     var f = (reveal - m.lens[lo]) / ((m.lens[hi] - m.lens[lo]) || 1);
-    m.dot.setAttribute('cx', (m.xs[lo] + (m.xs[hi] - m.xs[lo]) * f).toFixed(1)); m.dot.setAttribute('cy', (m.ys[lo] + (m.ys[hi] - m.ys[lo]) * f).toFixed(1));
+    var ex = m.xs[lo] + (m.xs[hi] - m.xs[lo]) * f, ey = m.ys[lo] + (m.ys[hi] - m.ys[lo]) * f;
+    m.dot.setAttribute('cx', ex.toFixed(1)); m.dot.setAttribute('cy', ey.toFixed(1));
+    if (m.shown !== reveal) { m.shown = reveal; m.onPath.setAttribute('d', reveal <= 0 ? 'M' + m.xs[0].toFixed(1) + ' ' + m.ys[0].toFixed(1) : 'M' + m.xs[0].toFixed(1) + ' ' + m.ys[0].toFixed(1) + m.pieces.slice(1, lo + 1).join('') + 'L' + ex.toFixed(1) + ' ' + ey.toFixed(1)); }
     m.dot.style.opacity = show ? 1 : 0;
     var pins = road.querySelectorAll('.rd-pin');
     for (var i = 0; i < pins.length; i++) {
