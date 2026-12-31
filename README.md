@@ -6,8 +6,8 @@ public website, served via GitHub Pages.
 The Jorie Group helps organizations of any size turn AI strategy
 into working workflows. Three pillars: Assessments, Advisory, and Enablement &
 Transformation (workflow automation, generative AI, AI agents, integration, process
-optimization). Offers are scoped and agreed in writing. The site also has the AI X-Ray
-(`/assessment`), a browser-only self-assessment built into `site.js` and `site.css`.
+optimization). Offers are scoped and agreed in writing. The site also has the AI Readiness Check
+(`/readiness`), a browser-only self-assessment built into `site.js` and `site.css`. `/assessment` redirects to it.
 
 ## Content ownership
 
