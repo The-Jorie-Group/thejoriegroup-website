@@ -271,7 +271,7 @@
       { t: 'Measure the results', d: 'Track time saved, cost and quality for each AI use, and report the numbers to leadership every quarter.' },
       { t: 'Review tools and risks', d: 'Revisit your vendors, costs and AI policy every quarter so they keep up with how fast the tools change.' }
     ];
-    /* For areas that are already strong (3.5 and up): how to keep going further. Same index order as RD_MOVES (the RD_AREAS order). */
+    /* For areas that are already strong (4.0 and up): how to keep going further. Same index order as RD_MOVES (the RD_AREAS order). */
     var RD_LEAD = [
       { t: 'Sharpen the AI direction', d: 'Review your AI goals every quarter, tie spending to measured results, and retire projects that are not paying off.' },
       { t: 'Keep your guardrails current', d: 'Review your AI policy every quarter, check how it is used in practice, and update it as tools and rules change.' },
@@ -286,22 +286,22 @@
       RD_FLAT.forEach(function (f, k) { if (f.area === ai && rdState.ans[k]) { sum += rdState.ans[k]; n++; } });
       return n ? sum / n : 0;
     }
-    function rdLabel(s) { return s < 2 ? 'f' : (s < 3.5 ? 'b' : 's'); }
+    function rdLabel(s) { return s < 2 ? 'f' : (s < 4 ? 'b' : 's'); }
     var RD_LABEL = { f: 'Focus now', b: 'Build next', s: 'Strong' };
     function rdLevel(avg) { var t = [1.8, 2.6, 3.4, 4.2], lv = 0; t.forEach(function (x) { if (avg >= x) lv++; }); return lv; }
     function rdResults() {
       var scores = RD_AREAS.map(function (a, i) { return { i: i, name: a.name, s: rdAreaScore(i) }; });
       var avg = scores.reduce(function (a, b) { return a + b.s; }, 0) / scores.length;
       var order = scores.slice().sort(function (a, b) { return a.s - b.s || a.i - b.i; });
-      var weak = order.filter(function (x) { return x.s < 3.5; });
-      /* Roadmap: every area below 5.0 gets a stop, in the order the work usually goes. Areas under 3.5 get a "fix" move; 3.5 to 4.99 get a "keep leading" move. */
+      var weak = order.filter(function (x) { return x.s < 4; });
+      /* Roadmap: every area below 5.0 gets a stop, in the order the work usually goes. Areas under 4.0 get a "fix" move; 4.0 to 4.99 get a "keep leading" move. */
       var notTop = scores.filter(function (x) { return x.s < 4.995; }).sort(function (a, b) { return RD_SEQ.indexOf(a.i) - RD_SEQ.indexOf(b.i); });
       var road = notTop.map(function (x) {
-        if (x.s < 3.5) return { tag: x.name + ' \u00b7 ' + x.s.toFixed(1), t: RD_MOVES[x.i].t, d: RD_MOVES[x.i].d, area: x.name };
+        if (x.s < 4) return { tag: x.name + ' \u00b7 ' + x.s.toFixed(1), t: RD_MOVES[x.i].t, d: RD_MOVES[x.i].d, area: x.name };
         return { tag: 'Keep leading \u00b7 ' + x.name + ' \u00b7 ' + x.s.toFixed(1), t: RD_LEAD[x.i].t, d: RD_LEAD[x.i].d, area: x.name };
       });
       RD_KEEP.slice(0, Math.max(0, 3 - road.length)).forEach(function (f) { road.push({ tag: 'Next level', t: f.t, d: f.d, area: 'Next level' }); });
-      return { scores: scores, avg: avg, level: rdLevel(avg), focus: (weak.length ? order.filter(function (x) { return x.s < 3.5; }).slice(0, 3) : order.slice(0, 2)), road: road, allStrong: notTop.length === 0, noWeak: weak.length === 0 };
+      return { scores: scores, avg: avg, level: rdLevel(avg), focus: (weak.length ? order.filter(function (x) { return x.s < 4; }).slice(0, 3) : order.slice(0, 2)), road: road, allStrong: notTop.length === 0, noWeak: weak.length === 0 };
     }
     function rdProgress() {
       return '<div class="rd-prog" role="progressbar" aria-label="Progress through the check" aria-valuemin="0" aria-valuemax="' + RD_FLAT.length + '" aria-valuenow="' + rdState.i + '"><i style="width:' + Math.round(rdState.i / RD_FLAT.length * 100) + '%"></i></div>';
@@ -345,7 +345,7 @@
             var lb = rdLabel(x.s);
             h += '<div class="rd-row"><span class="nm">' + rdEsc(x.name) + '</span><div class="br"><div class="band"><i></i><i></i><i></i></div><span class="mkr" style="left:calc(' + ((x.s - 1) / 4 * 100).toFixed(1) + '% - 2px)"></span></div><span class="sc">' + x.s.toFixed(1) + '</span><span class="st ' + lb + '">' + RD_LABEL[lb] + '</span></div>';
           });
-          h += '<div class="rd-legend"><span><i style="background:#d64545"></i>Focus now (under 2.0)</span><span><i style="background:#f0a93a"></i>Build next</span><span><i style="background:#2e9e5b"></i>Strong (3.5 and up)</span></div></section>';
+          h += '<div class="rd-legend"><span><i style="background:#d64545"></i>Focus now (under 2.0)</span><span><i style="background:#f0a93a"></i>Build next</span><span><i style="background:#2e9e5b"></i>Strong (4.0 and up)</span></div></section>';
           h += '<section class="rd-sec"><p class="eyebrow">YOUR LOWEST AREAS</p><h2>Where to focus</h2><div class="rd-focus">';
           r.focus.forEach(function (x) {
             var lb = rdLabel(x.s), g = RD_AREAS[x.i].g[lb === 'f' ? 'focus' : (lb === 'b' ? 'build' : 'strong')];
