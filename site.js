@@ -392,11 +392,11 @@
   });
 })();
 
-/* Hero stat count-up. Final values are in the markup (and in .sr-only text), so no-JS and reduced-motion users see them at once. */
+/* Stat count-up (hero and Why now). Final values are in the markup (and in .sr-only text), so no-JS and reduced-motion users see them at once. */
 (function () {
   var els = document.querySelectorAll('[data-count]'); if (!els.length) return;
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function fmt(el, v) { el.textContent = Math.round(v).toLocaleString('en-US') + (el.getAttribute('data-suffix') || ''); }
+  function fmt(el, v) { el.textContent = (el.getAttribute('data-prefix') || '') + Math.round(v).toLocaleString('en-US') + (el.getAttribute('data-suffix') || ''); }
   function run(el) {
     var target = Number(el.getAttribute('data-count')), dur = 1600, t0 = null;
     function step(ts) {
