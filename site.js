@@ -64,7 +64,7 @@
         var list = rows[k];
         if (list.length < 2) return;
         list.sort(function (x, y) { return x.getBoundingClientRect().left - y.getBoundingClientRect().left; });
-        list.forEach(function (t, i) { t.style.setProperty('--rd', (Math.min(i, 5) * 0.09).toFixed(2) + 's'); });
+        list.forEach(function (t, i) { t.setAttribute('data-rd', Math.min(i, 5)); });  /* attribute, not inline style: editing style rewrites colors and breaks the dark-mode overrides */
       });
       inView.forEach(function (e) { e.target.classList.add('on'); io.unobserve(e.target); });
     }, { rootMargin: '0px 0px -12% 0px', threshold: 0.08 });
