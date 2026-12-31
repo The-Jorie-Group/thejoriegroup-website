@@ -271,6 +271,16 @@
       { t: 'Measure the results', d: 'Track time saved, cost and quality for each AI use, and report the numbers to leadership every quarter.' },
       { t: 'Review tools and risks', d: 'Revisit your vendors, costs and AI policy every quarter so they keep up with how fast the tools change.' }
     ];
+    /* For areas that are already strong (3.5 and up): how to keep going further. Same index order as RD_MOVES (the RD_AREAS order). */
+    var RD_LEAD = [
+      { t: 'Sharpen the AI direction', d: 'Review your AI goals every quarter, tie spending to measured results, and retire projects that are not paying off.' },
+      { t: 'Keep your guardrails current', d: 'Review your AI policy every quarter, check how it is used in practice, and update it as tools and rules change.' },
+      { t: 'Keep your data AI-ready', d: 'Keep your key sources clean and documented, track data quality, and open access safely to new use cases.' },
+      { t: 'Find the next use cases', d: 'Rank the workflows you have not tackled yet, and take your best pilots to more teams.' },
+      { t: 'Keep building skills', d: 'Refresh training as tools change, share wins across teams, and grow your champions into coaches.' },
+      { t: 'Deepen your integrations', d: 'Connect more systems to your AI tools, automate the hand-offs between them, and watch reliability and cost.' },
+      { t: 'Keep your tools under review', d: 'Re-check vendors, models and costs every quarter, and retire tools that overlap or fall behind.' }
+    ];
     function rdAreaScore(ai) {
       var sum = 0, n = 0;
       RD_FLAT.forEach(function (f, k) { if (f.area === ai && rdState.ans[k]) { sum += rdState.ans[k]; n++; } });
@@ -283,10 +293,15 @@
       var scores = RD_AREAS.map(function (a, i) { return { i: i, name: a.name, s: rdAreaScore(i) }; });
       var avg = scores.reduce(function (a, b) { return a + b.s; }, 0) / scores.length;
       var order = scores.slice().sort(function (a, b) { return a.s - b.s || a.i - b.i; });
-      var weak = order.filter(function (x) { return x.s < 3.5; }).sort(function (a, b) { return RD_SEQ.indexOf(a.i) - RD_SEQ.indexOf(b.i); });
-      var road = weak.map(function (x) { return { tag: x.name + ' \u00b7 ' + x.s.toFixed(1), t: RD_MOVES[x.i].t, d: RD_MOVES[x.i].d, area: x.name }; });
-      RD_KEEP.slice(0, 3 - road.length).forEach(function (f) { road.push({ tag: 'Next level', t: f.t, d: f.d, area: 'Next level' }); });
-      return { scores: scores, avg: avg, level: rdLevel(avg), focus: (weak.length ? order.filter(function (x) { return x.s < 3.5; }).slice(0, 3) : order.slice(0, 2)), road: road, allStrong: weak.length === 0 };
+      var weak = order.filter(function (x) { return x.s < 3.5; });
+      /* Roadmap: every area below 5.0 gets a stop, in the order the work usually goes. Areas under 3.5 get a "fix" move; 3.5 to 4.99 get a "keep leading" move. */
+      var notTop = scores.filter(function (x) { return x.s < 4.995; }).sort(function (a, b) { return RD_SEQ.indexOf(a.i) - RD_SEQ.indexOf(b.i); });
+      var road = notTop.map(function (x) {
+        if (x.s < 3.5) return { tag: x.name + ' \u00b7 ' + x.s.toFixed(1), t: RD_MOVES[x.i].t, d: RD_MOVES[x.i].d, area: x.name };
+        return { tag: 'Keep leading \u00b7 ' + x.name + ' \u00b7 ' + x.s.toFixed(1), t: RD_LEAD[x.i].t, d: RD_LEAD[x.i].d, area: x.name };
+      });
+      RD_KEEP.slice(0, Math.max(0, 3 - road.length)).forEach(function (f) { road.push({ tag: 'Next level', t: f.t, d: f.d, area: 'Next level' }); });
+      return { scores: scores, avg: avg, level: rdLevel(avg), focus: (weak.length ? order.filter(function (x) { return x.s < 3.5; }).slice(0, 3) : order.slice(0, 2)), road: road, allStrong: notTop.length === 0, noWeak: weak.length === 0 };
     }
     function rdProgress() {
       return '<div class="rd-prog" role="progressbar" aria-label="Progress through the check" aria-valuemin="0" aria-valuemax="' + RD_FLAT.length + '" aria-valuenow="' + rdState.i + '"><i style="width:' + Math.round(rdState.i / RD_FLAT.length * 100) + '%"></i></div>';
@@ -339,7 +354,7 @@
             h += '</ul></div></div>';
           });
           h += '</div></section>';
-          h += '<section class="rd-sec"><p class="eyebrow">YOUR ROADMAP</p><h2>' + (r.allStrong ? 'Strong across the board. Keep pulling ahead.' : ['', 'One move', 'Two moves', 'Three moves', 'Four moves', 'Five moves', 'Six moves', 'Seven moves'][r.road.length] + ' to make next') + '</h2><div class="rd-road" data-route style="--n:' + r.road.length + '">';
+          h += '<section class="rd-sec"><p class="eyebrow">YOUR ROADMAP</p><h2>' + (r.allStrong ? 'Strong across the board. Keep pulling ahead.' : ['', 'One move', 'Two moves', 'Three moves', 'Four moves', 'Five moves', 'Six moves', 'Seven moves'][r.road.length] + (r.noWeak ? ' to keep you ahead' : ' to make next')) + '</h2><div class="rd-road" data-route style="--n:' + r.road.length + '">';
           r.road.forEach(function (x, k) { h += '<div style="--i:' + k + '"><span class="rd-pin" aria-hidden="true">' + (k + 1) + '</span><span class="rd-rtag">' + rdEsc(x.tag) + '</span><h3>' + rdEsc(x.t) + '</h3><p>' + rdEsc(x.d) + '</p></div>'; });
           h += '</div></section>';
         } else {
