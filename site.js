@@ -255,6 +255,8 @@
     var RD_FLAT = [];
     RD_AREAS.forEach(function (ar, ai) { ar.qs.forEach(function (q, qi) { RD_FLAT.push({ area: ai, qi: qi, q: q }); }); });
     var rdState = { screen: 'intro', i: 0, ans: [], tab: 'guidance', form: false, moved: false };
+    /* Order the three moves the way the work usually goes: direction, guardrails, find the use cases, data, systems, tools, and people last. */
+    var RD_SEQ = [0, 1, 3, 2, 5, 6, 4];
     var RD_MOVES = [
       { t: 'Set the AI direction', d: 'Pick the two or three business goals AI should serve, name one owner, and set a small budget and a way to measure success.' },
       { t: 'Put guardrails in place', d: 'Write a short AI-use policy, decide what data is off limits, and agree who reviews what AI produces.' },
@@ -276,7 +278,7 @@
       var scores = RD_AREAS.map(function (a, i) { return { i: i, name: a.name, s: rdAreaScore(i) }; });
       var avg = scores.reduce(function (a, b) { return a + b.s; }, 0) / scores.length;
       var order = scores.slice().sort(function (a, b) { return a.s - b.s || a.i - b.i; });
-      return { scores: scores, avg: avg, level: rdLevel(avg), focus: order.slice(0, 2), road: order.slice(0, 3) };
+      return { scores: scores, avg: avg, level: rdLevel(avg), focus: order.slice(0, 2), road: order.slice(0, 3).sort(function (a, b) { return RD_SEQ.indexOf(a.i) - RD_SEQ.indexOf(b.i); }) };
     }
     function rdProgress() {
       return '<div class="rd-prog" role="progressbar" aria-label="Progress through the check" aria-valuemin="0" aria-valuemax="' + RD_FLAT.length + '" aria-valuenow="' + rdState.i + '"><i style="width:' + Math.round(rdState.i / RD_FLAT.length * 100) + '%"></i></div>';
