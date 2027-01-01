@@ -107,7 +107,7 @@ input:focus,textarea:focus{outline:2px solid #249edc;outline-offset:2px}
 .faq-a{font-size:16px;line-height:24px;color:#535862;padding:0 36px 22px 0}
 
 /* ---------- Closing banner + footer ---------- */
-.cta-wrap{background:linear-gradient(#ffffff 50%,#042130 50%)}
+.cta-wrap{background:linear-gradient(transparent 50%,#042130 50%)}
 .cta{background:#249edc;border-radius:16px;min-height:196px;padding:40px 48px;display:flex;flex-wrap:wrap;gap:24px 48px;align-items:center;justify-content:space-between}
 .cta-title{font-family:Figtree,sans-serif;font-weight:900;font-size:48px;line-height:.9;text-transform:uppercase;color:#000000}
 .cta-title span{color:#ffffff}
@@ -483,7 +483,7 @@ html[data-theme="dark"] .form textarea{border-color:#7cc8ee}
 html[data-theme="dark"] .form label{color:#7cc8ee}
 html[data-theme="dark"] .form .opt{color:#a8b7c3}
 html[data-theme="dark"] .form-status{color:#7cc8ee}
-html[data-theme="dark"] .cta-wrap{background:linear-gradient(#08151d 50%,#031a26 50%)}
+html[data-theme="dark"] .cta-wrap{background:linear-gradient(transparent 50%,#031a26 50%)}
 html[data-theme="dark"] .cta-title{color:#000000}
 html[data-theme="dark"] .footer,html[data-theme="dark"] .soc{background:#031a26}
 html[data-theme="dark"] .ck-light .ck path{stroke:#7cc8ee}
@@ -496,7 +496,7 @@ html[data-theme="dark"] .facts.dark p{color:#c4e8f8}
 /* dark: fixes found in review */
 html[data-theme="dark"] [style*="background: rgba(255,255,255,0.8)"]{background:#12283a!important}
 html[data-theme="dark"] #contact [style*="padding: 8px 8px 8px 0"]{background:#08151d!important}
-html[data-theme="dark"] [style*="background: linear-gradient(#ffffff 50%, #042130 50%)"]{background:linear-gradient(#08151d 50%, #031a26 50%)!important}
+html[data-theme="dark"] [style*="background: linear-gradient(transparent 50%, #042130 50%)"]{background:linear-gradient(transparent 50%, #031a26 50%)!important}
 html[data-theme="dark"] .form textarea,html[data-theme="dark"] .form input{background:transparent}
 html[data-theme="dark"] .form ::placeholder{color:#7f93a2;opacity:1}
 html[data-theme="dark"] .footer a,html[data-theme="dark"] .footer-col a,html[data-theme="dark"] .footer-col span{color:#ffffff}
@@ -668,3 +668,10 @@ html[data-theme="dark"] .rd-rtag{color:#7cc8ee}
 @media (min-width:1100px){
   html[data-theme="dark"] .nav{background:transparent;border-bottom:0}
 }
+
+/* Hero grid fades out at the bottom into the next section (home hero and page heroes), blurred a touch as it goes. */
+#top,.page-hero.grid-bg{position:relative}
+#top>div,.page-hero.grid-bg>.page-hero-inner{position:relative;z-index:1}
+#top::after,.page-hero.grid-bg::after{content:"";position:absolute;left:0;right:0;bottom:0;height:170px;z-index:0;pointer-events:none;background:linear-gradient(rgba(255,255,255,0),#ffffff);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);-webkit-mask-image:linear-gradient(transparent,#000 65%);mask-image:linear-gradient(transparent,#000 65%)}
+html[data-theme="dark"] #top::after,html[data-theme="dark"] .page-hero.grid-bg::after{background:linear-gradient(rgba(8,21,29,0),#08151d)}
+@media (max-width:700px){#top::after,.page-hero.grid-bg::after{height:110px}}
