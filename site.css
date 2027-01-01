@@ -682,3 +682,6 @@ html[data-theme="dark"] #top::after,html[data-theme="dark"] .page-hero.grid-bg::
 html[data-theme="dark"] #contact::after{content:"";position:absolute;left:0;right:0;bottom:0;height:150px;z-index:0;pointer-events:none;background:linear-gradient(rgba(8,21,29,0),#08151d)}
 .cta-over{position:relative;z-index:1}
 html[data-theme="dark"] .footer-top,html[data-theme="dark"] .footer-bottom{border-color:#25404f}
+
+/* Frosted panel: the translucent facts box on the navy grid section blurs the grid lines behind it. */
+.facts.dark,html[data-theme="dark"] .facts.dark{-webkit-backdrop-filter:blur(10px) saturate(1.1);backdrop-filter:blur(10px) saturate(1.1);background:rgba(8,28,40,.42)}
