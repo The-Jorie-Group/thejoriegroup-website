@@ -483,9 +483,9 @@ html[data-theme="dark"] .form textarea{border-color:#7cc8ee}
 html[data-theme="dark"] .form label{color:#7cc8ee}
 html[data-theme="dark"] .form .opt{color:#a8b7c3}
 html[data-theme="dark"] .form-status{color:#7cc8ee}
-html[data-theme="dark"] .cta-wrap{background:linear-gradient(transparent 50%,#031a26 50%)}
+html[data-theme="dark"] .cta-wrap{background:linear-gradient(transparent 50%,#08151d 50%)}
 html[data-theme="dark"] .cta-title{color:#000000}
-html[data-theme="dark"] .footer,html[data-theme="dark"] .soc{background:#031a26}
+html[data-theme="dark"] .footer{background:#08151d}
 html[data-theme="dark"] .ck-light .ck path{stroke:#7cc8ee}
 html[data-theme="dark"] .icon-btn{border-color:#25404f;color:#eef3f7}
 html[data-theme="dark"] .skip-link{background:#249edc}
@@ -496,7 +496,7 @@ html[data-theme="dark"] .facts.dark p{color:#c4e8f8}
 /* dark: fixes found in review */
 html[data-theme="dark"] [style*="background: rgba(255,255,255,0.8)"]{background:#12283a!important}
 html[data-theme="dark"] #contact [style*="padding: 8px 8px 8px 0"]{background:#08151d!important}
-html[data-theme="dark"] [style*="background: linear-gradient(transparent 50%, #042130 50%)"]{background:linear-gradient(transparent 50%, #031a26 50%)!important}
+html[data-theme="dark"] [style*="background: linear-gradient(transparent 64px, #042130 64px)"]{background:linear-gradient(transparent 64px, #08151d 64px)!important}
 html[data-theme="dark"] .form textarea,html[data-theme="dark"] .form input{background:transparent}
 html[data-theme="dark"] .form ::placeholder{color:#7f93a2;opacity:1}
 html[data-theme="dark"] .footer a,html[data-theme="dark"] .footer-col a,html[data-theme="dark"] .footer-col span{color:#ffffff}
@@ -675,3 +675,10 @@ html[data-theme="dark"] .rd-rtag{color:#7cc8ee}
 #top::after,.page-hero.grid-bg::after{content:"";position:absolute;left:0;right:0;bottom:0;height:170px;z-index:0;pointer-events:none;background:linear-gradient(rgba(255,255,255,0),#ffffff);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);-webkit-mask-image:linear-gradient(transparent,#000 65%);mask-image:linear-gradient(transparent,#000 65%)}
 html[data-theme="dark"] #top::after,html[data-theme="dark"] .page-hero.grid-bg::after{background:linear-gradient(rgba(8,21,29,0),#08151d)}
 @media (max-width:700px){#top::after,.page-hero.grid-bg::after{height:110px}}
+
+/* Dark mode: footer matches the page color, and the contact dot grid fades out at its bottom edge instead of stopping in a line. */
+#contact{position:relative}
+#contact>div{position:relative;z-index:1}
+html[data-theme="dark"] #contact::after{content:"";position:absolute;left:0;right:0;bottom:0;height:150px;z-index:0;pointer-events:none;background:linear-gradient(rgba(8,21,29,0),#08151d)}
+.cta-over{position:relative;z-index:1}
+html[data-theme="dark"] .footer-top,html[data-theme="dark"] .footer-bottom{border-color:#25404f}
