@@ -686,8 +686,10 @@ html[data-theme="dark"] .footer-top,html[data-theme="dark"] .footer-bottom{borde
 /* Frosted panel: the translucent facts box on the navy grid section blurs the grid lines behind it. */
 .facts.dark,html[data-theme="dark"] .facts.dark{-webkit-backdrop-filter:blur(10px) saturate(1.1);backdrop-filter:blur(10px) saturate(1.1);background:rgba(8,28,40,.42)}
 
-/* Scrolled desktop nav: a frosted band across the top of the screen (dark in dark mode) that blurs and fades out whatever scrolls up behind the pill. */
+/* Scrolled desktop nav: a subtle, slightly see-through band across the top of the screen. Light blur and a soft tint, so you can still tell what is scrolling behind it, and it fades out downward. */
 @media (min-width:1100px){
-  .nav[data-scrolled]::before{opacity:1;bottom:-44px;border-bottom:0;background:linear-gradient(rgba(255,255,255,.82),rgba(255,255,255,.35) 60%,rgba(255,255,255,0));-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);-webkit-mask-image:linear-gradient(#000 45%,transparent);mask-image:linear-gradient(#000 45%,transparent)}
-  html[data-theme="dark"] .nav[data-scrolled]::before{background:linear-gradient(rgba(3,12,17,.9),rgba(3,12,17,.5) 60%,rgba(3,12,17,0))}
+  .nav[data-scrolled]::before{opacity:1;bottom:-40px;border-bottom:0;background:linear-gradient(rgba(255,255,255,.3),rgba(255,255,255,.1) 70%,rgba(255,255,255,0));-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);-webkit-mask-image:linear-gradient(#000 40%,transparent);mask-image:linear-gradient(#000 40%,transparent)}
+  html[data-theme="dark"] .nav[data-scrolled]::before{background:linear-gradient(rgba(3,12,17,.5),rgba(3,12,17,.2) 70%,rgba(3,12,17,0))}
+  .nav[data-scrolled] .nav-inner{background:rgba(255,255,255,.8)}
+  html[data-theme="dark"] .nav[data-scrolled] .nav-inner{background:rgba(8,21,29,.78)}
 }
