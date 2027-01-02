@@ -688,6 +688,6 @@ html[data-theme="dark"] .footer-top,html[data-theme="dark"] .footer-bottom{borde
 
 /* Scrolled desktop nav: a real blur band across the top of the screen. Content scrolling up behind the pill is smudged (strong blur, light tint), then the blur fades out over the last third. */
 @media (min-width:1100px){
-  .nav[data-scrolled]::before{opacity:1;bottom:-56px;border-bottom:0;background:linear-gradient(rgba(255,255,255,.5),rgba(255,255,255,.2) 70%,rgba(255,255,255,0));-webkit-backdrop-filter:blur(26px) saturate(1.2);backdrop-filter:blur(26px) saturate(1.2);-webkit-mask-image:linear-gradient(#000 62%,transparent);mask-image:linear-gradient(#000 62%,transparent)}
+  .nav[data-scrolled]::before{opacity:1;bottom:-56px;border-bottom:0;background:linear-gradient(rgba(255,255,255,.24),rgba(255,255,255,.08) 70%,rgba(255,255,255,0));-webkit-backdrop-filter:blur(26px) saturate(1.2);backdrop-filter:blur(26px) saturate(1.2);-webkit-mask-image:linear-gradient(#000 62%,transparent);mask-image:linear-gradient(#000 62%,transparent)}
   html[data-theme="dark"] .nav[data-scrolled]::before{background:linear-gradient(rgba(3,12,17,.62),rgba(3,12,17,.28) 70%,rgba(3,12,17,0))}
 }
