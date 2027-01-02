@@ -686,8 +686,8 @@ html[data-theme="dark"] .footer-top,html[data-theme="dark"] .footer-bottom{borde
 /* Frosted panel: the translucent facts box on the navy grid section blurs the grid lines behind it. */
 .facts.dark,html[data-theme="dark"] .facts.dark{-webkit-backdrop-filter:blur(10px) saturate(1.1);backdrop-filter:blur(10px) saturate(1.1);background:rgba(8,28,40,.42)}
 
-/* Scrolled desktop nav: the fade sits just below the bar. It eases in behind the bar (no hard edge beside it), is strongest at the bar's lower edge, and fades to clear over about 60px. White in light mode, the dark page color in dark mode. */
+/* Scrolled desktop nav: the fade runs to the very top of the screen and begins right below the bar (clear from the bar's lower edge down, strongest at the top edge). White in light mode, the dark page color in dark mode. */
 @media (min-width:1100px){
-  .nav[data-scrolled]::before{opacity:1;top:30px;bottom:-62px;border-bottom:0;background:linear-gradient(rgba(255,255,255,0),rgba(255,255,255,.8) 34%,rgba(255,255,255,.5) 56%,rgba(255,255,255,.2) 80%,rgba(255,255,255,0))}
-  html[data-theme="dark"] .nav[data-scrolled]::before{background:linear-gradient(rgba(8,21,29,0),rgba(8,21,29,.84) 34%,rgba(8,21,29,.54) 56%,rgba(8,21,29,.22) 80%,rgba(8,21,29,0))}
+  .nav[data-scrolled]::before{opacity:1;top:0;bottom:6px;border-bottom:0;background:linear-gradient(rgba(255,255,255,.9),rgba(255,255,255,.62) 35%,rgba(255,255,255,.28) 70%,rgba(255,255,255,0))}
+  html[data-theme="dark"] .nav[data-scrolled]::before{background:linear-gradient(rgba(8,21,29,.92),rgba(8,21,29,.66) 35%,rgba(8,21,29,.3) 70%,rgba(8,21,29,0))}
 }
