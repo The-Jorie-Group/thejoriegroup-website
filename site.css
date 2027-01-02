@@ -688,6 +688,6 @@ html[data-theme="dark"] .footer-top,html[data-theme="dark"] .footer-bottom{borde
 
 /* Scrolled desktop nav: a gentle fade at the very top edge into the page color (white in light mode, the dark page color in dark mode). Light touch: words passing the top stay readable, and it does not read as a bar. */
 @media (min-width:1100px){
-  .nav[data-scrolled]::before{opacity:1;bottom:-22px;border-bottom:0;background:linear-gradient(rgba(255,255,255,.62),rgba(255,255,255,.3) 48%,rgba(255,255,255,0))}
-  html[data-theme="dark"] .nav[data-scrolled]::before{background:linear-gradient(rgba(8,21,29,.7),rgba(8,21,29,.34) 48%,rgba(8,21,29,0))}
+  .nav[data-scrolled]::before{opacity:1;bottom:-22px;border-bottom:0;background:linear-gradient(rgba(255,255,255,.86),rgba(255,255,255,.62) 20%,rgba(255,255,255,.3) 50%,rgba(255,255,255,0))}
+  html[data-theme="dark"] .nav[data-scrolled]::before{background:linear-gradient(rgba(8,21,29,.9),rgba(8,21,29,.7) 20%,rgba(8,21,29,.34) 50%,rgba(8,21,29,0))}
 }
