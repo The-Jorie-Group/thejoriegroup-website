@@ -685,3 +685,9 @@ html[data-theme="dark"] .footer-top,html[data-theme="dark"] .footer-bottom{borde
 
 /* Frosted panel: the translucent facts box on the navy grid section blurs the grid lines behind it. */
 .facts.dark,html[data-theme="dark"] .facts.dark{-webkit-backdrop-filter:blur(10px) saturate(1.1);backdrop-filter:blur(10px) saturate(1.1);background:rgba(8,28,40,.42)}
+
+/* Scrolled desktop nav: content scrolling off the top fades into the page color (white in light mode, the dark page color in dark mode). Color fade only, no blur. */
+@media (min-width:1100px){
+  .nav[data-scrolled]::before{opacity:1;bottom:-40px;border-bottom:0;background:linear-gradient(rgba(255,255,255,1),rgba(255,255,255,.88) 30%,rgba(255,255,255,.5) 62%,rgba(255,255,255,0))}
+  html[data-theme="dark"] .nav[data-scrolled]::before{background:linear-gradient(rgba(8,21,29,1),rgba(8,21,29,.88) 30%,rgba(8,21,29,.5) 62%,rgba(8,21,29,0))}
+}
